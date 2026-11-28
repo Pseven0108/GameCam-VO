@@ -1,0 +1,121 @@
+--- sealed/src/jdsa_math.py
++++ candidate/src/jdsa_math.py
+@@ -15,6 +15,27 @@
+     for yi,xi,w in [(y0,x0,(1-dy)*(1-dx)),(y0,x0+1,(1-dy)*dx),(y0+1,x0,dy*(1-dx)),(y0+1,x0+1,dy*dx)]:
+         basis[rows,(yi*gw+xi).ravel()]+=w.ravel()
+     return basis
++
++def alignment_basis(prior,kind,grid=None):
++    """Build masked raw-inverse-depth basis; a shift is never a metric distance.
++
++    The grid already spans uniform scale, so hi_shift adds exactly one constant
++    column, not another global scale. Invalid prior support stays identically 0.
++    """
++    p=np.asarray(prior,dtype=np.float64).reshape(-1)
++    if not np.isfinite(p).all():raise ValueError('Nonfinite prior')
++    if kind=='splat':
++        B=np.stack([p,np.ones_like(p)],axis=-1);initial=np.array([1.,0.])
++    elif kind in {'hi','hi_shift'}:
++        g=np.asarray(grid,dtype=np.float64)
++        if g.ndim!=2 or g.shape[0]!=p.size or g.shape[1]!=25 or not np.isfinite(g).all():
++            raise ValueError('Expected a finite 5x5 grid basis')
++        B=p[:,None]*g;initial=np.ones(25)
++        if kind=='hi_shift':
++            B=np.column_stack((B,np.ones_like(p)));initial=np.r_[initial,0.]
++    else:raise ValueError('Unknown alignment kind')
++    B[p<=0]=0
++    return B,initial
+ 
+ def solve(Cg,bg,disparity,prior,eta,strength,basis,parameters,alpha=.01,ep=.1,lm=.0001):
+     Cg,bg,d,p0,eta,a=[np.asarray(x,dtype=np.float64).reshape(-1) for x in (Cg,bg,disparity,prior,eta,strength)]
+--- sealed/src/jdsa_controller.py
++++ candidate/src/jdsa_controller.py
+@@ -2,7 +2,7 @@
+ import json
+ import numpy as np
+ import torch
+-from jdsa_math import bilinear_basis,solve
++from jdsa_math import bilinear_basis,alignment_basis,solve
+ 
+ class AuxiliaryJDSA:
+     def __init__(self,kind,geometry,evidence):
+@@ -17,13 +17,14 @@
+         if any(s<0 or s>=len(stamps) for s in ids):raise RuntimeError('Invalid source identity')
+         p0=args[3][sources].detach().cpu().double().numpy()
+         Bs=[];before=[]
+-        if self.kind=='hi' and self.grid is None:self.grid=bilinear_basis(h,w)
++        if self.kind in {'hi','hi_shift'} and self.grid is None:self.grid=bilinear_basis(h,w)
+         for pos,slot in enumerate(ids):
+             stamp=stamps[slot];p=p0[pos].ravel();m=p>0
+-            if stamp not in self.params:self.params[stamp]=np.array([1.,0.]) if self.kind=='splat' else np.ones(25)
+-            B=np.stack([p,np.ones_like(p)],axis=-1) if self.kind=='splat' else p[:,None]*self.grid
+-            B[~m]=0;Bs.append(B);before.append(self.params[stamp].copy())
+-        update=timestamp!=self.last_timestamp;proof=dict(jdsa_active=update,jdsa_reused_alignment=not update)
++            B,initial=alignment_basis(p,self.kind,self.grid)
++            if stamp not in self.params:self.params[stamp]=initial
++            Bs.append(B);before.append(self.params[stamp].copy())
++        update=timestamp!=self.last_timestamp;proof=dict(jdsa_active=update,jdsa_reused_alignment=not update,
++            jdsa_alignment_kind=self.kind,jdsa_parameter_count=int(len(before[0])))
+         if update:
+             result=self.geometry.geometry_terms(args[0],args[1],args[2],args[4],args[5],args[6],args[11],args[12],args[13],args[14],bool(args[26]),bool(args[28]))
+             Cg,bg,kx=result[:3]
+--- sealed/src/module_controller.py
++++ candidate/src/module_controller.py
+@@ -13,7 +13,7 @@
+ 
+ def install(video,extension,*,strength_mode,coefficients,module_kind,log_path,endpoint_callback=None,geometry=None):
+     if strength_mode not in {'none','spatial','uniform'}:raise ValueError('Unknown strength mode')
+-    if module_kind not in {'none','splat','hi'}:raise ValueError('Unknown auxiliary module')
++    if module_kind not in {'none','splat','hi','hi_shift'}:raise ValueError('Unknown auxiliary module')
+     if getattr(video,'_local_module_installed',False):raise RuntimeError('Already installed')
+     if strength_mode!='none' and extension is None:raise ValueError('Missing independent A5 extension')
+     out=Path(log_path)
+--- sealed/scripts/run_arm.py
++++ candidate/scripts/run_arm.py
+@@ -41,7 +41,7 @@
+         source_gate_version=2,protocol_sha256=sha(TASK/'configs/PROTOCOL.json'),
+         algorithm_change='independent own-model replacement/reliability or auxiliary fixed-pose JDSA; see frozen protocol'))
+     snapshot=out/'runtime_source_snapshot';snapshot.mkdir()
+-    for src in [TASK/'scripts/run_arm.py',TASK/'scripts/runtime_local.py',TASK/'src/module_controller.py',TASK/'src/module_reliability.py',TASK/'src/endpoint_check.py']:
++    for src in [TASK/'scripts/run_arm.py',TASK/'scripts/runtime_local.py',TASK/'src/module_controller.py',TASK/'src/module_reliability.py',TASK/'src/endpoint_check.py',TASK/'src/jdsa_controller.py',TASK/'src/jdsa_math.py',TASK/'configs/PROTOCOL.json']:
+         shutil.copyfile(src,snapshot/src.name)
+     torch.set_num_threads(4)
+     import droid_backends
+@@ -112,11 +112,11 @@
+     printer=Printer();video=DepthVideo(cfg,printer)
+     video._local_scale_stage='INITIALIZATION'
+     extension=load_extension()
+-    strength_mode='uniform' if a.arm in {'UNIDEPTH_UNIFORM','VDA_UNIFORM'} else ('spatial' if a.arm in {'A5','UNIDEPTH_RANK','VDA_TTA','A5_SPLAT_JDSA','A5_HI_GRID_JDSA'} else 'none')
+-    module_kind='splat' if 'SPLAT_JDSA' in a.arm else ('hi' if 'HI_GRID_JDSA' in a.arm else 'none')
++    strength_mode='uniform' if a.arm in {'UNIDEPTH_UNIFORM','VDA_UNIFORM'} else ('spatial' if a.arm in {'A5','UNIDEPTH_RANK','VDA_TTA','A5_SPLAT_JDSA','A5_HI_GRID_JDSA','A5_HI_GRID_SHIFT_JDSA'} else 'none')
++    module_kind='hi_shift' if a.arm=='A5_HI_GRID_SHIFT_JDSA' else ('splat' if 'SPLAT_JDSA' in a.arm else ('hi' if 'HI_GRID_JDSA' in a.arm else 'none'))
+     geometry=None
+     if module_kind!='none':
+-        p=ROOT/'toolchain/build/geometry_sm120_001/local_module_geometry_c3414af6.so'
++        p=BASE_ROOT/'toolchain/build/geometry_sm120_001/local_module_geometry_c3414af6.so'
+         spec=importlib.util.spec_from_file_location('local_module_geometry_c3414af6',p)
+         geometry=importlib.util.module_from_spec(spec);spec.loader.exec_module(geometry)
+     install(video,extension,strength_mode=strength_mode,coefficients=coefficients,module_kind=module_kind,
+--- sealed/scripts/runtime_local.py
++++ candidate/scripts/runtime_local.py
+@@ -2,7 +2,8 @@
+ import hashlib,json,os,pathlib,sys
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+ TASK=ROOT/'candidate'
+-SOURCE=ROOT/'upstream/DROID-W'
++BASE_ROOT=ROOT.parent/'GameCam-VO-MODULE-SWEEP-20261128'
++SOURCE=BASE_ROOT/'upstream/DROID-W'
+ OLD=pathlib.Path('/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream')
+ ASSETS=pathlib.Path('/mnt/d/aaa/GameCam-VO/data/sota_assets/DROID_W')
+ DEPENDENCIES=OLD.parent/'prior_sources'
+--- sealed/scripts/run_wsl.py
++++ candidate/scripts/run_wsl.py
+@@ -2,7 +2,7 @@
+ import os,pathlib,subprocess,sys
+ ROOT=pathlib.Path(__file__).resolve().parents[2]
+ E='/home/lsuser/.local/share/gamecam-vo/envs/droid-w'
+-L='/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128'
++L='/mnt/d/aaa/GameCam-VO-A5-GRID-SHIFT-20261129'
+ def main():
+     if len(sys.argv)<2:raise SystemExit('Specify script basename')
+     script=sys.argv[1]

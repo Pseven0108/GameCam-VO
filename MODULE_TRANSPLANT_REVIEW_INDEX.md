@@ -20,3 +20,10 @@
 最新一轮共10组64帧轨迹完成，1组运行中断，2组未启动。所有单窗口、单种子结果只用于开发筛选，不能混入服务器 TASK011E，不构成完整作者系统复现或跨环境改进证书。
 
 每个新评审目录的 PUBLICATION_NOTE.md 说明展开文件与完整包的区别。未改写任何历史报告。原始 ZIP、内部清单、失败现场和最终评分均保留；最终多模块成绩以 evaluation_v2 为准。
+
+
+## 2026-11-29：A5＋网格尺度＋整帧偏移
+
+[完整评审](reviews/local-a5-grid-shift-pilot-20261129/candidate/FINAL_REVIEW.md) · [完整原始ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-a5-grid-shift-pilot-20261129/GAMECAM_LOCAL_A5_GRID_SHIFT_PILOT_REVIEW.zip)
+
+新增一次64帧本地运行，历史对照复用。Sim3 ATE=0.470898，SE3 ATE=3.124910，路径/GT=0.860981。相对A5＋网格，形状改善但尺度收缩，暂不推广；未操作服务器实验。

@@ -1,0 +1,73 @@
+{
+  "new_result": {
+    "arm": "A5_HI_GRID_SHIFT_JDSA",
+    "status": "COMPLETE",
+    "frames": 64,
+    "keyframes": 52,
+    "runtime_seconds": 70.210855333,
+    "peak_allocated_GiB": 5.30181360244751,
+    "peak_reserved_GiB": 7.078125,
+    "negative_before_clamp_pixel_visits": 1846571,
+    "floor_pixel_visits": 1861436,
+    "gt_path_length": 83.55722674225728,
+    "raw_est_path_length": 71.9411619130926,
+    "raw_path_ratio": 0.8609807280345015,
+    "ate_se3_rmse": 3.124909672444944,
+    "ate_sim3_rmse": 0.47089781008627446,
+    "global_sim3_scale": 1.14651741115198,
+    "alignment_rank": 3,
+    "ate_sim3_percent_gt_path": 0.5635632349776492,
+    "rpe1_pairs": 63,
+    "rpe1_translation_rmse": 0.06805918561559031,
+    "rpe1_rotation_rmse_deg": 0.02125212624676015,
+    "rpe15_pairs": 49,
+    "rpe15_translation_rmse": 0.8158226058996605,
+    "rpe15_rotation_rmse_deg": 0.13502834758454663
+  },
+  "comparisons": [
+    {
+      "candidate": "A5_HI_GRID_SHIFT_JDSA",
+      "reference": "A5_HI_GRID_JDSA",
+      "delta_sim3_ate": -0.1574804648688895,
+      "delta_se3_ate": 2.158398041641294,
+      "sim3_change_percent": -25.061411437263015,
+      "se3_change_percent": 223.31837226279387,
+      "candidate_path_ratio": 0.8609807280345015,
+      "reference_path_ratio": 1.0177860417812918,
+      "keyframe_jaccard": 1.0
+    },
+    {
+      "candidate": "A5_HI_GRID_SHIFT_JDSA",
+      "reference": "SPLAT_JDSA",
+      "delta_sim3_ate": 0.09258536412429202,
+      "delta_se3_ate": 1.87178901306899,
+      "sim3_change_percent": 24.47325355338592,
+      "se3_change_percent": 149.3702141979791,
+      "candidate_path_ratio": 0.8609807280345015,
+      "reference_path_ratio": 0.9374506286401508,
+      "keyframe_jaccard": 1.0
+    },
+    {
+      "candidate": "A5_HI_GRID_SHIFT_JDSA",
+      "reference": "A5",
+      "delta_sim3_ate": -0.30988363352599285,
+      "delta_se3_ate": 1.3226179948331391,
+      "sim3_change_percent": -39.688908600635195,
+      "se3_change_percent": 73.38534662634211,
+      "candidate_path_ratio": 0.8609807280345015,
+      "reference_path_ratio": 1.0543455757228184,
+      "keyframe_jaccard": 1.0
+    },
+    {
+      "candidate": "A5_HI_GRID_SHIFT_JDSA",
+      "reference": "A5_SPLAT_JDSA",
+      "delta_sim3_ate": -0.15678735994614773,
+      "delta_se3_ate": -1.1158454355042444,
+      "sim3_change_percent": -24.978662461955103,
+      "se3_change_percent": -26.31242330906164,
+      "candidate_path_ratio": 0.8609807280345015,
+      "reference_path_ratio": 0.8153779048086522,
+      "keyframe_jaccard": 1.0
+    }
+  ]
+}

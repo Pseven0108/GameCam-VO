@@ -1,0 +1,3 @@
+2026-11-28 Asia/Shanghai
+User explicitly approved TASK011E R4: Storage & Resume.
+Stream-compress in Snapshot Collector, without staging a full2.8GB raw file. Preserve all30 BA inputs, Tensor alias/dtype/shape/stride/storage_offset, RNG, and10GiB safety floor. Fully verify reading and support the future FSR reader without executing FSR. Use independent Attempt ID and snapshot directory. Preserve R1/R2/R3 failures and all successes. Only retry the failed A0; reuse19 caches and A4/A7/A5, then A1 and remaining frozen Canary; after15 engineering terminals continue the remaining270. No BA formula, CUDA extension, arm parameters, seeds43/44/45,19VIPER windows, 640x360,buffer500,stride1,execution order or10GiB floor change.

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\aaa\GameCam-VO\operations\TASK011E_ARCHIVE_RECOVERY_R5_20261128\prepare_recovery.py", line 131, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\aaa\GameCam-VO\operations\TASK011E_ARCHIVE_RECOVERY_R5_20261128\prepare_recovery.py", line 39, in main
+    identity=json.loads((TASK/'configs/ATTEMPT_IDENTITY.json').read_text());old_id=identity['attempt_id'];new_id='R5_'+uuid.uuid4().hex
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\aaa\envs\gamecam-vo\Lib\pathlib.py", line 1059, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 568: illegal multibyte sequence

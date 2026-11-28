@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "script": "legacy_test_stream_snapshot_io.py",
+      "returncode": 0,
+      "tail": "\ntest_seek_across_blocks_and_readinto (__main__.StreamTests) ... ok\ntest_source_values_and_unused_storage_unchanged (__main__.StreamTests) ... ok\ntest_truncation_rejected (__main__.StreamTests) ... ok\n\n----------------------------------------------------------------------\nRan 25 tests in 0.793s\n\nOK\n"
+    },
+    {
+      "script": "legacy_test_archive_and_collector.py",
+      "returncode": 0,
+      "tail": "llectorTests) ... ok\ntest_dedup_does_not_duplicate_stable_full_storages (__main__.ArchiveCollectorTests) ... ok\ntest_generic_native_output_archive_is_byte_exact (__main__.ArchiveCollectorTests) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 1.913s\n\nOK\n"
+    },
+    {
+      "script": "legacy_test_startup_and_supervision.py",
+      "returncode": 0,
+      "tail": "main__.ReleaseRegression) ... ok\ntest_watchdog_ignores_not_started_success_and_running (__main__.ReleaseRegression) ... ok\ntest_watchdog_records_failure_before_exit (__main__.ReleaseRegression) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.379s\n\nOK\n"
+    },
+    {
+      "script": "legacy_test_resume_contract.py",
+      "returncode": 0,
+      "tail": "(__main__.ResumeContract) ... ok\ntest_only_exact_three_successes_are_reused_without_rewrite (__main__.ResumeContract) ... ok\ntest_unregistered_current_file_is_preserved (__main__.ResumeContract) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.028s\n\nOK\n"
+    },
+    {
+      "script": "r5_test_recovery_prefix.py",
+      "returncode": 0,
+      "tail": "s/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.336s\n\nOK\n"
+    }
+  ],
+  "models_started": 0,
+  "source_legacy_tests_unchanged": true,
+  "when_unix": 1795872023.4623678
+}

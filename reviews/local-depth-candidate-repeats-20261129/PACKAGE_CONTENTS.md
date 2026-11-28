@@ -1,0 +1,5 @@
+# Complete evidence for the stopped paired-repeat stage
+
+12 planned slots; 4 complete new seed43 trajectories, 1 failed seed44 attempt and 7 unstarted slots. Zero retries. The full package includes every generated trajectory, native keyframe/frontend state, all auxiliary NPZ proposals including the failed attempt, raw logs, configurations, RNG receipts, source, tests and figures. Excludes raw input RGB/GT files, model weights, compiled extensions, Python environments, credentials, prior-model caches and upstream demonstration JPEGs. The source JPEGs remain unchanged in their original location; their identities remain in the frozen input/protection records. Their identities and authorized local paths are recorded. No server connection or experiment change.
+
+Start at FINAL_REVIEW.md, candidate/configs/PROTOCOL.json, candidate/evaluation/ALL_PLANNED_RUN_STATUS.csv and COMPLETED_RUN_METRICS.csv. Historical exploratory trajectories never substitute for missing repeats. The all12 evaluator is retained as an unexecuted planned script; actual scores came from evaluate_partial.py.

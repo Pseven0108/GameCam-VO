@@ -27,3 +27,10 @@
 [完整评审](reviews/local-a5-grid-shift-pilot-20261129/candidate/FINAL_REVIEW.md) · [完整原始ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-a5-grid-shift-pilot-20261129/GAMECAM_LOCAL_A5_GRID_SHIFT_PILOT_REVIEW.zip)
 
 新增一次64帧本地运行，历史对照复用。Sim3 ATE=0.470898，SE3 ATE=3.124910，路径/GT=0.860981。相对A5＋网格，形状改善但尺度收缩，暂不推广；未操作服务器实验。
+
+
+## 2026-11-29：两个候选的12次配对重复验证
+
+[完整报告](reviews/local-depth-candidate-repeats-20261129/FINAL_REVIEW.md) · [完整原始ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-candidate-repeats-20261129/GAMECAM_LOCAL_DEPTH_CANDIDATE_REPEATS_REVIEW.zip)
+
+计划四组×Seed43/44/45。实际4次完整成功、1次CUDA错误停止、7次未启动，0次重试。三种子重复性尚未建立；历史成绩不填补缺失。一项Train开发窗口，不接触服务器实验。

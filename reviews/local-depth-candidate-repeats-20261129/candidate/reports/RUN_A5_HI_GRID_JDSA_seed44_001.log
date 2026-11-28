@@ -1,0 +1,48 @@
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 183, in <module>
+    try:main()
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 152, in main
+    tracker.run(stream)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/tracker.py", line 69, in run
+    self.frontend(force_to_add_keyframe, self.event_writer)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 130, in wrapped
+    return call(front,*args,**kwargs)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/frontend.py", line 224, in __call__
+    self.__update(force_to_add_keyframe, event_writer)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/frontend.py", line 63, in __update
+    self.graph.add_proximity_factors(self.t1-5, max(self.t1-self.frontend_window, 0),
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/factor_graph.py", line 486, in add_proximity_factors
+    self.add_factors(ii, jj, remove)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/factor_graph.py", line 142, in add_factors
+    self.corr = corr if self.corr is None else self.corr.cat(corr)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/modules/droid_net/corr.py", line 71, in cat
+    self.corr_pyramid[i] = torch.cat([self.corr_pyramid[i], other.corr_pyramid[i]], dim=0)
+RuntimeError: CUDA driver error: device not ready
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 183, in <module>
+    try:main()
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 152, in main
+    tracker.run(stream)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/tracker.py", line 69, in run
+    self.frontend(force_to_add_keyframe, self.event_writer)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/candidate/scripts/run_arm.py", line 130, in wrapped
+    return call(front,*args,**kwargs)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/frontend.py", line 224, in __call__
+    self.__update(force_to_add_keyframe, event_writer)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/frontend.py", line 63, in __update
+    self.graph.add_proximity_factors(self.t1-5, max(self.t1-self.frontend_window, 0), 
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/factor_graph.py", line 486, in add_proximity_factors
+    self.add_factors(ii, jj, remove)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/factor_graph.py", line 142, in add_factors
+    self.corr = corr if self.corr is None else self.corr.cat(corr)
+  File "/mnt/d/aaa/GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129/upstream/DROID-W/src/modules/droid_net/corr.py", line 71, in cat
+    self.corr_pyramid[i] = torch.cat([self.corr_pyramid[i], other.corr_pyramid[i]], dim=0)
+RuntimeError: CUDA driver error: device not ready

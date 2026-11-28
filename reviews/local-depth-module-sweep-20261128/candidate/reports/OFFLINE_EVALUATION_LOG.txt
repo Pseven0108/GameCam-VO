@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\aaa\GameCam-VO-MODULE-SWEEP-20261128\candidate\scripts\evaluate_sweep.py", line 93, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\aaa\GameCam-VO-MODULE-SWEEP-20261128\candidate\scripts\evaluate_sweep.py", line 42, in main
+    if not np.all(z['disparity_after']>=1e-5):raise RuntimeError('Auxiliary floor not applied')
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Auxiliary floor not applied

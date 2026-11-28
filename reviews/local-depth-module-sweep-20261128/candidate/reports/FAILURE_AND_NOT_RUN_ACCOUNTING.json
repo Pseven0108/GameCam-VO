@@ -1,0 +1,49 @@
+{
+  "planned_tracker_arms": 13,
+  "completed_tracker_arms": 10,
+  "failed_tracker_arms": 1,
+  "dependent_not_run": 2,
+  "arms": [
+    {
+      "arm": "VDA_STREAM",
+      "output_exists": true,
+      "complete": false,
+      "status": "FAILED_CUDA_DRIVER_DEVICE_NOT_READY",
+      "last_motion_filter_receipt": {
+        "index": 29,
+        "rgb_id": 1687,
+        "keyframes": 23,
+        "frames": 64
+      },
+      "receipt_is_not_completed_frontend_frame": true,
+      "failure_location": "src/modules/droid_net/corr.py::CorrBlock.cat / torch.cat",
+      "log_sha256": "cc3c072c4bb4f8bdc155703b436b96c0ea27702412c40b23113cd723193b940b",
+      "root_cause": "UNESTABLISHED: no evidence distinguishes driver/WSL/resource causes",
+      "OOM_claim": false,
+      "retry_count": 0
+    },
+    {
+      "arm": "VDA_TTA",
+      "output_exists": false,
+      "complete": false,
+      "status": "NOT_RUN_DEPENDENT_ON_FAILED_VDA_STREAM",
+      "retry_count": 0
+    },
+    {
+      "arm": "VDA_UNIFORM",
+      "output_exists": false,
+      "complete": false,
+      "status": "NOT_RUN_DEPENDENT_ON_FAILED_VDA_STREAM",
+      "retry_count": 0
+    }
+  ],
+  "premodel_failure": {
+    "attempt": "BASE_001",
+    "reason": "import-name collision before model construction",
+    "actual_control": "BASE_002",
+    "failed_GPU_workload_retried": false
+  },
+  "scalix": "BLOCKED_OFFICIAL_HEAD_AND_WEIGHTS_NOT_VERIFIED",
+  "all_GPU_workloads_terminated": true,
+  "remote_connections": 0
+}

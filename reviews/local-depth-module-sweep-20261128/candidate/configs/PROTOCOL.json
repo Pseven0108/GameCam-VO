@@ -1,0 +1,18 @@
+{
+  "task":"All previously discussed untried depth-prior modules, isolated local screening",
+  "source":"c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "dataset":"VIPER Train Day004 RGB1658-1721",
+  "frames":64,"image_hw":[360,640],"stride":1,"buffer":96,"seed":43,
+  "gamma_depth":0.01,
+  "order":["BASE","A5","UNIDEPTH","UNIDEPTH_RANK","UNIDEPTH_UNIFORM","SPLAT_JDSA","A5_SPLAT_JDSA","HI_GRID_JDSA","A5_HI_GRID_JDSA","VDA_SINGLE","VDA_STREAM","VDA_TTA","VDA_UNIFORM"],
+  "original_plus_module_explicit":["UNIDEPTH","SPLAT_JDSA","HI_GRID_JDSA","VDA_STREAM"],
+  "model_replacement_scope":"All depth predictions including initialization; original Tracker, U/UBA, Final BA and Filler retained. Frozen camera K supplied where model supports it.",
+  "model_specific_strength_scope":"Frontend main-loop Local BA only, using own predicted error or own Flip disagreement. Never transfer Metric3D confidence onto replacement-model depth.",
+  "unidepth":{"resolution_level":0,"precision":"official infer FP16 decorator","reliability":"predicted scale-invariant error; lower is better; strength=1-0.5*within-frame ascending midrank; uniform matches source support mass"},
+  "vda":{"encoder":"vits","metric":true,"input_size":518,"precision":"official streaming autocast","single":"clear temporal cache before every frame; same weights and preprocessing","stream":"official causal one-frame API, original timestamps","tta":"two independent normal/flip causal caches; g=clip(exp(-abs(log(d/flip_d))/0.15),0.5,1); uniform matches support mean; not calibrated variance"},
+  "jdsa":{"scope":"Frontend main-loop Local BA; one auxiliary fixed-pose depth/scale step before native joint BA, at most once per input RGB","variant":"concept transfer with original DROID-W UBA geometry terms; not full author-system reproduction","splat_unknowns":"one scale and shift per source frame","hi_unknowns":"5x5 bilinear scale grid per source, no shift","alpha":0.01,"ep":0.1,"lm":0.0001,"positivity":"reject whole source update if corrected positive prior becomes nonpositive; record rejected proposals","precision":"float64 Schur reduction; write original float32 fields","a5":"retained original Metric3D A5 map; multiplies prior factor only in auxiliary JDSA; native BA keeps established A5 alpha/eta interpolation"},
+  "evaluation":{"primary":"one global Sim3 ATE on full64 poses","secondary":["SE3 ATE","raw path ratio","RPE1/15","KF IDs","runtime/VRAM","negative disparity"],"interpretation":"single-window development screen; no significance, generalization, or promotion claim; no GT-guided parameter retuning"},
+  "stop_policy":"A failed module stops its own downstream dependent arms; preserve failure, do not retry model workloads; independent modules may continue. No overwrite/recompute of successful runs.",
+  "scalix":"source/weight/GT admission first; no training and no invented pretrained uncertainty head",
+  "remote_connections":0,"production_edits":0,"publication_authorized":false
+}

@@ -1,0 +1,3 @@
+# Post-run CPU validator fix
+
+The first final validation call stopped with KeyError: rpe1_translation_relative_pct_median. The established full-sequence scorer returns additional RPE statistics that the local compact scorer does not implement. The validator was corrected to compare the shared fields (pair count, translation RMSE, rotation RMSE), matching the earlier local pilots. No metric formula, tolerance, source of GT, model input, protocol, or run result was changed. Only CPU validation was rerun; GPU runs remain exactly4 with zero retries. The traceback occurred before FINAL_VALIDATION.json was written.

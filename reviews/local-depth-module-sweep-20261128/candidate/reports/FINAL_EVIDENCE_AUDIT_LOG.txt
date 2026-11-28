@@ -1,0 +1,92 @@
+{
+  "prior_files_checked": 256,
+  "resources": [
+    {
+      "variant": "unidepth",
+      "frames": 64,
+      "strict_load": true,
+      "mean_cache_seconds": 0.16238856249856326,
+      "median_cache_seconds": 0.13445829998818226,
+      "warm_median_cache_seconds": 0.1338529499771539,
+      "peak_allocated_GiB": 1.7603321075439453,
+      "peak_reserved_GiB": 1.919921875,
+      "timing_scope": "inference + raw-array conversion/compression/hash, not pure network time"
+    },
+    {
+      "variant": "vda_single",
+      "frames": 64,
+      "strict_load": true,
+      "mean_cache_seconds": 0.1092054046866906,
+      "median_cache_seconds": 0.09897724995971657,
+      "warm_median_cache_seconds": 0.09897724995971657,
+      "peak_allocated_GiB": 0.40770673751831055,
+      "peak_reserved_GiB": 0.53125,
+      "timing_scope": "inference + raw-array conversion/compression/hash, not pure network time"
+    },
+    {
+      "variant": "vda_stream",
+      "frames": 64,
+      "strict_load": true,
+      "mean_cache_seconds": 0.12017771719092707,
+      "median_cache_seconds": 0.1138543999986723,
+      "warm_median_cache_seconds": 0.1138543999986723,
+      "peak_allocated_GiB": 1.2366080284118652,
+      "peak_reserved_GiB": 1.439453125,
+      "timing_scope": "inference + raw-array conversion/compression/hash, not pure network time"
+    },
+    {
+      "variant": "vda_flip",
+      "frames": 64,
+      "strict_load": true,
+      "mean_cache_seconds": 0.11595368281632545,
+      "median_cache_seconds": 0.1102781500085257,
+      "warm_median_cache_seconds": 0.11024599999655038,
+      "peak_allocated_GiB": 1.2366080284118652,
+      "peak_reserved_GiB": 1.439453125,
+      "timing_scope": "inference + raw-array conversion/compression/hash, not pure network time"
+    }
+  ],
+  "auxiliary": [
+    {
+      "arm": "SPLAT_JDSA",
+      "events": 40,
+      "source_visits": 632,
+      "accepted_source_visits": 615,
+      "rejected_source_visits": 17,
+      "clamp_pixel_visits": 142247,
+      "maximum_small_system_condition": 197.90600038136094,
+      "condition_scope": "auxiliary scale/grid reduced system, not full native joint-BA condition"
+    },
+    {
+      "arm": "A5_SPLAT_JDSA",
+      "events": 40,
+      "source_visits": 632,
+      "accepted_source_visits": 619,
+      "rejected_source_visits": 13,
+      "clamp_pixel_visits": 252656,
+      "maximum_small_system_condition": 82.01315147881759,
+      "condition_scope": "auxiliary scale/grid reduced system, not full native joint-BA condition"
+    },
+    {
+      "arm": "HI_GRID_JDSA",
+      "events": 40,
+      "source_visits": 632,
+      "accepted_source_visits": 632,
+      "rejected_source_visits": 0,
+      "clamp_pixel_visits": 221565,
+      "maximum_small_system_condition": 1.3110752583575658,
+      "condition_scope": "auxiliary scale/grid reduced system, not full native joint-BA condition"
+    },
+    {
+      "arm": "A5_HI_GRID_JDSA",
+      "events": 40,
+      "source_visits": 633,
+      "accepted_source_visits": 633,
+      "rejected_source_visits": 0,
+      "clamp_pixel_visits": 305184,
+      "maximum_small_system_condition": 1.1643984443829478,
+      "condition_scope": "auxiliary scale/grid reduced system, not full native joint-BA condition"
+    }
+  ],
+  "endpoint_comparisons": 21
+}

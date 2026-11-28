@@ -1,0 +1,47 @@
+test_changed_artifact_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmp6zssjd2f/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_changed_old_failure_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmp_5lzm_h0/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_changed_terminal_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmpxcy8wrnm/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_exact50_prefix_passes (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmpg2nrgayc/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_failed_job_change_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmpaawbttqy/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reordered_prefix_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmpyclqwu90/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_replaced_reference_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmpyc5jdtaz/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_science_and_approval_frozen (__main__.Reuse) ... ok
+test_unregistered_job_stops (__main__.Reuse) ... FAIL
+test_wrong_prefix_count_stops (__main__.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/cpu_test_tmp/tmptggzxs4k/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>
+  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+
+======================================================================
+FAIL: test_unregistered_job_stops (__main__.Reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R6_2fc717e16ca740dcbd0ed14cfcc501ed/repo/experiments/TASK011E/test_recovery_prefix.py", line 48, in test_unregistered_job_stops
+    with self.assertRaises(ValueError):verify_reused_job(self.task,self.plan[35])
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.480s
+
+FAILED (failures=1)

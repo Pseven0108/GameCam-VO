@@ -1,0 +1,17 @@
+test_archival_cannot_overwrite_conflicting_logical_path (__main__.ArchiveCollectorTests) ... ok
+test_archive_reader_after_transferred_temporary_removed (__main__.ArchiveCollectorTests) ... /opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+ok
+test_archive_reconstructs_same_compressed_and_raw_SHA (__main__.ArchiveCollectorTests) ... ok
+test_collector_duplicate_attempt_directory_rejected (__main__.ArchiveCollectorTests) ... ok
+test_collector_preserves_eligibility (__main__.ArchiveCollectorTests) ... ok
+test_collector_rejects_changed_alpha (__main__.ArchiveCollectorTests) ... ok
+test_complete_collector_continuous_snapshots_and_legacy_30_hashes (__main__.ArchiveCollectorTests) ... ok
+test_corrupted_local_object_is_rejected (__main__.ArchiveCollectorTests) ... ok
+test_dedup_does_not_duplicate_stable_full_storages (__main__.ArchiveCollectorTests) ... ok
+test_generic_native_output_archive_is_byte_exact (__main__.ArchiveCollectorTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.934s
+
+OK

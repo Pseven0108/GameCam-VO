@@ -1,0 +1,32 @@
+test_30_input_complete_roundtrip (__main__.StreamTests) ... /opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+ok
+test_alias_offset_noncontiguous_stride (__main__.StreamTests) ... ok
+test_all_native_dtypes_and_empty_tensor (__main__.StreamTests) ... ok
+test_compressed_block_corruption_rejected (__main__.StreamTests) ... ok
+test_duplicate_destination_never_overwrites (__main__.StreamTests) ... ok
+test_footer_corruption_rejected (__main__.StreamTests) ... ok
+test_incompressible_block_preserves_exact_bytes (__main__.StreamTests) ... ok
+test_index_corruption_rejected (__main__.StreamTests) ... ok
+test_legacy_raw_snapshot_reader_remains_compatible (__main__.StreamTests) ... ok
+test_manifest_detects_changed_alias_graph (__main__.StreamTests) ... ok
+test_manifest_detects_changed_unused_storage (__main__.StreamTests) ... ok
+test_midstream_space_failure_preserves_partial_and_no_commit_footer (__main__.StreamTests) ... ok
+test_negative_zero_scalar_bits_and_nested_types (__main__.StreamTests) ... ok
+test_no_space_fails_before_header_with_partial_retained (__main__.StreamTests) ... ok
+test_observer_does_not_change_RNG_or_initialize_CUDA (__main__.StreamTests) ... ok
+test_original_torch_load_via_seekable_reader (__main__.StreamTests) ... ok
+test_per_frame_and_complete_raw_serialization_SHA (__main__.StreamTests) ... ok
+test_raw_buffer_bounded_no_uncompressed_disk_file (__main__.StreamTests) ... ok
+test_registered_file_SHA_mismatch_rejected (__main__.StreamTests) ... ok
+test_registered_raw_SHA_mismatch_rejected (__main__.StreamTests) ... ok
+test_reserved_metadata_codec_key_is_rejected (__main__.StreamTests) ... ok
+test_safety_floor_cannot_be_lowered (__main__.StreamTests) ... ok
+test_seek_across_blocks_and_readinto (__main__.StreamTests) ... ok
+test_source_values_and_unused_storage_unchanged (__main__.StreamTests) ... ok
+test_truncation_rejected (__main__.StreamTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.763s
+
+OK

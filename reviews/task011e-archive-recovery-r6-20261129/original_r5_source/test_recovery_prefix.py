@@ -1,0 +1,59 @@
+"""CPU-only tests for exact-prefix reuse and source-bound archive references."""
+import csv,hashlib,json,pathlib,tempfile,unittest
+from resume_support import verify_reused_successes,verify_reused_job
+
+def write(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x))
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+class Reuse(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory();r=pathlib.Path(self.tmp.name);self.task=r/'new';self.old=r/'old'
+        write(self.old/'configs/ATTEMPT_IDENTITY.json',dict(attempt_id='old'))
+        self.plan=[];records=[]
+        for n in range(36):
+            key=f'key_{n:03d}';j=dict(job_key=key,arm='A0',seed='43',order=str(n+1));self.plan.append(j)
+            if n==35:
+                write(self.old/'execution_ledger'/key/'TERMINAL.json',dict(status='ENGINEERING_FAILURE',job_key=key));continue
+            run='runs/43/window'+str(n)+'/A0';ledger='execution_ledger/'+key
+            artifact=self.old/run/'value.txt';artifact.parent.mkdir(parents=True);artifact.write_text(str(n))
+            v=dict(status='COMPLETE',job_key=key,arm='A0',seed=43,artifacts=[dict(path=artifact.relative_to(self.old).as_posix(),bytes=artifact.stat().st_size,sha256=digest(artifact))])
+            term=self.old/ledger/'TERMINAL.json';write(term,v)
+            for name in [run,ledger]:
+                target=self.task/name;target.parent.mkdir(parents=True,exist_ok=True);target.symlink_to(self.old/name,target_is_directory=True)
+            records.append(dict(job_key=key,source_stage=str(self.old),ledger_relative=ledger,run_relative=run,terminal=v,terminal_sha256=digest(term)))
+        self.registry=dict(approved_reuse_prefix=35,reused_jobs=records,failed_job='key_035',source_task=str(self.old),failed_terminal_sha256=digest(self.old/'execution_ledger/key_035/TERMINAL.json'))
+        write(self.task/'configs/RESUME_REGISTRY.json',self.registry)
+        with (self.task/'configs/EXECUTION_ORDER.csv').open('w',newline='') as f:
+            w=csv.DictWriter(f,fieldnames=list(self.plan[0]));w.writeheader();w.writerows(self.plan)
+    def tearDown(self):self.tmp.cleanup()
+    def test_exact35_prefix_passes(self):self.assertEqual(len(verify_reused_successes(self.task)),35)
+    def test_changed_terminal_stops(self):
+        (self.old/'execution_ledger/key_000/TERMINAL.json').write_text('{}')
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_changed_artifact_stops(self):
+        (self.old/'runs/43/window0/A0/value.txt').write_text('corrupt')
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_reordered_prefix_stops(self):
+        self.registry['reused_jobs'].reverse();write(self.task/'configs/RESUME_REGISTRY.json',self.registry)
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_wrong_prefix_count_stops(self):
+        self.registry['approved_reuse_prefix']=36;write(self.task/'configs/RESUME_REGISTRY.json',self.registry)
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_failed_job_change_stops(self):
+        self.registry['failed_job']='other';write(self.task/'configs/RESUME_REGISTRY.json',self.registry)
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_changed_old_failure_stops(self):
+        (self.old/'execution_ledger/key_035/TERMINAL.json').write_text('{}')
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_unregistered_job_stops(self):
+        with self.assertRaises(ValueError):verify_reused_job(self.task,self.plan[35])
+    def test_replaced_reference_stops(self):
+        link=self.task/'execution_ledger/key_000';link.unlink();link.mkdir()
+        with self.assertRaises(ValueError):verify_reused_successes(self.task)
+    def test_science_and_approval_frozen(self):
+        real=pathlib.Path(__file__).resolve().parent
+        if not (real/'RUNTIME_AUTHORIZATION.json').exists():self.fail('Missing actual R5 approval')
+        grant=json.loads((real/'RUNTIME_AUTHORIZATION.json').read_text());reg=json.loads((real/'configs/RESUME_REGISTRY.json').read_text())
+        self.assertEqual(len(grant['approved_job_keys']),250)
+        self.assertIn(reg['failed_job'],grant['approved_job_keys'])
+        self.assertFalse({r['job_key'] for r in reg['reused_jobs']} & set(grant['approved_job_keys']))
+if __name__=='__main__':unittest.main(verbosity=2)

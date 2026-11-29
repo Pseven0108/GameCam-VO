@@ -1,0 +1,55 @@
+{
+  "status": "COMPLETE",
+  "tracking_runs": 16,
+  "metrics_rows": 48,
+  "primary": "CAUSAL_EMITTED_COMMON_KF",
+  "comparisons": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "temporal_beats_base": true,
+      "temporal_beats_shared": true,
+      "relative_sim3_vs_base": 0.8291327996469519,
+      "temporal_local_error": 0.508971274984535,
+      "base_local_error": 0.7324287555465759,
+      "shared_local_error": 0.5254721886626629
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "temporal_beats_base": false,
+      "temporal_beats_shared": false,
+      "relative_sim3_vs_base": 4.086041536812875,
+      "temporal_local_error": 6.415297217339462,
+      "base_local_error": 5.600399417243786,
+      "shared_local_error": 6.312293605549138
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "temporal_beats_base": false,
+      "temporal_beats_shared": false,
+      "relative_sim3_vs_base": 0.8984765595421487,
+      "temporal_local_error": 1.0361102789001915,
+      "base_local_error": 0.9734268913729373,
+      "shared_local_error": 1.020374563050917
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "temporal_beats_base": false,
+      "temporal_beats_shared": true,
+      "relative_sim3_vs_base": 0.7978669086350619,
+      "temporal_local_error": 0.3680256156075923,
+      "base_local_error": 0.3296679574588194,
+      "shared_local_error": 0.3702385995584667
+    }
+  ],
+  "temporal_scale_gate_passed": false,
+  "audit_checks_passed": 16,
+  "original_inputs_preserved": true,
+  "seed_count": 1,
+  "formal_generalization_established": false,
+  "end_to_end_real_time_established": false,
+  "remote_connections": 0
+}

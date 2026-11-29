@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-30",
+  "scope": "Four additional local seed43 controls, using all the same frozen windows; original 16-run schedule and gate remain unchanged.",
+  "reason": "Code review, before inspecting any new comparison GT scores, found that replacing raw Metric3D spatial targets by frozen current-map-shaped targets changes the prior even at log scale zero. This zero-scale control isolates that map-shape regularization effect from learned scale correction.",
+  "arm": "MAP_SHAPE_ZERO",
+  "method": "Use exactly the same prefix observer, geometric admission, target support, cloned prior replacement and native BA schedule. Set every accepted log scale to zero, so the target equals the frozen current-map disparity. No scale inference correction or temporal parameters.",
+  "maximum_additional_tracking_runs": 4,
+  "execution": "Run only after the original comparison schedule completes; no concurrent GPU jobs; stop on first error and retain artifacts.",
+  "source": "Direct copies of the immutable R3 runner and controller with only arm admission, controller import and the zero-scale state block changed; original files untouched.",
+  "comparison": "Supplemental equal-set evaluation on the five-way common causal-emission timestamp intersection. Report all five methods, not only a chosen winner. Original four-way primary gate stays separately reported.",
+  "GT_policy": "No GT or candidate scores used to set this control or any parameter. GT remains in the separate CPU scoring process.",
+  "publication_note": "R3 core has16 conditions plus4 identifiability controls; with two retained earlier engineering interruptions, total starts are22 if all additional conditions launch."
+}

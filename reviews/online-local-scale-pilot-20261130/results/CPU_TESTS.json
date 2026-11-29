@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "SHARED_SCALE_known_uniform_scale",
+      "error": 0.0
+    },
+    {
+      "name": "TEMPORAL_SCALE_known_uniform_scale",
+      "error": 0.0
+    },
+    {
+      "name": "temporal_recovers_smooth_drift",
+      "shared_error": 0.34787667616294976,
+      "temporal_error": 0.029660188936121785
+    },
+    {
+      "name": "one_large_outlier_does_not_dominate",
+      "median_log_error": 0.008788899403837636
+    },
+    {
+      "name": "online_order_and_offline_filler_temporary_slots",
+      "passed": true
+    },
+    {
+      "name": "depth_disparity_scale_direction",
+      "passed": true
+    }
+  ],
+  "torch_imported": false,
+  "gpu_used": false
+}

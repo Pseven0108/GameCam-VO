@@ -1,0 +1,81 @@
+{
+  "status": "COMPLETE",
+  "extra_runs": 4,
+  "comparisons": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "temporal_beats_zero": true,
+      "shared_beats_zero": true,
+      "zero_beats_base": true,
+      "temporal_error": 0.508971274984535,
+      "zero_error": 0.5778346009237175
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "temporal_beats_zero": false,
+      "shared_beats_zero": false,
+      "zero_beats_base": false,
+      "temporal_error": 6.415297217339462,
+      "zero_error": 5.767539787309027
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "temporal_beats_zero": false,
+      "shared_beats_zero": false,
+      "zero_beats_base": false,
+      "temporal_error": 1.0361102789001915,
+      "zero_error": 1.0009503086282066
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "temporal_beats_zero": true,
+      "shared_beats_zero": true,
+      "zero_beats_base": false,
+      "temporal_error": 0.3680256156075923,
+      "zero_error": 0.4048104143185566
+    }
+  ],
+  "temporal_wins_vs_zero": 2,
+  "audits": [
+    {
+      "window": "train_004_01658-01721",
+      "arm": "MAP_SHAPE_ZERO",
+      "future_reads": 0,
+      "target_ba_calls": 198,
+      "all_scales_zero": true,
+      "complete": "COMPLETE"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "arm": "MAP_SHAPE_ZERO",
+      "future_reads": 0,
+      "target_ba_calls": 119,
+      "all_scales_zero": true,
+      "complete": "COMPLETE"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "arm": "MAP_SHAPE_ZERO",
+      "future_reads": 0,
+      "target_ba_calls": 119,
+      "all_scales_zero": true,
+      "complete": "COMPLETE"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "arm": "MAP_SHAPE_ZERO",
+      "future_reads": 0,
+      "target_ba_calls": 38,
+      "all_scales_zero": true,
+      "complete": "COMPLETE"
+    }
+  ],
+  "original_four_way_gate_unchanged": true,
+  "GT_only_in_CPU_scorer": true,
+  "original_inputs_unchanged": true,
+  "remote_connections": 0
+}

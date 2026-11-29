@@ -1,0 +1,64 @@
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 266, in <module>
+    main()
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 207, in main
+    tracker.run(stream)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/tracker.py", line 69, in run
+    self.frontend(force_to_add_keyframe, self.event_writer)
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 173, in wrapped
+    result = call(front, *values, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/frontend.py", line 219, in __call__
+    self.__initialize()
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/frontend.py", line 141, in __initialize
+    self.graph.add_proximity_factors(0, 0, rad=2, nms=2, thresh=self.frontend_thresh, remove=False)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 486, in add_proximity_factors
+    self.add_factors(ii, jj, remove)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 148, in add_factors
+    target, _ = self.video.reproject(ii, jj)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/depth_video.py", line 252, in reproject
+    pops.projective_transform(Gs, self.disps[None], self.intrinsics[None], ii, jj)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/geom/projective_ops.py", line 114, in projective_transform
+    X0, Jz = iproj(depths[:,ii], intrinsics[:,ii], jacobian=jacobian)       # camere to world projection, format: [x, y, 1, depth]
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/geom/projective_ops.py", line 38, in iproj
+    torch.arange(ht).to(disps.device).float(),
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 266, in <module>
+    main()
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 207, in main
+    tracker.run(stream)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/tracker.py", line 69, in run
+    self.frontend(force_to_add_keyframe, self.event_writer)
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/run_native.py", line 173, in wrapped
+    result = call(front, *values, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/frontend.py", line 219, in __call__
+    self.__initialize()
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/frontend.py", line 141, in __initialize
+    self.graph.add_proximity_factors(0, 0, rad=2, nms=2, thresh=self.frontend_thresh, remove=False)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 486, in add_proximity_factors
+    self.add_factors(ii, jj, remove)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 148, in add_factors
+    target, _ = self.video.reproject(ii, jj)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/depth_video.py", line 252, in reproject
+    pops.projective_transform(Gs, self.disps[None], self.intrinsics[None], ii, jj)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/geom/projective_ops.py", line 114, in projective_transform
+    X0, Jz = iproj(depths[:,ii], intrinsics[:,ii], jacobian=jacobian)       # camere to world projection, format: [x, y, 1, depth]
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/geom/projective_ops.py", line 38, in iproj
+    torch.arange(ht).to(disps.device).float(),
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

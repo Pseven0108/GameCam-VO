@@ -1,0 +1,140 @@
+{
+  "event": 16,
+  "input_timestamp": 42,
+  "candidate_timestamp": 42,
+  "maximum_observed_timestamp": 41,
+  "earliest_timestamp": 21,
+  "excluded_current_candidate": true,
+  "settled_timestamps": [
+    21,
+    23,
+    26,
+    31,
+    33,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "observation": {
+    "status": "ESTIMATED",
+    "admitted_frames": 11,
+    "pixels": 6359,
+    "scale": 1.1416232536706588,
+    "log_scale": 0.1324511563411681,
+    "between_frame_log_mad": 0.08907954443127775,
+    "first_half_scale": null,
+    "first_half_frames": 3,
+    "second_half_scale": 1.1131697985809703,
+    "second_half_frames": 8,
+    "half_log_difference": null
+  },
+  "per_keyframe": [
+    {
+      "kf": 0,
+      "index": 21,
+      "pixels": 98,
+      "admitted": false,
+      "log_scale": null,
+      "log_mad": null
+    },
+    {
+      "kf": 1,
+      "index": 23,
+      "pixels": 177,
+      "admitted": true,
+      "log_scale": 0.8287836810709917,
+      "log_mad": 0.126970233154859
+    },
+    {
+      "kf": 2,
+      "index": 26,
+      "pixels": 281,
+      "admitted": true,
+      "log_scale": 0.7543257250893478,
+      "log_mad": 0.1856766879602172
+    },
+    {
+      "kf": 3,
+      "index": 31,
+      "pixels": 409,
+      "admitted": true,
+      "log_scale": 0.44998594774962797,
+      "log_mad": 0.3261537248645898
+    },
+    {
+      "kf": 4,
+      "index": 33,
+      "pixels": 577,
+      "admitted": true,
+      "log_scale": 0.22095714593098092,
+      "log_mad": 0.20134000948299446
+    },
+    {
+      "kf": 5,
+      "index": 35,
+      "pixels": 571,
+      "admitted": true,
+      "log_scale": 0.22153070077244585,
+      "log_mad": 0.061447789228103344
+    },
+    {
+      "kf": 6,
+      "index": 36,
+      "pixels": 643,
+      "admitted": true,
+      "log_scale": 0.1324511563411681,
+      "log_mad": 0.050573746787828
+    },
+    {
+      "kf": 7,
+      "index": 37,
+      "pixels": 732,
+      "admitted": true,
+      "log_scale": 0.10209544697855644,
+      "log_mad": 0.048760143033851455
+    },
+    {
+      "kf": 8,
+      "index": 38,
+      "pixels": 656,
+      "admitted": true,
+      "log_scale": -0.002161548121044854,
+      "log_mad": 0.07502131258608857
+    },
+    {
+      "kf": 9,
+      "index": 39,
+      "pixels": 815,
+      "admitted": true,
+      "log_scale": 0.11232779308014607,
+      "log_mad": 0.03812840600513834
+    },
+    {
+      "kf": 10,
+      "index": 40,
+      "pixels": 776,
+      "admitted": true,
+      "log_scale": 0.0847414174292761,
+      "log_mad": 0.07287908027892831
+    },
+    {
+      "kf": 11,
+      "index": 41,
+      "pixels": 624,
+      "admitted": true,
+      "log_scale": -0.04704493477661881,
+      "log_mad": 0.04422123001857575
+    }
+  ],
+  "scale_mode": "UNIDEPTH",
+  "target_stamps": [],
+  "log_scales": null,
+  "target_source": "FROZEN_CURRENT_PREFIX_MAP_SHAPE",
+  "GT_read": false,
+  "final_map_read": false,
+  "observer_seconds_including_snapshot_io": 0.06135763500003577
+}

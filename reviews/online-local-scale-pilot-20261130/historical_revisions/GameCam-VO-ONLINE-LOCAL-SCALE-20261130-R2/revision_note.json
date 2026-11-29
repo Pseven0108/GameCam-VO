@@ -1,0 +1,10 @@
+{
+  "revision": 2,
+  "date": "2026-11-30",
+  "previous_attempt": "D:/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130/outputs/train_004_01658-01721__BASE_seed43_001",
+  "previous_outcome": "CUDA out of memory during native initialization, before online observations or a scored trajectory. Original schedule stopped at its first error, and all artifacts were retained.",
+  "engineering_change": "Reuse torch.cuda.set_per_process_memory_fraction(0.8) from the existing successful GameCam-VO-U-LEAP-PILOT-20261130/candidate/scripts/run_arm.py. This bounds the PyTorch allocator and leaves headroom for native extension allocations. The exact cause of the earlier OOM is not independently proven.",
+  "analysis_fix": "Avoid duplicate arm/window keyword arguments when combining the final resource receipt in the CPU scorer; no algorithm change.",
+  "unchanged": ["640x360", "buffer96", "weights", "intrinsics", "native source", "compiled UBA", "gamma_depth", "scale estimator", "smoothing", "scale cap", "seed43", "window selection"],
+  "bounded_schedule": "One documented engineering revision; at most 16 R2 tracking conditions. No silent reattempts within R2, and no remote operations."
+}

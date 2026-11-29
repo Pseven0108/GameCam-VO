@@ -1,0 +1,63 @@
+{
+  "status": "COMPLETE",
+  "proceed": true,
+  "summaries": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "post_bootstrap_motions": 40,
+      "motion_log_scale_IQR": 0.16160053228604593,
+      "motion_scale_p25": 0.7003826512579108,
+      "motion_scale_p75": 0.8232231965453274,
+      "first4_median_scale": 0.670527703768838,
+      "last4_median_scale": 0.6988140136317847,
+      "supported_observer_events": 40,
+      "model_log_scale_IQR": 0.053164318906811614,
+      "passes_development_drift_gate": true
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "post_bootstrap_motions": 16,
+      "motion_log_scale_IQR": 0.14652093734586502,
+      "motion_scale_p25": 1.3028200277755184,
+      "motion_scale_p75": 1.508403949171269,
+      "first4_median_scale": 1.36672425875124,
+      "last4_median_scale": 6.834274640099178,
+      "supported_observer_events": 29,
+      "model_log_scale_IQR": 0.08142999196020939,
+      "passes_development_drift_gate": true
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "post_bootstrap_motions": 23,
+      "motion_log_scale_IQR": 0.4297435875028842,
+      "motion_scale_p25": 0.8817420999100769,
+      "motion_scale_p75": 1.3551171633887755,
+      "first4_median_scale": 1.3740031658689593,
+      "last4_median_scale": 1.0918114562137649,
+      "supported_observer_events": 25,
+      "model_log_scale_IQR": 0.08400103331267228,
+      "passes_development_drift_gate": true
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "post_bootstrap_motions": 8,
+      "motion_log_scale_IQR": 0.01269841726897536,
+      "motion_scale_p25": 1.2166287577185821,
+      "motion_scale_p75": 1.2321765244379332,
+      "first4_median_scale": 1.2324618669649718,
+      "last4_median_scale": 1.210960713651907,
+      "supported_observer_events": 8,
+      "model_log_scale_IQR": 0.1081968947256575,
+      "passes_development_drift_gate": false
+    }
+  ],
+  "gate": ">=4 post-bootstrap motions and log distance-ratio IQR > log(1.1) in >=1 window",
+  "limitation": "Distance-ratio variation can also reflect direction/matching errors and motion noise. This justifies testing a local-scale hypothesis; it does not prove pure scale drift or that UniDepth observes the right correction.",
+  "GT_used_only_in_diagnosis": true,
+  "no_parameters_tuned": true,
+  "remote_connections": 0
+}

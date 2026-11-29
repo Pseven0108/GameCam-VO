@@ -1,0 +1,42 @@
+{
+  "status": "COMPLETE",
+  "summaries": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "events": 40,
+      "spearman_prior_vs_motion_scale": 0.014634146341463417,
+      "median_log_difference": 0.012729250637648959,
+      "opposite_correction_sign_fraction": 0.05,
+      "median_motion_direction_error_degrees": 0.3500439655728959
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "events": 29,
+      "spearman_prior_vs_motion_scale": -0.4364532019704433,
+      "median_log_difference": -2.723444085776162,
+      "opposite_correction_sign_fraction": 1.0,
+      "median_motion_direction_error_degrees": 34.81446693379701
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "events": 25,
+      "spearman_prior_vs_motion_scale": -0.7453846153846154,
+      "median_log_difference": -0.9559464368764032,
+      "opposite_correction_sign_fraction": 0.64,
+      "median_motion_direction_error_degrees": 40.27036990720075
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "events": 8,
+      "spearman_prior_vs_motion_scale": -0.09523809523809526,
+      "median_log_difference": -0.14760734963691235,
+      "opposite_correction_sign_fraction": 0.375,
+      "median_motion_direction_error_degrees": 0.21970790141845098
+    }
+  ],
+  "interpretation": "Descriptive, overlapping time windows are not independent. GT motion-distance ratios can reflect non-scale errors; learned-depth units are not independently calibrated to game units. Correlation/bias do not establish a unique cause or pixel-depth accuracy. No p-values, no tuning, no GT targets used."
+}

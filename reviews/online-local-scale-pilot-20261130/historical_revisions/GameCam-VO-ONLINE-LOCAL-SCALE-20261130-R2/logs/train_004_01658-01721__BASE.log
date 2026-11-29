@@ -1,0 +1,53 @@
+  0%|          | 0/64 [00:00<?, ?it/s]  5%|▍         | 3/64 [00:00<00:02, 23.65it/s]  9%|▉         | 6/64 [00:00<00:02, 25.31it/s] 14%|█▍        | 9/64 [00:00<00:02, 24.33it/s] 19%|█▉        | 12/64 [00:00<00:02, 24.74it/s] 23%|██▎       | 15/64 [00:00<00:02, 24.41it/s] 23%|██▎       | 15/64 [00:00<00:02, 17.17it/s]
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/run_native.py", line 270, in <module>
+    main()
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/run_native.py", line 250, in main
+    full, _ = fill(stream)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/trajectory_filler.py", line 131, in __call__
+    pose_list += self.__fill(timestamps, images, None, intrinsics, dino_features)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/trajectory_filler.py", line 92, in __fill
+    graph.update(N, N+M, motion_only=True, enable_update_uncer=False, enable_udba=True)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 274, in update
+    self.video.ba(target, weight, damping, ii, jj, t0, t1,
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/online_controller.py", line 155, in wrapped
+    return original(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/depth_video.py", line 363, in ba
+    droid_backends.ba(self.poses, self.disps, self.intrinsics[0], self.mono_disps,
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/online_controller.py", line 113, in ba
+    raise RuntimeError('Invalid/potentially future native timestamps')
+RuntimeError: Invalid/potentially future native timestamps
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/run_native.py", line 270, in <module>
+    main()
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/run_native.py", line 250, in main
+    full, _ = fill(stream)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/trajectory_filler.py", line 131, in __call__
+    pose_list += self.__fill(timestamps, images, None, intrinsics, dino_features)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/trajectory_filler.py", line 92, in __fill
+    graph.update(N, N+M, motion_only=True, enable_update_uncer=False, enable_udba=True)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/factor_graph.py", line 274, in update
+    self.video.ba(target, weight, damping, ii, jj, t0, t1, 
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/online_controller.py", line 155, in wrapped
+    return original(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/depth_video.py", line 363, in ba
+    droid_backends.ba(self.poses, self.disps, self.intrinsics[0], self.mono_disps,
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2/online_controller.py", line 113, in ba
+    raise RuntimeError('Invalid/potentially future native timestamps')
+RuntimeError: Invalid/potentially future native timestamps

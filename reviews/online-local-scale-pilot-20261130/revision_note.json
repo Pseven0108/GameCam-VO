@@ -1,0 +1,17 @@
+{
+  "revision": 3,
+  "date": "2026-11-30",
+  "historical_attempts": [
+    {"root": "D:/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130", "outcome": "Initialization CUDA OOM; stopped schedule, no scored trajectory."},
+    {"root": "D:/aaa/GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R2", "outcome": "Day BASE completed all 64 online inputs and Final BA, then an observer timestamp-order guard incorrectly rejected native offline Filler's intentionally unsorted temporary slots. Online seal and raw captures retained; no complete final64 exported."}
+  ],
+  "changes": [
+    "Retain the successful R2 allocator fraction 0.8, reused from existing U-LEAP source.",
+    "Require timestamp ordering only outside offline Filler; continue rejecting future timestamps in every stage, and apply no scale targets in Filler.",
+    "Strengthen pure CPU tests for native Filler temporary queues and rejection of out-of-window observation timestamps.",
+    "CPU resource receipt duplicate-key fix retained."
+  ],
+  "algorithm_parameters_changed": false,
+  "GT_read_before_revision": false,
+  "bounded_schedule": "At most 16 R3 tracking conditions with no silent retries; earlier 2 attempts retained. Identical algorithm parameters, windows, source, weights, native BA and seed43."
+}

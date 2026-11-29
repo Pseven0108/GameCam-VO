@@ -1,0 +1,10 @@
+{
+  "reason": "The first CPU score attempt stopped before metric tables were written because numpy.int64 common timestamps could not be encoded by json.dumps.",
+  "fix": "score_cpu_serialization_fix.py converts the two common timestamp lists to Python int before JSON serialization.",
+  "original_frozen_scorer_preserved": true,
+  "frozen_evaluator_changed": false,
+  "metric_formulas_or_data_changed": false,
+  "tracking_or_GPU_reruns": 0,
+  "parameters_tuned": false,
+  "reproduce_score_entry": "score_cpu_serialization_fix.py"
+}

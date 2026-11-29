@@ -1,0 +1,30 @@
+--- sealed/runtime_local.py
++++ scripts/runtime_local.py
+@@ -16,8 +16,11 @@
+ sys.modules.setdefault('thirdparty',third)
+ 
+ PREVIOUS=ROOT.parent/'GameCam-VO-DROID-SPLAT-CANDIDATE'
+-DATA=PREVIOUS/'candidate/data/train_004_01658-01721'
+-CACHE=PREVIOUS/'candidate/cache/train_004_01658-01721'
++WINDOW=os.environ.get('LOCAL_STUDY_WINDOW')
++if WINDOW not in {w['window'] for w in json.loads((TASK/'configs/PROTOCOL.json').read_text())['windows']}:
++    raise RuntimeError('Missing or unauthorized frozen window identity')
++DATA=TASK/'data'/WINDOW
++CACHE=TASK/'cache'/WINDOW
+ def sha(path):
+     h=hashlib.sha256()
+     with open(path,'rb') as f:
+--- sealed/run_arm.py
++++ scripts/run_arm.py
+@@ -26,9 +26,9 @@
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--arm',required=True)
+     ap.add_argument('--seed',type=int,required=True,choices=[43,44,45]);ap.add_argument('--attempt',default='001');ap.add_argument('--freeze',default='RUN_INPUT_FREEZE_v2.json');a=ap.parse_args()
+-    out=TASK/'outputs'/f'{a.arm}_seed{a.seed}_{a.attempt}'
++    out=TASK/'outputs'/f'{WINDOW}__{a.arm}_seed{a.seed}_{a.attempt}'
+     protocol=json.loads((TASK/'configs/PROTOCOL.json').read_text())
+-    if a.arm not in protocol['order']:raise ValueError('Arm not in frozen protocol')
++    if a.arm not in protocol['arms']:raise ValueError('Arm not in frozen protocol')
+     freeze=json.loads((TASK/'reports'/a.freeze).read_text())
+     for entry in freeze['files']:
+         file_path=entry['path'].replace('D:\\','/mnt/d/').replace('D:/','/mnt/d/').replace('\\','/')

@@ -1,0 +1,58 @@
+{
+  "time": "2026-11-29T10:55:48.161022+08:00",
+  "inventory_sha256": "ef1a48e97385161d433600323f8680cb54aab165bc2720fe55cd4b012178aac3",
+  "excluded_known_early_sequences": [
+    "004",
+    "008",
+    "009",
+    "030",
+    "032",
+    "033"
+  ],
+  "protocol_sha256": "c1fba4af5eef78bd17df7821a67ab224f67db8ee31126f3e5d75665f6164472d",
+  "scores_consulted": false,
+  "windows": [
+    {
+      "window": "train_010_00245-00308",
+      "split": "Train",
+      "sequence": "010",
+      "environment": "Night",
+      "rgb_start": 245,
+      "rgb_end": 308,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 553,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "split": "Train",
+      "sequence": "031",
+      "environment": "Rain",
+      "rgb_start": 42,
+      "rgb_end": 105,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 146,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "split": "Train",
+      "sequence": "034",
+      "environment": "Snow",
+      "rgb_start": 956,
+      "rgb_end": 1019,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 1975,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    }
+  ]
+}

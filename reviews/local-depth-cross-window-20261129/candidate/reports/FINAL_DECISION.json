@@ -1,0 +1,47 @@
+{
+  "status": "COMPLETED_CROSS_WINDOW_SCREEN",
+  "planned": 36,
+  "complete": 36,
+  "scored": 36,
+  "algorithm_failure": 0,
+  "independent_checks": 252,
+  "uniform_memory_policy": true,
+  "window_level_evidence": [
+    {
+      "candidate": "SPLAT_JDSA",
+      "reference": "BASE",
+      "n_complete_windows": 3,
+      "window_units": [
+        "train_010_00245-00308",
+        "train_031_00042-00105",
+        "train_034_00956-01019"
+      ],
+      "mean_window_delta_normalized_sim3": 0.3203400358111282,
+      "t95_low": -1.126629062029556,
+      "t95_high": 1.7673091336518123,
+      "favorable_windows": 2,
+      "all_three_metric_screen_windows": 0,
+      "caveat": "Three selected Train environments are a small exploratory set; seeds are not independent scenes; no universal or metric-metre claim"
+    },
+    {
+      "candidate": "A5_HI_GRID_JDSA",
+      "reference": "A5",
+      "n_complete_windows": 3,
+      "window_units": [
+        "train_010_00245-00308",
+        "train_031_00042-00105",
+        "train_034_00956-01019"
+      ],
+      "mean_window_delta_normalized_sim3": 1.4426654167389004,
+      "t95_low": -4.927227187086085,
+      "t95_high": 7.812558020563885,
+      "favorable_windows": 2,
+      "all_three_metric_screen_windows": 0,
+      "caveat": "Three selected Train environments are a small exploratory set; seeds are not independent scenes; no universal or metric-metre claim"
+    }
+  ],
+  "research_decision": "NEITHER_CANDIDATE_PASSES_JOINT_SHAPE_SCALE_SCREEN_ON_NEW_WINDOWS",
+  "baseline_promotion": false,
+  "next_stage_authorized": false,
+  "server_connections": 0
+}

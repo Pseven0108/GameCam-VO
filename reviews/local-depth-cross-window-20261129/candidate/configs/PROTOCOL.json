@@ -1,0 +1,441 @@
+{
+  "task": "FROZEN_DEPTH_CANDIDATE_CROSS_WINDOW_VALIDATION",
+  "date": "2026-11-29",
+  "authorization": "User approved proceeding with the recommended independent-window validation",
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "windows": [
+    {
+      "window": "train_010_00245-00308",
+      "split": "Train",
+      "sequence": "010",
+      "environment": "Night",
+      "rgb_start": 245,
+      "rgb_end": 308,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 553,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "split": "Train",
+      "sequence": "031",
+      "environment": "Rain",
+      "rgb_start": 42,
+      "rgb_end": 105,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 146,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "split": "Train",
+      "sequence": "034",
+      "environment": "Snow",
+      "rgb_start": 956,
+      "rgb_end": 1019,
+      "frames": 64,
+      "stride": 1,
+      "source_sequence_frames": 1975,
+      "candidate_development_window_overlap": false,
+      "selection": "First eligible Train sequence ID per environment after excluding known earlier pilot/development sequences; arithmetic temporal midpoint; no model/GT-motion scores used",
+      "historical_baseline_exposure": "Not exhaustively excluded; not a blind final test"
+    }
+  ],
+  "schedule": [
+    {
+      "sequence": 1,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__BASE_seed43_001"
+    },
+    {
+      "sequence": 2,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_seed43_001"
+    },
+    {
+      "sequence": 3,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__SPLAT_JDSA_seed43_001"
+    },
+    {
+      "sequence": 4,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 5,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 6,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__SPLAT_JDSA_seed44_001"
+    },
+    {
+      "sequence": 7,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_seed44_001"
+    },
+    {
+      "sequence": 8,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__BASE_seed44_001"
+    },
+    {
+      "sequence": 9,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__SPLAT_JDSA_seed45_001"
+    },
+    {
+      "sequence": 10,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__BASE_seed45_001"
+    },
+    {
+      "sequence": 11,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 12,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_seed45_001"
+    },
+    {
+      "sequence": 13,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__BASE_seed43_001"
+    },
+    {
+      "sequence": 14,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_seed43_001"
+    },
+    {
+      "sequence": 15,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__SPLAT_JDSA_seed43_001"
+    },
+    {
+      "sequence": 16,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 17,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 18,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__SPLAT_JDSA_seed44_001"
+    },
+    {
+      "sequence": 19,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_seed44_001"
+    },
+    {
+      "sequence": 20,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__BASE_seed44_001"
+    },
+    {
+      "sequence": 21,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__SPLAT_JDSA_seed45_001"
+    },
+    {
+      "sequence": 22,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__BASE_seed45_001"
+    },
+    {
+      "sequence": 23,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 24,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_seed45_001"
+    },
+    {
+      "sequence": 25,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__BASE_seed43_001"
+    },
+    {
+      "sequence": 26,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_seed43_001"
+    },
+    {
+      "sequence": 27,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__SPLAT_JDSA_seed43_001"
+    },
+    {
+      "sequence": 28,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 29,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 30,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__SPLAT_JDSA_seed44_001"
+    },
+    {
+      "sequence": 31,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_seed44_001"
+    },
+    {
+      "sequence": 32,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__BASE_seed44_001"
+    },
+    {
+      "sequence": 33,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__SPLAT_JDSA_seed45_001"
+    },
+    {
+      "sequence": 34,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__BASE_seed45_001"
+    },
+    {
+      "sequence": 35,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 36,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_seed45_001"
+    }
+  ],
+  "tracking_attempt_budget": 36,
+  "new_rgb_images": 192,
+  "new_common_prior_forwards": 576,
+  "arms": [
+    "BASE",
+    "A5",
+    "SPLAT_JDSA",
+    "A5_HI_GRID_JDSA"
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "frames": 64,
+  "stride": 1,
+  "buffer": 96,
+  "image_hw": [
+    360,
+    640
+  ],
+  "gamma_depth": 0.01,
+  "precision": "Same native autocast and cached-prior protocol as the sealed local pilot",
+  "allocator": "expandable_segments:False,garbage_collection_threshold:0.7,max_split_size_mb:128",
+  "allocator_fraction": 0.8,
+  "algorithm_modules": "Byte-identical to sealed prior candidates; no new module, tuning, CUDA build or model replacement",
+  "prior_cache": "New shared native/flip Metric3D and FiT3D for each window, reused across all arms/seeds; no GT read by inference",
+  "scope": "Local RTX5060 WSL; separate from remote buffer500 experiments; total frontend effect including native final BA and filler",
+  "pairs": [
+    [
+      "SPLAT_JDSA",
+      "BASE"
+    ],
+    [
+      "A5_HI_GRID_JDSA",
+      "A5"
+    ]
+  ],
+  "metrics": [
+    "global Sim3 ATE",
+    "SE3 ATE",
+    "ATE / GT path length",
+    "RPE1/15 with the same full-trajectory global scale",
+    "raw path ratio",
+    "segment displacement ratios16/32",
+    "keyframe retention",
+    "negative disparity and clamps",
+    "runtime and allocator usage"
+  ],
+  "aggregation": "First paired within each seed/window, then summarize each window; windows—not seeds/pixels/BA calls—are the cross-scene units. Do not average raw ATE alone to claim cross-scene gain",
+  "screen": "No tuning: require complete engineering evidence; report wins/failures per environment; no universal success claim from three windows. Compare shape and scale jointly, with every planned condition retained",
+  "stop": "Any engineering/CUDA/OOM/data-identity failure stops the whole schedule, no automatic retry or skipping. Native initialization failure is recorded as an algorithmic outcome and other arms continue without replacement windows",
+  "forbidden": [
+    "remote connections",
+    "production edits",
+    "CUDA rebuild",
+    "new model weights",
+    "new datasets",
+    "new seeds",
+    "automatic retry",
+    "new modules or combinations",
+    "replacing unsuccessful windows"
+  ],
+  "online_viewer": false,
+  "publication": "Complete original ZIP and expanded files to existing public GitHub; verify before local delivered-ZIP deletion"
+}

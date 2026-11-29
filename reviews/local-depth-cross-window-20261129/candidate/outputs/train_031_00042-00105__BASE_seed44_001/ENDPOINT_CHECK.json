@@ -1,0 +1,214 @@
+{
+  "atol": 1e-05,
+  "rtol": 0.0001,
+  "scope": "one_real_frontend_state",
+  "input_sha256": {
+    "0": "136cefc367fe657efd3e039b4e87a1032000b5121d2ca793591cac653e9ba16c",
+    "1": "897f7f441b1b06392a36759415b5e700c28c7774dcdb9ac9788f6ef4ac284e24",
+    "2": "dd9107934c04e51dad492f648a529a3fcfe9479adacf75e9e2a69fcb585b3e62",
+    "3": "f4337fac3eb9f53204bdfbae2629f95af89d9193a0c605a69fbfca7eaae07839",
+    "4": "ac29722fd686601095255bb90fd55a2bd72fda4ec3172b2861c13c6adfa76e3f",
+    "5": "fe662790b9b243bf7b38c8dcb70f4c7c7dc12739ce3e219dfa77cce769572b7c",
+    "6": "55af023f0701b958df4fde368b8e793f7223497d01c7dcf64c7851f478267a27",
+    "7": "2e49feba9453d85c519e882af46261a3e6793a152dc76e23b32aa1d438c935b5",
+    "8": "fbb4cbea0197024bda82df2b38e415061a819c27b45dfefc3362d21788b01c54",
+    "9": "45f9383f0581230daae1f805e0a534669ed04bbe92d3ab45d74cf52f44230011",
+    "10": "347c60a4d59a4a41b71f8a9524ed9b13dd7b8ce937f920db03d0b2dc4f13a9de",
+    "11": "de5cb3c6bf93b5047eefa2cba287f4f6ee6788c5a39da9fc4b06c325accd0118",
+    "12": "4a0efd5987853cccc3ddef2cc2e9b856c801c2bb0ab78fd03bfcecc08b9ee6bb"
+  },
+  "comparisons": [
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "poses",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "disparities",
+      "bitwise_equal": false,
+      "max_abs": 4.470348358154297e-08,
+      "rmse": 3.832968739408166e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 4.943455911129298e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 7.184729894810645e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 1.862645149230957e-09,
+      "rmse": 2.1098028680661641e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "dx",
+      "bitwise_equal": false,
+      "max_abs": 7.450580596923828e-09,
+      "rmse": 1.1423365021839437e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "dz",
+      "bitwise_equal": false,
+      "max_abs": 5.564652383327484e-08,
+      "rmse": 6.477815509971735e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "poses",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 1.1668893143846995e-08,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "disparities",
+      "bitwise_equal": false,
+      "max_abs": 1.2665987014770508e-07,
+      "rmse": 9.016545560802017e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 8.647733030059604e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 1.3028474917693941e-08,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 3.725290298461914e-09,
+      "rmse": 4.219925079101882e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "dx",
+      "bitwise_equal": false,
+      "max_abs": 3.725290298461914e-08,
+      "rmse": 1.1629923937571355e-08,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "dz",
+      "bitwise_equal": false,
+      "max_abs": 1.2619420886039734e-07,
+      "rmse": 1.4446687904495707e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "poses",
+      "bitwise_equal": false,
+      "max_abs": 1.862645149230957e-09,
+      "rmse": 1.0787316301649858e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "disparities",
+      "bitwise_equal": false,
+      "max_abs": 1.341104507446289e-07,
+      "rmse": 7.77576924069006e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 4.8906670590870045e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 6.919013379660236e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 3.725290298461914e-09,
+      "rmse": 2.591786311929019e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "dx",
+      "bitwise_equal": false,
+      "max_abs": 2.2351741790771484e-08,
+      "rmse": 6.746845710740225e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "dz",
+      "bitwise_equal": false,
+      "max_abs": 1.341104507446289e-07,
+      "rmse": 1.2224103357715048e-09,
+      "within_tolerance": true
+    }
+  ],
+  "all_comparisons_pass": true,
+  "live_inputs_unchanged": true,
+  "interpretation": "Local same-state check only; Native U atomic reductions are not guaranteed bitwise deterministic."
+}

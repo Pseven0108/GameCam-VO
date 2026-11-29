@@ -41,3 +41,10 @@
 [固定阶段报告](reviews/local-depth-candidate-recovery-20261129/FINAL_REVIEW.md) · [完整原始评审ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-candidate-recovery-20261129/GAMECAM_LOCAL_DEPTH_CANDIDATE_RECOVERY_REVIEW.zip)
 
 保留之前4条成功轨迹，补齐8个条件：12/12条件完成，15次总尝试，3次失败现场保留。WSL显存映射/驻留问题通过进程级缓存管理绕行。算法参数未变；资源策略差异如实列出，不能据此宣称统一运行环境的严格重复性。
+
+
+## 2026-11-29：冻结深度先验候选三环境新窗口验证
+
+[固定阶段报告](reviews/local-depth-cross-window-20261129/FINAL_REVIEW.md) · [完整原始评审ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-cross-window-20261129/GAMECAM_LOCAL_DEPTH_CROSS_WINDOW_REVIEW.zip)
+
+Night/Rain/Snow三个Train新窗口，四方案×三种子，36/36完整完成；同一有界显存策略。两个候选均未通过形状＋尺度联合筛选，不晋升Baseline。全部逐种子配对结果保留，不称最终盲测。

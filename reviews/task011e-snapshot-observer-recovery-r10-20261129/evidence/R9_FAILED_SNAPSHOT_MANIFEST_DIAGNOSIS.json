@@ -1,0 +1,951 @@
+{
+  "when_unix": 1795932565.2535155,
+  "path": "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R9_0bfeaf073183444e96d622d2debed3e1/repo/experiments/TASK011E/fixed_state/snapshots/R9_0bfeaf073183444e96d622d2debed3e1/43/val_039_00350-00413/local_ba_000041.pt.gcz.partial",
+  "bytes": 110094867,
+  "sha256": "6b9699567bef3fea3e8657bb1741bfa479aa59ea52d2f81e176cd033236f805c",
+  "source_unchanged": true,
+  "cpu_only": true,
+  "torch_version": "2.1.0+cu118",
+  "stream_verification": {
+    "raw_bytes": 2817601632,
+    "raw_sha256": "1de45e2fa134283b45b5ae0b147ca42a3869f21fc48474641e874e31a9276419",
+    "blocks": 779
+  },
+  "elapsed_seconds": 18.332278966903687,
+  "normalized_manifests_equal": false,
+  "differences": [
+    {
+      "section": "storages",
+      "index": 13,
+      "fields": {
+        "sha256": {
+          "expected": "4152a674501ea701e4b1962ab22e4a5c1389b74f859ac817ac6c8d59687cc720",
+          "actual": "54d44880adc9519b2d695a4b2104312d7d2960d561865c6f228f57194e37436b"
+        }
+      },
+      "expected_tensor_paths": [
+        "root.a5"
+      ],
+      "actual_tensor_paths": [
+        "root.a5"
+      ]
+    }
+  ],
+  "expected_manifest": {
+    "scalar_and_container_sha256": "ffc895f23466c9c2054c332552f9c2d8635feeab2d7d29115d62789d8355fde8",
+    "tensors": [
+      {
+        "path": "root.args.0",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          7
+        ],
+        "stride": [
+          7,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 0,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.1",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 1,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.2",
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 2,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.3",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 3,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.4",
+        "dtype": "torch.float32",
+        "shape": [
+          130,
+          2,
+          45,
+          80
+        ],
+        "stride": [
+          7200,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 4,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.5",
+        "dtype": "torch.float32",
+        "shape": [
+          130,
+          2,
+          45,
+          80
+        ],
+        "stride": [
+          7200,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 5,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.6",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 6,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.7",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 7,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.8",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          384,
+          45,
+          80
+        ],
+        "stride": [
+          1382400,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 8,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.9",
+        "dtype": "torch.float32",
+        "shape": [
+          385
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 9,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.10",
+        "dtype": "torch.float32",
+        "shape": [
+          18,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 10,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.11",
+        "dtype": "torch.int64",
+        "shape": [
+          130
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 11,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.12",
+        "dtype": "torch.int64",
+        "shape": [
+          130
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 12,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.a5",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 13,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.a7",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 14,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.native_valid",
+        "dtype": "torch.bool",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 15,
+        "device": "cuda:0",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.rng.torch_cpu",
+        "dtype": "torch.uint8",
+        "shape": [
+          5056
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 16,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.rng.torch_cuda.0",
+        "dtype": "torch.uint8",
+        "shape": [
+          16
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 17,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      }
+    ],
+    "storages": [
+      {
+        "alias_group": 0,
+        "bytes": 14000,
+        "sha256": "c7ed0ffc518662f40f574663d9f0d96964ccb7f56f5fe0ebb157c87399860dc8",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 1,
+        "bytes": 7200000,
+        "sha256": "863279a505bb349bdb0952c85399424a03cc57cd72f2263a2d03ae937ef406d0",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 2,
+        "bytes": 8000,
+        "sha256": "80094898d12a624f1e9c7fca85da53a3d812bd3b6ffa6ddd9bba6452d974b63c",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 3,
+        "bytes": 7200000,
+        "sha256": "b1a98ca6e84952ae6ccbb4b7dbd048eeb74fb69e2e9c47b0343c51d1289703a1",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 4,
+        "bytes": 3744000,
+        "sha256": "b98402add083005db6518f931304577b20cf38f9f254441905d2e0d0b92d538b",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 5,
+        "bytes": 3744000,
+        "sha256": "697f6e80730b364f10b4418035dda1b058b21fdb5eeb58ff1a435c2082079cd0",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 6,
+        "bytes": 7200000,
+        "sha256": "41194cbeb1885c330eb1c666c3fee555ca278073644e820cc722ca3fc58bf494",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 7,
+        "bytes": 7200000,
+        "sha256": "d60fec451b42d59bcb0b64fdd05ef7b5fcac92b0ea00797ad490e39bb2beb88c",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 8,
+        "bytes": 2764800000,
+        "sha256": "c38f2c746afcc766bf2221f470deffe76c17215e83dadbe0a197b860f1f2e44c",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 9,
+        "bytes": 1540,
+        "sha256": "cb10155ce27cd4653a937d95429d412365f9d42e606fb79db60ad18170952afb",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 10,
+        "bytes": 259200,
+        "sha256": "0c2d263c5a4faae398729e35be82f66723785057cd00a16925e24bef97237f68",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 11,
+        "bytes": 1040,
+        "sha256": "45b3cdc24a21575f7063ced948ecc92089033527c9f75d1501870ca72f497c5d",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 12,
+        "bytes": 1040,
+        "sha256": "7617e18bf50a224815ab2c67efb9831b33b550ac490e452ff5b6e692d1923e39",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 13,
+        "bytes": 7200000,
+        "sha256": "4152a674501ea701e4b1962ab22e4a5c1389b74f859ac817ac6c8d59687cc720",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 14,
+        "bytes": 7200000,
+        "sha256": "2ca37705b708114e744c5e2a21bcc6021e350f21a2d650fa67695366f1ac3c85",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 15,
+        "bytes": 1800000,
+        "sha256": "c7edb753e62f85d497dbf47a2a630d2ccd005db41da48656cc95e2a99c42b0d7",
+        "device": "cuda:0"
+      },
+      {
+        "alias_group": 16,
+        "bytes": 5056,
+        "sha256": "6b323d51cd5ff7a372b60ed7e17be1ffc787f3c3648155c06ea862cc3c27cfc4",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 17,
+        "bytes": 16,
+        "sha256": "e4c415c30716cea690f83643771735e85c33578ca5ba822068f2f5abf75fb436",
+        "device": "cpu"
+      }
+    ]
+  },
+  "actual_manifest": {
+    "scalar_and_container_sha256": "ffc895f23466c9c2054c332552f9c2d8635feeab2d7d29115d62789d8355fde8",
+    "tensors": [
+      {
+        "path": "root.args.0",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          7
+        ],
+        "stride": [
+          7,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 0,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.1",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 1,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.2",
+        "dtype": "torch.float32",
+        "shape": [
+          4
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 2,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.3",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 3,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.4",
+        "dtype": "torch.float32",
+        "shape": [
+          130,
+          2,
+          45,
+          80
+        ],
+        "stride": [
+          7200,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 4,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.5",
+        "dtype": "torch.float32",
+        "shape": [
+          130,
+          2,
+          45,
+          80
+        ],
+        "stride": [
+          7200,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 5,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.6",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 6,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.7",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 7,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.8",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          384,
+          45,
+          80
+        ],
+        "stride": [
+          1382400,
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 8,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.9",
+        "dtype": "torch.float32",
+        "shape": [
+          385
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 9,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.10",
+        "dtype": "torch.float32",
+        "shape": [
+          18,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 10,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.11",
+        "dtype": "torch.int64",
+        "shape": [
+          130
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 11,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.args.12",
+        "dtype": "torch.int64",
+        "shape": [
+          130
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 12,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.a5",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 13,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.a7",
+        "dtype": "torch.float32",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 14,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.native_valid",
+        "dtype": "torch.bool",
+        "shape": [
+          500,
+          45,
+          80
+        ],
+        "stride": [
+          3600,
+          80,
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 15,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.rng.torch_cpu",
+        "dtype": "torch.uint8",
+        "shape": [
+          5056
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 16,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      },
+      {
+        "path": "root.rng.torch_cuda.0",
+        "dtype": "torch.uint8",
+        "shape": [
+          16
+        ],
+        "stride": [
+          1
+        ],
+        "storage_offset": 0,
+        "alias_group": 17,
+        "device": "cpu",
+        "requires_grad": false,
+        "is_conj": false,
+        "is_neg": false
+      }
+    ],
+    "storages": [
+      {
+        "alias_group": 0,
+        "bytes": 14000,
+        "sha256": "c7ed0ffc518662f40f574663d9f0d96964ccb7f56f5fe0ebb157c87399860dc8",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 1,
+        "bytes": 7200000,
+        "sha256": "863279a505bb349bdb0952c85399424a03cc57cd72f2263a2d03ae937ef406d0",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 2,
+        "bytes": 8000,
+        "sha256": "80094898d12a624f1e9c7fca85da53a3d812bd3b6ffa6ddd9bba6452d974b63c",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 3,
+        "bytes": 7200000,
+        "sha256": "b1a98ca6e84952ae6ccbb4b7dbd048eeb74fb69e2e9c47b0343c51d1289703a1",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 4,
+        "bytes": 3744000,
+        "sha256": "b98402add083005db6518f931304577b20cf38f9f254441905d2e0d0b92d538b",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 5,
+        "bytes": 3744000,
+        "sha256": "697f6e80730b364f10b4418035dda1b058b21fdb5eeb58ff1a435c2082079cd0",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 6,
+        "bytes": 7200000,
+        "sha256": "41194cbeb1885c330eb1c666c3fee555ca278073644e820cc722ca3fc58bf494",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 7,
+        "bytes": 7200000,
+        "sha256": "d60fec451b42d59bcb0b64fdd05ef7b5fcac92b0ea00797ad490e39bb2beb88c",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 8,
+        "bytes": 2764800000,
+        "sha256": "c38f2c746afcc766bf2221f470deffe76c17215e83dadbe0a197b860f1f2e44c",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 9,
+        "bytes": 1540,
+        "sha256": "cb10155ce27cd4653a937d95429d412365f9d42e606fb79db60ad18170952afb",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 10,
+        "bytes": 259200,
+        "sha256": "0c2d263c5a4faae398729e35be82f66723785057cd00a16925e24bef97237f68",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 11,
+        "bytes": 1040,
+        "sha256": "45b3cdc24a21575f7063ced948ecc92089033527c9f75d1501870ca72f497c5d",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 12,
+        "bytes": 1040,
+        "sha256": "7617e18bf50a224815ab2c67efb9831b33b550ac490e452ff5b6e692d1923e39",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 13,
+        "bytes": 7200000,
+        "sha256": "54d44880adc9519b2d695a4b2104312d7d2960d561865c6f228f57194e37436b",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 14,
+        "bytes": 7200000,
+        "sha256": "2ca37705b708114e744c5e2a21bcc6021e350f21a2d650fa67695366f1ac3c85",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 15,
+        "bytes": 1800000,
+        "sha256": "c7edb753e62f85d497dbf47a2a630d2ccd005db41da48656cc95e2a99c42b0d7",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 16,
+        "bytes": 5056,
+        "sha256": "6b323d51cd5ff7a372b60ed7e17be1ffc787f3c3648155c06ea862cc3c27cfc4",
+        "device": "cpu"
+      },
+      {
+        "alias_group": 17,
+        "bytes": 16,
+        "sha256": "e4c415c30716cea690f83643771735e85c33578ca5ba822068f2f5abf75fb436",
+        "device": "cpu"
+      }
+    ]
+  },
+  "record_identity": {
+    "sequence": "val_039",
+    "seed": 43,
+    "call": 41,
+    "phase": "FRONTEND_MAIN_LOOP_LOCAL_BA",
+    "attempt_id": "R9_0bfeaf073183444e96d622d2debed3e1_s43_val_039_00350-00413_A0"
+  }
+}

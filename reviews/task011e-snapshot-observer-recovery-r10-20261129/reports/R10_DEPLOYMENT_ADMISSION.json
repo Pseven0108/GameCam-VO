@@ -1,0 +1,180 @@
+{
+  "cpu": {
+    "status": "PASS",
+    "exit_code": 0,
+    "seconds": 6.003289461135864,
+    "stdout": "",
+    "stderr": "test_archival_cannot_overwrite_conflicting_logical_path (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_archive_reader_after_transferred_temporary_removed (test_archive_and_collector.ArchiveCollectorTests) ... /opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\nok\ntest_archive_reconstructs_same_compressed_and_raw_SHA (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_duplicate_attempt_directory_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_preserves_eligibility (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_rejects_changed_alpha (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_complete_collector_continuous_snapshots_and_legacy_30_hashes (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_corrupted_local_object_is_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_dedup_does_not_duplicate_stable_full_storages (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_generic_native_output_archive_is_byte_exact (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_absolute_limit_even_with_progress (test_backpressure_repair.WaitPolicy) ... ok\ntest_already_available_space_needs_no_wait (test_backpressure_repair.WaitPolicy) ... ok\ntest_floor_cannot_be_lowered (test_backpressure_repair.WaitPolicy) ... ok\ntest_foreign_attempt_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_healthy_268_second_transfer_survives_old_120_second_limit (test_backpressure_repair.WaitPolicy) ... ok\ntest_heartbeat_alone_cannot_hide_no_progress (test_backpressure_repair.WaitPolicy) ... ok\ntest_missing_progress_certificate_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_stale_receiver_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_zero_deadline_rejected (test_backpressure_repair.WaitPolicy) ... ok\ntest_changed_index_during_scatter_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_empty_case_has_native_zero_groups (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_existing_correct_dim_size (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_float_indices_cannot_be_coerced_to_valid_labels (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_huge_index_is_not_clipped_or_allocated (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_negative_index_is_not_clipped (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_nonminimal_explicit_size_is_not_silently_changed (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_out_is_not_silently_replaced (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_positional_arguments_preserved_without_duplicate_keyword (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_same_tensors_same_result_explicit_minimal_dimension (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_wrong_native_output_shape_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_invalid_huge_inverse_is_blocked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_negative_inverse_is_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_observer_records_estimated_output_shape_and_bytes (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_output_size_guard_is_checked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_same_objects_and_arguments_reach_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_sparse_non_dense_labels_are_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_valid_compact_indices_match_original_bitwise (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_changed_inactive_storage_is_still_rejected (test_observer_fields.ObserverFieldTests) ... ok\ntest_cpu_device_dtype_layout_and_independent_storage (test_observer_fields.ObserverFieldTests) ... ok\ntest_duplicate_unsorted_and_out_of_range_slots_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_full500_slot_compressed_roundtrip_preserves_original_args (test_observer_fields.ObserverFieldTests) ... ok\ntest_inactive_slots_are_exact_positive_zero (test_observer_fields.ObserverFieldTests) ... ok\ntest_input_storages_and_rng_are_unchanged (test_observer_fields.ObserverFieldTests) ... ok\ntest_invalid_coefficient_and_support_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_later_source_mutation_cannot_mutate_snapshot (test_observer_fields.ObserverFieldTests) ... ok\ntest_noncontiguous_sources_keep_exact_values (test_observer_fields.ObserverFieldTests) ... ok\ntest_selected_values_are_bitwise_unchanged (test_observer_fields.ObserverFieldTests) ... ok\ntest_wrong_dtype_and_shape_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_device_and_protocol_environment_are_preserved (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_install_creates_only_attempt_tmp (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_real_fresh_interpreter_inherits_offline_cache (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_stale_user_cache_is_replaced (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_changed_artifact_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmp96qi14ro/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_changed_old_failure_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmp26s545jc/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_changed_terminal_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmpu6krj1zi/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_exact50_prefix_passes (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmp9u4qsy9l/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_failed_job_change_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmpe4j0265u/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_reordered_prefix_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmpbvuinax1/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_replaced_reference_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmp_eypjjzl/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_retry_source_mismatch_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmpjhf2307x/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_same_job_multiple_failures_bind_exact_source (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmpa92_5eik/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_science_and_approval_frozen (test_recovery_prefix.Reuse) ... ok\ntest_unregistered_job_stops (test_recovery_prefix.Reuse) ... ok\ntest_wrong_prefix_count_stops (test_recovery_prefix.Reuse) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/tmp8etxn58g/new/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_changed_success_artifact_blocks_reuse (test_resume_contract.ResumeContract) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/task011e-r4-contract-ho4gxl4m/R4/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_changed_success_terminal_blocks_reuse (test_resume_contract.ResumeContract) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/task011e-r4-contract-i_9dg4_j/R4/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_complete_verified_current_temporary_is_reclaimed_only_with_receipt (test_resume_contract.ResumeContract) ... ok\ntest_historical_source_symlink_never_reclaimed (test_resume_contract.ResumeContract) ... ok\ntest_incomplete_or_arbitrary_path_never_reclaimed (test_resume_contract.ResumeContract) ... ok\ntest_only_exact_three_successes_are_reused_without_rewrite (test_resume_contract.ResumeContract) ... /root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/repo/experiments/TASK011E/resume_support.py:37: ResourceWarning: unclosed file <_io.TextIOWrapper name='/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R10_4de852fee4b94b43bd7ddc245c542fcc/cpu_test_tmp/task011e-r4-contract-t800xjkn/R4/configs/EXECUTION_ORDER.csv' mode='r' encoding='UTF-8'>\n  plan=list(csv.DictReader((task/'configs/EXECUTION_ORDER.csv').open()))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_unregistered_current_file_is_preserved (test_resume_contract.ResumeContract) ... ok\ntest_R2_approval_rejected_before_model_access (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_frozen_order_and_controller_unchanged (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_missing_approval_rejected (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_private_group_cleanup_does_not_signal_unrelated_process (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_real_spawn_failure_ends_waiting_parent (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_real_spawn_foreign_common_isolation (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_sha_preserves_raw_bytes (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_unique_helper_identity (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_detects_nonzero_and_signal (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_ignores_not_started_success_and_running (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_records_failure_before_exit (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_30_input_complete_roundtrip (test_stream_snapshot_io.StreamTests) ... ok\ntest_alias_offset_noncontiguous_stride (test_stream_snapshot_io.StreamTests) ... ok\ntest_all_native_dtypes_and_empty_tensor (test_stream_snapshot_io.StreamTests) ... ok\ntest_compressed_block_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_duplicate_destination_never_overwrites (test_stream_snapshot_io.StreamTests) ... ok\ntest_footer_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_incompressible_block_preserves_exact_bytes (test_stream_snapshot_io.StreamTests) ... ok\ntest_index_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_legacy_raw_snapshot_reader_remains_compatible (test_stream_snapshot_io.StreamTests) ... ok\ntest_manifest_detects_changed_alias_graph (test_stream_snapshot_io.StreamTests) ... ok\ntest_manifest_detects_changed_unused_storage (test_stream_snapshot_io.StreamTests) ... ok\ntest_midstream_space_failure_preserves_partial_and_no_commit_footer (test_stream_snapshot_io.StreamTests) ... ok\ntest_negative_zero_scalar_bits_and_nested_types (test_stream_snapshot_io.StreamTests) ... ok\ntest_no_space_fails_before_header_with_partial_retained (test_stream_snapshot_io.StreamTests) ... ok\ntest_observer_does_not_change_RNG_or_initialize_CUDA (test_stream_snapshot_io.StreamTests) ... ok\ntest_original_torch_load_via_seekable_reader (test_stream_snapshot_io.StreamTests) ... ok\ntest_per_frame_and_complete_raw_serialization_SHA (test_stream_snapshot_io.StreamTests) ... ok\ntest_raw_buffer_bounded_no_uncompressed_disk_file (test_stream_snapshot_io.StreamTests) ... ok\ntest_registered_file_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_registered_raw_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_reserved_metadata_codec_key_is_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_safety_floor_cannot_be_lowered (test_stream_snapshot_io.StreamTests) ... ok\ntest_seek_across_blocks_and_readinto (test_stream_snapshot_io.StreamTests) ... ok\ntest_source_values_and_unused_storage_unchanged (test_stream_snapshot_io.StreamTests) ... ok\ntest_truncation_rejected (test_stream_snapshot_io.StreamTests) ... ok\n\n----------------------------------------------------------------------\nRan 107 tests in 3.997s\n\nOK\n"
+  },
+  "gpu": {
+    "status": "PASS",
+    "pairs": 12,
+    "cases": [
+      {
+        "case": 0,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 1,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 2,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 3,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 4,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 5,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 6,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 7,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 8,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 9,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 10,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      },
+      {
+        "case": 11,
+        "full500_slot_three_fields_bitwise_equal": true,
+        "original_sources_unchanged": true
+      }
+    ]
+  },
+  "real_state": {
+    "status": "PASS",
+    "derived_fixture_only": true,
+    "not_an_experiment_success": true,
+    "old_failed_snapshot_rejected": true,
+    "failed_snapshot_unchanged": true,
+    "original_30_argument_full_storages_layout_alias_scalar_unchanged": true,
+    "compressed_full_roundtrip": true,
+    "receipt": {
+      "format": "GAMECAM_SNAPSHOT_STREAM_V1",
+      "codec": "zlib-level1",
+      "raw_bytes": 2817601888,
+      "raw_sha256": "a90a29cd75dc900d95433a63e0bc987ff1d0d0aff036d0e523cc0aaa3e3b0e1f",
+      "blocks": 779,
+      "bytes": 110094922,
+      "sha256": "0c33d8dd56726b36d566999d01f38951273ccb5061be2fffc8e07c765c4785d0",
+      "maximum_raw_buffer_bytes": 4194304,
+      "archive_backpressure_seconds": 0.0,
+      "reserved_for_native_output_bytes": 536870912,
+      "safety_floor_bytes": 10737418240,
+      "full_tensor_count": 18,
+      "unique_storages": 18,
+      "unique_storage_bytes": 2817577892,
+      "state_manifest_sha256": "f4e0fe69af1fc66d8ae788d1d8e5cf8d536741e45bf18b56c2cbebb452c33e65"
+    },
+    "cache_hashes": [
+      {
+        "timestamp": 0,
+        "sha256": "c738c630f734726cf1c45400ef09d9229237a007fd75fbf7f12452ac60c71281"
+      },
+      {
+        "timestamp": 2,
+        "sha256": "ace3d0636baaff286df5682a30fa9de045e19107ccc666a5fd00766b59cfa8de"
+      },
+      {
+        "timestamp": 4,
+        "sha256": "dbc9674aa4c27e6db02b18f7e9ee2a019f7cb63a635580bae9a3f9d3a4e8734b"
+      },
+      {
+        "timestamp": 6,
+        "sha256": "7d750c56cb8af4da1094cc17636520c20fb7997ee98ebae8c6c9d0c93ce1c21e"
+      },
+      {
+        "timestamp": 8,
+        "sha256": "94d3ae843631a2d6312a8fa63951bca39e3a45e3d10e9cd0916990f301b3a60a"
+      },
+      {
+        "timestamp": 10,
+        "sha256": "6488b3f46b35a524bff844dcb938a066d7365e0b05ab3bea42c4208dd3f3edf6"
+      },
+      {
+        "timestamp": 12,
+        "sha256": "f9e76879553c4883aba45e1cc3985ecd8b5695e461e160b496ee8015072a94e5"
+      },
+      {
+        "timestamp": 14,
+        "sha256": "629266236caad0a5679df15b5b3d1a929fdbd62a8c9e9ed75d13f5456dada6d6"
+      },
+      {
+        "timestamp": 16,
+        "sha256": "99a6deeaf5d7fec9c0985aeaa8e7a9d24fd4990b55a642ef42d93043a34368a6"
+      },
+      {
+        "timestamp": 18,
+        "sha256": "c4874b278e00d8458b04a6953e284aafd9e6bd86d2ae538cb0efeccb4973c73c"
+      },
+      {
+        "timestamp": 21,
+        "sha256": "24ce6080f2d9b5462d61404d8d75e0df5660f09f69ba9a45a86e5177237e1d07"
+      },
+      {
+        "timestamp": 23,
+        "sha256": "3adaa37a78cd10356dac9f6fe712527f9f4d67b7c8322ef696e742498fe398f5"
+      },
+      {
+        "timestamp": 27,
+        "sha256": "25ba89df62cf0bc6af0833c4c91811d2445e96b0511662efe9f1e45dc16190a6"
+      },
+      {
+        "timestamp": 30,
+        "sha256": "d794e2d016fa9db3848364e3002bf6011ddf57b1f1823e6900f956bfeeecb68e"
+      },
+      {
+        "timestamp": 35,
+        "sha256": "67349ce42352c76805cdb57dda22b0bbd42a8f8e6c3e2bf917e17f15556c1da7"
+      },
+      {
+        "timestamp": 41,
+        "sha256": "30aea3d2fdc8f69a3ca44c38a72d6fb4b463a67d85f201b4e9014fb59cea5f5b"
+      },
+      {
+        "timestamp": 45,
+        "sha256": "872c6f0d524046c6d11c41b4b9be2e8c1a157b5d7026d542f2856780484fd7c3"
+      },
+      {
+        "timestamp": 48,
+        "sha256": "b438ff842231ff030a732a38d7251fc1f3e7ac457329f84990df31a48bfa75ee"
+      }
+    ],
+    "corrected_a5_sha256": "acf53357d5da90ed0d1ff90155d0d51b702b697def918eb30256c1ed5caaa98b",
+    "original_extension_unchanged": true,
+    "frozen_source_unchanged": true,
+    "only_new_test_temporary_file_removed": true
+  },
+  "disk_free_GiB": 10.817188262939453
+}

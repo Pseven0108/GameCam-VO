@@ -1,0 +1,8 @@
+﻿level,finding,evidence
+DIRECT,Original allocator reproduced failure at input index29 / RGB1687 in CorrBlock.cat,diagnostics/A5_HI_GRID_JDSA_seed44_002/TRACEBACK.txt
+DIRECT,"C++ failure originates in expandable-segment mapAndSetAccess/setAccess during allocation, before the cat compute kernel",diagnostics/A5_HI_GRID_JDSA_seed44_002/OBSERVER_RECEIPT.json
+DIRECT,Failure-time WSL dxgkio_make_resident returned -12 / ENOMEM,diagnostics/A5_HI_GRID_JDSA_seed44_002/DMESG_AFTER.txt
+DIRECT,PyTorch reports zero CUDA OOM exceptions despite the lower-level residency failure,diagnostics/A5_HI_GRID_JDSA_seed44_002/MEMORY_SUMMARY.txt
+DIRECT,Switching only per-process expandable_segments to False permits the same arm/seed/input to finish all64 frames,candidate/outputs/A5_HI_GRID_JDSA_seed44_003/COMPLETE.json
+INFERRED,The initial uninstrumented _001 incident likely shares the captured VMM/residency failure mechanism,candidate/reports/RUN_A5_HI_GRID_JDSA_seed44_001.log
+UNRESOLVED,"The exact vendor-level reason for WSL residency rejection (physical budget, eviction, or driver/kernel defect) is not established",No driver or kernel changes and no vendor debugging performed

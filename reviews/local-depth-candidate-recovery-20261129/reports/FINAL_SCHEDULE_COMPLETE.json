@@ -1,0 +1,124 @@
+{
+  "status": "ALL_12_CONDITIONS_COMPLETE",
+  "runs": [
+    {
+      "sequence": 1,
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed43_001",
+      "trajectory_sha256": "6830a8f58aae297f9a4b6a37ab35343eaf34137572fcd08208c77551da5fe4ec"
+    },
+    {
+      "sequence": 2,
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed43_001",
+      "trajectory_sha256": "fe69b36e29b7ed984e863cc2e3dd790e96a7f54ed0007db6c615098992b5ff83"
+    },
+    {
+      "sequence": 3,
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed43_001",
+      "trajectory_sha256": "2c854f725bf5ecb4d0693ed2ef6fc6c442c7725aec73a0f567014f82dd31dc9d"
+    },
+    {
+      "sequence": 4,
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed43_001",
+      "trajectory_sha256": "edcc26f271007781a6e62037c19981b07dd77d8423d42588baa20b7bf825feaa"
+    },
+    {
+      "sequence": 5,
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "003",
+      "run_id": "A5_HI_GRID_JDSA_seed44_003",
+      "replaces_failed_attempts": [
+        "A5_HI_GRID_JDSA_seed44_001",
+        "A5_HI_GRID_JDSA_seed44_002"
+      ],
+      "wall_seconds": 105.09299999999348,
+      "trajectory_sha256": "3dcdca6ac89d0057fe5d728b59d6fa8682c3ebb4655b1dac925f21d24bb338bb"
+    },
+    {
+      "sequence": 6,
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "002",
+      "run_id": "SPLAT_JDSA_seed44_002",
+      "replaces_failed_attempts": [
+        "SPLAT_JDSA_seed44_001"
+      ],
+      "wall_seconds": 87.65600000001723,
+      "trajectory_sha256": "65df26499d651160f4863e482fbc7da6137666e41e539f601199dc213998c974"
+    },
+    {
+      "sequence": 7,
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed44_001",
+      "wall_seconds": 82.42199999996228,
+      "trajectory_sha256": "a35a2bf9c7d4c8b1d92acd8eba01786d9e0798b5eace94474b8f3b28ef32559d"
+    },
+    {
+      "sequence": 8,
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed44_001",
+      "wall_seconds": 82.03100000001723,
+      "trajectory_sha256": "2ab3e071efb3e3276b3d3cddfae3ac1abf0cf64ead1e11107c6bd981a98d1faf"
+    },
+    {
+      "sequence": 9,
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed45_001",
+      "wall_seconds": 85.89100000000326,
+      "trajectory_sha256": "722a0df5f89d0c29f7176b37a2e591fc5c4cc55b41a04889d0b7163bf8d87b7c"
+    },
+    {
+      "sequence": 10,
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed45_001",
+      "wall_seconds": 81.32799999997951,
+      "trajectory_sha256": "6b042891a2d71a1097202871bfd462577661660d309a4775c7e5d69cdcbdcdcc"
+    },
+    {
+      "sequence": 11,
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed45_001",
+      "wall_seconds": 91.92200000002049,
+      "trajectory_sha256": "c12f3b168fbe7a96ccc290faf6401a8b68fa63e6d39bbc40ddc39c1bf75a60d1"
+    },
+    {
+      "sequence": 12,
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed45_001",
+      "wall_seconds": 81.65600000001723,
+      "trajectory_sha256": "9f0f3161ca6e5eb3ce9a3319e89714bb22d8ec3c75f9f9b9f80f6e31b9531102"
+    }
+  ],
+  "successes": 12,
+  "lifetime_attempts": 15,
+  "preserved_failed_attempts": 3,
+  "newly_completed_this_user_task": 8,
+  "completed_before_task": 4,
+  "automatic_retries": 0,
+  "authorized_reexecutions": 3,
+  "resource_policy_heterogeneity": "Algorithm settings remain identical. Seed43 uses expandable allocator; seed44 has one ordinary-cache and three bounded-cache runs; seed45 all bounded. Resource-policy heterogeneity is disclosed and prevents a strict uniform-runtime repeatability claim."
+}

@@ -1,0 +1,171 @@
+{
+  "task": "DEPTH_CANDIDATE_PAIRED_REPEATS_STAGE1",
+  "authorization": "12 new serial full Tracker runs only",
+  "source": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "order": [
+    "BASE",
+    "A5",
+    "SPLAT_JDSA",
+    "A5_HI_GRID_JDSA"
+  ],
+  "schedule": [
+    {
+      "sequence": 1,
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed43_001"
+    },
+    {
+      "sequence": 2,
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed43_001"
+    },
+    {
+      "sequence": 3,
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed43_001"
+    },
+    {
+      "sequence": 4,
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 5,
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 6,
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed44_001"
+    },
+    {
+      "sequence": 7,
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed44_001"
+    },
+    {
+      "sequence": 8,
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed44_001"
+    },
+    {
+      "sequence": 9,
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed45_001"
+    },
+    {
+      "sequence": 10,
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed45_001"
+    },
+    {
+      "sequence": 11,
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 12,
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed45_001"
+    }
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "frames": 64,
+  "dataset": "VIPER Train Day004 RGB1658-1721",
+  "camera_mapping": "RGB-1",
+  "image_hw": [
+    360,
+    640
+  ],
+  "stride": 1,
+  "buffer": 96,
+  "gamma_depth": 0.01,
+  "algorithm": "Exact sealed module_controller/jdsa_controller/jdsa_math and installed extensions; no formula changes",
+  "historical_results": "Exploratory only, never counted among the 12 new repeats",
+  "controls": {
+    "primary_pairs": [
+      [
+        "SPLAT_JDSA",
+        "BASE"
+      ],
+      [
+        "A5_HI_GRID_JDSA",
+        "A5"
+      ]
+    ],
+    "secondary_pair": [
+      "SPLAT_JDSA",
+      "A5_HI_GRID_JDSA"
+    ]
+  },
+  "seed": "Native setup_seed; no modifications to original deterministic or benchmark flags; native atomic reductions remain nondeterministic",
+  "cached_priors": "Same sealed Metric3D/FiT3D forwards for every arm and seed; tracker RNG only is varied",
+  "scope": "TOTAL_FRONTEND_EFFECT; native U/UBA/initialization/final BA/filler retained; local single-process buffer96",
+  "evaluation": {
+    "primary": "one global Sim3 ATE per full64 trajectory",
+    "secondary": [
+      "SE3 ATE",
+      "raw path ratio",
+      "abs(log(raw path ratio))",
+      "RPE1/15",
+      "raw segment displacement ratios at offsets16/32",
+      "KF retention",
+      "stage isolation",
+      "negative disparities",
+      "runtime/VRAM"
+    ],
+    "units": "VIPER game coordinates, not established physical metres",
+    "seed_unit": "Three paired seed blocks in one development window; not three scenes or full determinism"
+  },
+  "gate": {
+    "engineering": "all 12 complete with 64 finite poses and retained original stages",
+    "shape": "At least 2/3 paired seeds lower Sim3 ATE AND mean paired Sim3 difference < 0",
+    "scale": "Paired mean SE3 ATE and paired mean abs(log(raw path ratio)) must not increase",
+    "interpretation": "Pre-registered engineering screen, not statistical significance or generalization proof"
+  },
+  "stop": "First failed run or corrupted evidence stops whole sequence; no retry/no skip/no overwrite",
+  "resources": {
+    "local_min_free_vram_GiB": 5.7,
+    "min_free_disk_GiB": 10
+  },
+  "forbidden": [
+    "new windows",
+    "mechanism BA replays beyond existing runner endpoint checks",
+    "new seeds",
+    "training",
+    "server access",
+    "production changes",
+    "new CUDA compile"
+  ],
+  "online_viewer": false,
+  "publication": "Full original ZIP and expanded files under standing user preference, excluding raw data/weights/credentials"
+}

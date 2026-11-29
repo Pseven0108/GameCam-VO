@@ -1,0 +1,118 @@
+{
+  "authorization": "User: 查明失败原因，然后继续未启动和失败的实验",
+  "sealed_protocol_sha256": "90223241c7abbae2b876e92316c0e4faa57fc117f9340cce4e01df5f6c88d207",
+  "keep_completed": [
+    {
+      "sequence": 1,
+      "seed": 43,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed43_001",
+      "trajectory_sha256": "6830a8f58aae297f9a4b6a37ab35343eaf34137572fcd08208c77551da5fe4ec"
+    },
+    {
+      "sequence": 2,
+      "seed": 43,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed43_001",
+      "trajectory_sha256": "fe69b36e29b7ed984e863cc2e3dd790e96a7f54ed0007db6c615098992b5ff83"
+    },
+    {
+      "sequence": 3,
+      "seed": 43,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed43_001",
+      "trajectory_sha256": "2c854f725bf5ecb4d0693ed2ef6fc6c442c7725aec73a0f567014f82dd31dc9d"
+    },
+    {
+      "sequence": 4,
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed43_001",
+      "trajectory_sha256": "edcc26f271007781a6e62037c19981b07dd77d8423d42588baa20b7bf825feaa"
+    },
+    {
+      "sequence": 5,
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "003",
+      "run_id": "A5_HI_GRID_JDSA_seed44_003",
+      "replaces_failed_attempts": [
+        "A5_HI_GRID_JDSA_seed44_001",
+        "A5_HI_GRID_JDSA_seed44_002"
+      ],
+      "wall_seconds": 105.09299999999348,
+      "trajectory_sha256": "3dcdca6ac89d0057fe5d728b59d6fa8682c3ebb4655b1dac925f21d24bb338bb"
+    }
+  ],
+  "schedule": [
+    {
+      "sequence": 6,
+      "seed": 44,
+      "arm": "SPLAT_JDSA",
+      "attempt": "002",
+      "run_id": "SPLAT_JDSA_seed44_002",
+      "replaces_failed_attempts": [
+        "SPLAT_JDSA_seed44_001"
+      ]
+    },
+    {
+      "sequence": 7,
+      "seed": 44,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed44_001"
+    },
+    {
+      "sequence": 8,
+      "seed": 44,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed44_001"
+    },
+    {
+      "sequence": 9,
+      "seed": 45,
+      "arm": "SPLAT_JDSA",
+      "attempt": "001",
+      "run_id": "SPLAT_JDSA_seed45_001"
+    },
+    {
+      "sequence": 10,
+      "seed": 45,
+      "arm": "BASE",
+      "attempt": "001",
+      "run_id": "BASE_seed45_001"
+    },
+    {
+      "sequence": 11,
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "attempt": "001",
+      "run_id": "A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 12,
+      "seed": 45,
+      "arm": "A5",
+      "attempt": "001",
+      "run_id": "A5_seed45_001"
+    }
+  ],
+  "additional_conditions": 7,
+  "allocator_policy": "expandable_segments:False,garbage_collection_threshold:0.7,max_split_size_mb:128",
+  "allocator_fraction": 0.8,
+  "frozen_model_algorithm_inputs_unchanged": true,
+  "all_completed_outputs_reused": true,
+  "diagnosis": "VMM mapping failure bypassed, but ordinary cache also exhausted WSL residency; _001 SPLAT failed with allocated4662MiB vs reserved7280MiB and new make_resident -12",
+  "failed_attempts_retained": [
+    "A5_HI_GRID_JDSA_seed44_001",
+    "A5_HI_GRID_JDSA_seed44_002",
+    "SPLAT_JDSA_seed44_001"
+  ],
+  "stop": "Any new failure stops the entire seven-condition schedule; no automatic retries or skipping",
+  "interpretation": "Algorithm settings remain identical. Seed43 uses expandable allocator; seed44 has one ordinary-cache and three bounded-cache runs; seed45 all bounded. Resource-policy heterogeneity is disclosed and prevents a strict uniform-runtime repeatability claim."
+}

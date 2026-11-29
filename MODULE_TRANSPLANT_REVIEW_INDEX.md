@@ -34,3 +34,10 @@
 [完整报告](reviews/local-depth-candidate-repeats-20261129/FINAL_REVIEW.md) · [完整原始ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-candidate-repeats-20261129/GAMECAM_LOCAL_DEPTH_CANDIDATE_REPEATS_REVIEW.zip)
 
 计划四组×Seed43/44/45。实际4次完整成功、1次CUDA错误停止、7次未启动，0次重试。三种子重复性尚未建立；历史成绩不填补缺失。一项Train开发窗口，不接触服务器实验。
+
+
+## 2026-11-29：深度先验重复实验故障诊断与恢复
+
+[固定阶段报告](reviews/local-depth-candidate-recovery-20261129/FINAL_REVIEW.md) · [完整原始评审ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-candidate-recovery-20261129/GAMECAM_LOCAL_DEPTH_CANDIDATE_RECOVERY_REVIEW.zip)
+
+保留之前4条成功轨迹，补齐8个条件：12/12条件完成，15次总尝试，3次失败现场保留。WSL显存映射/驻留问题通过进程级缓存管理绕行。算法参数未变；资源策略差异如实列出，不能据此宣称统一运行环境的严格重复性。

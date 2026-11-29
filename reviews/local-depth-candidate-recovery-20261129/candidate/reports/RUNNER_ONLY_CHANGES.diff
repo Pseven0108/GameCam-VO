@@ -1,0 +1,64 @@
+--- sealed/run_arm.py
++++ repeat/run_arm.py
+@@ -8,6 +8,7 @@
+ import numpy as np
+ from runtime_local import *
+ import torch
++from seed_receipt import record_seed
+ 
+ class Printer:
+     def print(self,message,*args,**kwargs):print(str(message),flush=True)
+@@ -24,8 +25,8 @@
+ 
+ def main():
+     ap=argparse.ArgumentParser();ap.add_argument('--arm',required=True)
+-    ap.add_argument('--attempt',default='001');ap.add_argument('--freeze',default='RUN_INPUT_FREEZE_v2.json');a=ap.parse_args()
+-    out=TASK/'outputs'/f'{a.arm}_{a.attempt}'
++    ap.add_argument('--seed',type=int,required=True,choices=[43,44,45]);ap.add_argument('--attempt',default='001');ap.add_argument('--freeze',default='RUN_INPUT_FREEZE_v2.json');a=ap.parse_args()
++    out=TASK/'outputs'/f'{a.arm}_seed{a.seed}_{a.attempt}'
+     protocol=json.loads((TASK/'configs/PROTOCOL.json').read_text())
+     if a.arm not in protocol['order']:raise ValueError('Arm not in frozen protocol')
+     freeze=json.loads((TASK/'reports'/a.freeze).read_text())
+@@ -36,12 +37,12 @@
+     if free<5.7*1024**3:raise RuntimeError('Insufficient current local VRAM; other workloads untouched')
+     if shutil.disk_usage(ROOT).free<10*1024**3:raise RuntimeError('Local disk safety margin')
+     out.mkdir(parents=True,exist_ok=False)
+-    write(out/'ATTEMPT.json',dict(status='STARTED',arm=a.arm,seed=43,frames=64,
++    write(out/'ATTEMPT.json',dict(status='STARTED',arm=a.arm,seed=a.seed,frames=64,
+         buffer=96,window=manifest()['window'],scope='LOCAL_EXPLORATORY_NOT_REMOTE_FORMAL',remote_connections=0,
+         source_gate_version=2,protocol_sha256=sha(TASK/'configs/PROTOCOL.json'),
+         algorithm_change='independent own-model replacement/reliability or auxiliary fixed-pose JDSA; see frozen protocol'))
+     snapshot=out/'runtime_source_snapshot';snapshot.mkdir()
+-    for src in [TASK/'scripts/run_arm.py',TASK/'scripts/runtime_local.py',TASK/'src/module_controller.py',TASK/'src/module_reliability.py',TASK/'src/endpoint_check.py']:
++    for src in [TASK/'scripts/run_arm.py',TASK/'scripts/runtime_local.py',TASK/'src/module_controller.py',TASK/'src/module_reliability.py',TASK/'src/endpoint_check.py',TASK/'src/jdsa_controller.py',TASK/'src/jdsa_math.py',TASK/'scripts/seed_receipt.py']:
+         shutil.copyfile(src,snapshot/src.name)
+     torch.set_num_threads(4)
+     import droid_backends
+@@ -60,7 +61,8 @@
+     from module_controller import install,MAIN
+     from module_reliability import error_rank_strength,flip_strength
+     from endpoint_check import check as endpoint_check
+-    cfg=config(out);setup_seed(43)
++    cfg=config(out);cfg['setup_seed']=a.seed;setup_seed(a.seed)
++    record_seed(out,a.seed,setup_seed)
+     import yaml
+     (out/'native_config.yaml').write_text(yaml.safe_dump(cfg))
+     stream=stream_class()(cfg)
+@@ -116,7 +118,7 @@
+     module_kind='splat' if 'SPLAT_JDSA' in a.arm else ('hi' if 'HI_GRID_JDSA' in a.arm else 'none')
+     geometry=None
+     if module_kind!='none':
+-        p=ROOT/'toolchain/build/geometry_sm120_001/local_module_geometry_c3414af6.so'
++        p=ROOT.parent/'GameCam-VO-MODULE-SWEEP-20261128/toolchain/build/geometry_sm120_001/local_module_geometry_c3414af6.so'
+         spec=importlib.util.spec_from_file_location('local_module_geometry_c3414af6',p)
+         geometry=importlib.util.module_from_spec(spec);spec.loader.exec_module(geometry)
+     install(video,extension,strength_mode=strength_mode,coefficients=coefficients,module_kind=module_kind,
+@@ -171,7 +173,7 @@
+     if c2w.shape!=(64,4,4) or not np.isfinite(c2w).all():raise RuntimeError('Incomplete final export')
+     np.savez_compressed(out/'trajectory.npz',rgb_ids=stream.ids,c2w=c2w)
+     writer.close();torch.cuda.synchronize()
+-    write(out/'COMPLETE.json',dict(status='COMPLETE',arm=a.arm,frames=64,keyframes=n,
++    write(out/'COMPLETE.json',dict(status='COMPLETE',arm=a.arm,seed=a.seed,frames=64,keyframes=n,
+         seconds=time.perf_counter()-started,peak_allocated_bytes=torch.cuda.max_memory_allocated(),
+         peak_reserved_bytes=torch.cuda.max_memory_reserved(),trajectory_sha256=sha(out/'trajectory.npz'),
+         no_buffer_eviction=True,local_buffer=96,source_commit='c3414af6047d06bafc1a6645d09f23247f3b2cdc'))

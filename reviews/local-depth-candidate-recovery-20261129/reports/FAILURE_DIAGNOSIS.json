@@ -1,0 +1,49 @@
+{
+  "created": "2026-11-29T10:22:54.061771+08:00",
+  "failure_layer": "WSL_CUDA_VMM_RESIDENCY_MAPPING",
+  "native_allocator_call": "cuMemSetAccess",
+  "kernel_error": "dxgkio_make_resident -12 (ENOMEM)",
+  "ordinary_torch_oom_observed": false,
+  "candidate_ba_formula_error_established": false,
+  "original_uninstrumented_incident_same_cause": "INFERRED_FROM_SAME_POINT_AND_REPRODUCTION",
+  "mitigation": "Per-process expandable_segments:False",
+  "mitigation_first_full64_pass": true,
+  "vendor_level_root_cause": "NOT_ESTABLISHED",
+  "facts": [
+    {
+      "level": "DIRECT",
+      "finding": "Original allocator reproduced failure at input index29 / RGB1687 in CorrBlock.cat",
+      "evidence": "diagnostics/A5_HI_GRID_JDSA_seed44_002/TRACEBACK.txt"
+    },
+    {
+      "level": "DIRECT",
+      "finding": "C++ failure originates in expandable-segment mapAndSetAccess/setAccess during allocation, before the cat compute kernel",
+      "evidence": "diagnostics/A5_HI_GRID_JDSA_seed44_002/OBSERVER_RECEIPT.json"
+    },
+    {
+      "level": "DIRECT",
+      "finding": "Failure-time WSL dxgkio_make_resident returned -12 / ENOMEM",
+      "evidence": "diagnostics/A5_HI_GRID_JDSA_seed44_002/DMESG_AFTER.txt"
+    },
+    {
+      "level": "DIRECT",
+      "finding": "PyTorch reports zero CUDA OOM exceptions despite the lower-level residency failure",
+      "evidence": "diagnostics/A5_HI_GRID_JDSA_seed44_002/MEMORY_SUMMARY.txt"
+    },
+    {
+      "level": "DIRECT",
+      "finding": "Switching only per-process expandable_segments to False permits the same arm/seed/input to finish all64 frames",
+      "evidence": "candidate/outputs/A5_HI_GRID_JDSA_seed44_003/COMPLETE.json"
+    },
+    {
+      "level": "INFERRED",
+      "finding": "The initial uninstrumented _001 incident likely shares the captured VMM/residency failure mechanism",
+      "evidence": "candidate/reports/RUN_A5_HI_GRID_JDSA_seed44_001.log"
+    },
+    {
+      "level": "UNRESOLVED",
+      "finding": "The exact vendor-level reason for WSL residency rejection (physical budget, eviction, or driver/kernel defect) is not established",
+      "evidence": "No driver or kernel changes and no vendor debugging performed"
+    }
+  ]
+}

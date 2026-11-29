@@ -1,0 +1,43 @@
+{
+  "primary_aggregation": "Frozen: arithmetic mean of within-seed relative changes, then equal windows",
+  "primary_ATE_change_percent": 4.832098817478258,
+  "secondary_aggregation": "Descriptive: relative change of three-seed arithmetic group means, then equal windows",
+  "secondary_ATE_change_percent": -0.6288533764170072,
+  "secondary_windows_with_lower_arithmetic_mean": 1,
+  "primary_gate_unchanged": true,
+  "secondary_does_not_change_failed_gate": true,
+  "rows": [
+    {
+      "environment": "Day",
+      "window": "train_004_01658-01721",
+      "mean_of_paired_percent_change": 3.6328600863201146,
+      "percent_change_of_group_means": 2.269805465765229,
+      "base_ATE_mean": 0.87077725679328,
+      "anyup_ATE_mean": 0.8905422065626144
+    },
+    {
+      "environment": "Night",
+      "window": "train_010_00245-00308",
+      "mean_of_paired_percent_change": 12.983935633982433,
+      "percent_change_of_group_means": -7.260527534810468,
+      "base_ATE_mean": 26.27592846190072,
+      "anyup_ATE_mean": 24.368157440897317
+    },
+    {
+      "environment": "Rain",
+      "window": "train_031_00042-00105",
+      "mean_of_paired_percent_change": 1.9133109905457355,
+      "percent_change_of_group_means": 1.6875985311116004,
+      "base_ATE_mean": 1.8690294218454138,
+      "anyup_ATE_mean": 1.9005711349145207
+    },
+    {
+      "environment": "Snow",
+      "window": "train_034_00956-01019",
+      "mean_of_paired_percent_change": 0.7982885590647492,
+      "percent_change_of_group_means": 0.7877100322656094,
+      "base_ATE_mean": 0.024196053008826934,
+      "anyup_ATE_mean": 0.02438664774578977
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-U-ANYUP-PILOT-20261130/preflight_native.py", line 14, in <module>
+    verify_lock(execution=True)
+  File "/mnt/d/aaa/GameCam-VO-U-ANYUP-PILOT-20261130/anyup_utils.py", line 63, in verify_lock
+    assert sha(ROOT / row['path']) == row['sha256'], row['path']
+  File "/mnt/d/aaa/GameCam-VO-U-ANYUP-PILOT-20261130/anyup_utils.py", line 23, in sha
+    with pathlib.Path(filename).open('rb') as handle:
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/d/aaa/GameCam-VO-U-ANYUP-PILOT-20261130/candidate\\scripts\\run_arm.py'

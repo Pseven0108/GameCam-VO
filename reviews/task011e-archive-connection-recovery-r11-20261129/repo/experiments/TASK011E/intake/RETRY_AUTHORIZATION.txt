@@ -1,0 +1,21 @@
+2026-11-28 Asia/Shanghai
+User: 修复，然后自己重跑实验
+Scope: repair the TASK011E spawn import collision and owned-child failure handling; explicitly retry the first engineering-failed job in a new isolated attempt; continue the existing frozen 285-job serial order. Preserve sealed R1/R2, weights, source, parameters, cache and all failures. No automatic retry of a new engineering failure.
+
+
+R7 additional explicit authorization, 2026-11-29: one new isolated attempt only for s43_val_039_00350-00413_A0; then continue pending frozen jobs serially. Preserve R6 failure. No automatic retries.
+
+
+2026-11-29 R8 user instruction: 修复然后继续实验。
+Create a new independent Attempt for the sealed R7 startup failure; repair only offline cache environment propagation. Preserve all 79 successes, R1-R7 failures, scientific settings, source, weights, extension and frozen order. One new attempt at order 80, then remaining pending jobs. Stop on the next engineering failure; no automatic retries, skips or shutdown.
+
+
+2026-11-29 R9 user instruction: 看一下实验进度，是否停止，若停止就修复继续运行。
+One independent repaired attempt at order 80, then the frozen pending order. Preserve all 79 completed results and R1-R8 failure evidence. Engineering repair only: pass the validated minimal GraphAgg output dim_size to the unchanged native scatter_mean. No tensor edits, index clipping, BA changes, extension rebuilds, parameter changes, weight changes or model substitutions. Stop the sequence on a new engineering failure; no automatic retry, skip or shutdown. Maintain the 10 GiB remote safety floor.
+
+
+2026-11-29 user: 看一下实验进度，是否停止，若停止就修复继续运行。
+R10: one isolated observer-only repaired attempt at frozen order80; then frozen pending order. Keep all79 successes and all prior failures. Assemble archive-only A5/A7/validity full-slot buffers on CPU from identical selected native values; do not change any of30 native BA inputs. No changes to math, CUDA extensions, source baseline, arms, seeds, schedule or weights. Keep full-storage/layout/alias/RNG checks and10GiB storage floor. Stop on a new engineering failure; no automatic retry, skip or shutdown.
+
+2026-11-29 user: 看一下实验进度，是否停止，若停止就修复继续运行。
+R11: one isolated repaired attempt at frozen order100 after archive-only SSH failure; reuse exactly99 resolved jobs (94 COMPLETE,5 INITIALIZATION_FAILED), then frozen pending order. No successful or algorithm-failed job is recalculated. Only bounded local read-only archive inspection reconnects; strict host-key pin and integrity checks remain. No BA, CUDA, weights, input, arm parameters, seeds, resolution, schedule or evaluation changes. 10GiB safety floor and512MiB snapshot headroom retained. New engineering failure stops; no automatic experiment retry or shutdown.

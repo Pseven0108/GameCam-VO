@@ -1,0 +1,520 @@
+test_archival_cannot_overwrite_conflicting_logical_path (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_archive_reader_after_transferred_temporary_removed (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_archive_reconstructs_same_compressed_and_raw_SHA (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_collector_duplicate_attempt_directory_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ok
+test_collector_preserves_eligibility (test_archive_and_collector.ArchiveCollectorTests) ... ok
+test_collector_rejects_changed_alpha (test_archive_and_collector.ArchiveCollectorTests) ... ok
+test_complete_collector_continuous_snapshots_and_legacy_30_hashes (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_corrupted_local_object_is_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_dedup_does_not_duplicate_stable_full_storages (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_generic_native_output_archive_is_byte_exact (test_archive_and_collector.ArchiveCollectorTests) ... ERROR
+test_absolute_limit_even_with_progress (test_backpressure_repair.WaitPolicy) ... ok
+test_already_available_space_needs_no_wait (test_backpressure_repair.WaitPolicy) ... ok
+test_floor_cannot_be_lowered (test_backpressure_repair.WaitPolicy) ... ok
+test_foreign_attempt_stops (test_backpressure_repair.WaitPolicy) ... ok
+test_healthy_268_second_transfer_survives_old_120_second_limit (test_backpressure_repair.WaitPolicy) ... ok
+test_heartbeat_alone_cannot_hide_no_progress (test_backpressure_repair.WaitPolicy) ... ok
+test_missing_progress_certificate_stops (test_backpressure_repair.WaitPolicy) ... ok
+test_stale_receiver_stops (test_backpressure_repair.WaitPolicy) ... ok
+test_zero_deadline_rejected (test_backpressure_repair.WaitPolicy) ... ok
+test_changed_index_during_scatter_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_empty_case_has_native_zero_groups (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_existing_correct_dim_size (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_float_indices_cannot_be_coerced_to_valid_labels (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_huge_index_is_not_clipped_or_allocated (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_negative_index_is_not_clipped (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_nonminimal_explicit_size_is_not_silently_changed (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_out_is_not_silently_replaced (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_positional_arguments_preserved_without_duplicate_keyword (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_same_tensors_same_result_explicit_minimal_dimension (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_wrong_native_output_shape_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok
+test_invalid_huge_inverse_is_blocked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_negative_inverse_is_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_observer_records_estimated_output_shape_and_bytes (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_output_size_guard_is_checked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_same_objects_and_arguments_reach_original (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_sparse_non_dense_labels_are_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_valid_compact_indices_match_original_bitwise (test_graphagg_observer.GraphAggObserverTests) ... ok
+test_changed_inactive_storage_is_still_rejected (test_observer_fields.ObserverFieldTests) ... ok
+test_cpu_device_dtype_layout_and_independent_storage (test_observer_fields.ObserverFieldTests) ... ok
+test_duplicate_unsorted_and_out_of_range_slots_stop (test_observer_fields.ObserverFieldTests) ... ok
+test_full500_slot_compressed_roundtrip_preserves_original_args (test_observer_fields.ObserverFieldTests) ... ERROR
+test_inactive_slots_are_exact_positive_zero (test_observer_fields.ObserverFieldTests) ... ok
+test_input_storages_and_rng_are_unchanged (test_observer_fields.ObserverFieldTests) ... ok
+test_invalid_coefficient_and_support_stop (test_observer_fields.ObserverFieldTests) ... ok
+test_later_source_mutation_cannot_mutate_snapshot (test_observer_fields.ObserverFieldTests) ... ok
+test_noncontiguous_sources_keep_exact_values (test_observer_fields.ObserverFieldTests) ... ok
+test_selected_values_are_bitwise_unchanged (test_observer_fields.ObserverFieldTests) ... ok
+test_wrong_dtype_and_shape_stop (test_observer_fields.ObserverFieldTests) ... ok
+test_device_and_protocol_environment_are_preserved (test_offline_environment.OfflineEnvironmentTests) ... ok
+test_install_creates_only_attempt_tmp (test_offline_environment.OfflineEnvironmentTests) ... ok
+test_real_fresh_interpreter_inherits_offline_cache (test_offline_environment.OfflineEnvironmentTests) ... ok
+test_stale_user_cache_is_replaced (test_offline_environment.OfflineEnvironmentTests) ... ok
+test_changed_artifact_stops (test_recovery_prefix.Reuse) ... ok
+test_changed_old_failure_stops (test_recovery_prefix.Reuse) ... ok
+test_changed_terminal_stops (test_recovery_prefix.Reuse) ... ok
+test_exact50_prefix_passes (test_recovery_prefix.Reuse) ... ok
+test_failed_job_change_stops (test_recovery_prefix.Reuse) ... ok
+test_reordered_prefix_stops (test_recovery_prefix.Reuse) ... ok
+test_replaced_reference_stops (test_recovery_prefix.Reuse) ... ok
+test_retry_source_mismatch_stops (test_recovery_prefix.Reuse) ... ok
+test_same_job_multiple_failures_bind_exact_source (test_recovery_prefix.Reuse) ... ok
+test_science_and_approval_frozen (test_recovery_prefix.Reuse) ... FAIL
+test_unregistered_job_stops (test_recovery_prefix.Reuse) ... ok
+test_wrong_prefix_count_stops (test_recovery_prefix.Reuse) ... ok
+test_changed_success_artifact_blocks_reuse (test_resume_contract.ResumeContract) ... ok
+test_changed_success_terminal_blocks_reuse (test_resume_contract.ResumeContract) ... ok
+test_complete_verified_current_temporary_is_reclaimed_only_with_receipt (test_resume_contract.ResumeContract) ... ok
+test_historical_source_symlink_never_reclaimed (test_resume_contract.ResumeContract) ... ok
+test_incomplete_or_arbitrary_path_never_reclaimed (test_resume_contract.ResumeContract) ... ok
+test_only_exact_three_successes_are_reused_without_rewrite (test_resume_contract.ResumeContract) ... ok
+test_unregistered_current_file_is_preserved (test_resume_contract.ResumeContract) ... ok
+test_changed_terminal_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_engineering_failure_never_skipped (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_explicit_algorithm_failure_retained (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_legacy_complete_unchanged (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_missing_classification_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_no_claim_of_initialization_success (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_success_cannot_be_reclassified (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_unregistered_algorithm_failure_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok
+test_R2_approval_rejected_before_model_access (test_startup_and_supervision.ReleaseRegression) ... ok
+test_frozen_order_and_controller_unchanged (test_startup_and_supervision.ReleaseRegression) ... ok
+test_missing_approval_rejected (test_startup_and_supervision.ReleaseRegression) ... ok
+test_private_group_cleanup_does_not_signal_unrelated_process (test_startup_and_supervision.ReleaseRegression) ... ok
+test_real_spawn_failure_ends_waiting_parent (test_startup_and_supervision.ReleaseRegression) ... ok
+test_real_spawn_foreign_common_isolation (test_startup_and_supervision.ReleaseRegression) ... ok
+test_sha_preserves_raw_bytes (test_startup_and_supervision.ReleaseRegression) ... ok
+test_unique_helper_identity (test_startup_and_supervision.ReleaseRegression) ... ok
+test_watchdog_detects_nonzero_and_signal (test_startup_and_supervision.ReleaseRegression) ... ok
+test_watchdog_ignores_not_started_success_and_running (test_startup_and_supervision.ReleaseRegression) ... ok
+test_watchdog_records_failure_before_exit (test_startup_and_supervision.ReleaseRegression) ... ok
+test_30_input_complete_roundtrip (test_stream_snapshot_io.StreamTests) ... ERROR
+test_alias_offset_noncontiguous_stride (test_stream_snapshot_io.StreamTests) ... ERROR
+test_all_native_dtypes_and_empty_tensor (test_stream_snapshot_io.StreamTests) ... ERROR
+test_compressed_block_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+test_duplicate_destination_never_overwrites (test_stream_snapshot_io.StreamTests) ... ERROR
+test_footer_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+test_incompressible_block_preserves_exact_bytes (test_stream_snapshot_io.StreamTests) ... ERROR
+test_index_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+test_legacy_raw_snapshot_reader_remains_compatible (test_stream_snapshot_io.StreamTests) ... ok
+test_manifest_detects_changed_alias_graph (test_stream_snapshot_io.StreamTests) ... ok
+test_manifest_detects_changed_unused_storage (test_stream_snapshot_io.StreamTests) ... ok
+test_midstream_space_failure_preserves_partial_and_no_commit_footer (test_stream_snapshot_io.StreamTests) ... ok
+test_negative_zero_scalar_bits_and_nested_types (test_stream_snapshot_io.StreamTests) ... ERROR
+test_no_space_fails_before_header_with_partial_retained (test_stream_snapshot_io.StreamTests) ... ok
+test_observer_does_not_change_RNG_or_initialize_CUDA (test_stream_snapshot_io.StreamTests) ... ERROR
+test_original_torch_load_via_seekable_reader (test_stream_snapshot_io.StreamTests) ... ERROR
+test_per_frame_and_complete_raw_serialization_SHA (test_stream_snapshot_io.StreamTests) ... ERROR
+test_raw_buffer_bounded_no_uncompressed_disk_file (test_stream_snapshot_io.StreamTests) ... ERROR
+test_registered_file_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+test_registered_raw_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+test_reserved_metadata_codec_key_is_rejected (test_stream_snapshot_io.StreamTests) ... ok
+test_safety_floor_cannot_be_lowered (test_stream_snapshot_io.StreamTests) ... ok
+test_seek_across_blocks_and_readinto (test_stream_snapshot_io.StreamTests) ... ERROR
+test_source_values_and_unused_storage_unchanged (test_stream_snapshot_io.StreamTests) ... ERROR
+test_truncation_rejected (test_stream_snapshot_io.StreamTests) ... ERROR
+
+======================================================================
+ERROR: test_archival_cannot_overwrite_conflicting_logical_path (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 83, in test_archival_cannot_overwrite_conflicting_logical_path
+    source=self.root/'source.gcz';receipt=save_snapshot(fixture(),source)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_archive_reader_after_transferred_temporary_removed (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 60, in test_archive_reader_after_transferred_temporary_removed
+    source=self.root/'source.gcz';value=fixture();receipt=save_snapshot(value,source)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_archive_reconstructs_same_compressed_and_raw_SHA (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 54, in test_archive_reconstructs_same_compressed_and_raw_SHA
+    value=fixture();source=self.root/'source.gcz';receipt=save_snapshot(value,source)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_complete_collector_continuous_snapshots_and_legacy_30_hashes (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 32, in test_complete_collector_continuous_snapshots_and_legacy_30_hashes
+    path=collector.capture(module.MAIN,value['args'],True,value['a5'],value['a7'],value['native_valid'],{'synthetic':True})
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/collect_snapshots.py", line 94, in capture
+    saved=save_snapshot(record,partial,minimum_free=self.minimum_free,wait_for_space=wait,output_reserve=512*1024**2)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_corrupted_local_object_is_rejected (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 77, in test_corrupted_local_object_is_rejected
+    source=self.root/'source.gcz';receipt=save_snapshot(fixture(),source)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_dedup_does_not_duplicate_stable_full_storages (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 70, in test_dedup_does_not_duplicate_stable_full_storages
+    source=self.root/f'source{index}.gcz';receipt=save_snapshot(dict(stable=stable,call=index),source)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_generic_native_output_archive_is_byte_exact (test_archive_and_collector.ArchiveCollectorTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_archive_and_collector.py", line 88, in test_generic_native_output_archive_is_byte_exact
+    manifest=store_file(source,self.root/'archive','runs/job/native/video.npz',digest,source.stat().st_size)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/archive_store.py", line 66, in store_file
+    put(raw,offset);offset+=len(raw)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/archive_store.py", line 46, in put
+    if shutil.disk_usage(root).free<MINIMUM_FREE+len(raw)+1024**2:raise RuntimeError('LOCAL_ARCHIVE_STORAGE_BLOCKED')
+RuntimeError: LOCAL_ARCHIVE_STORAGE_BLOCKED
+
+======================================================================
+ERROR: test_full500_slot_compressed_roundtrip_preserves_original_args (test_observer_fields.ObserverFieldTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_observer_fields.py", line 62, in test_full500_slot_compressed_roundtrip_preserves_original_args
+    p=Path(tmp)/'observer.pt.gcz';receipt=save_snapshot(record,p)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_30_input_complete_roundtrip (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 44, in test_30_input_complete_roundtrip
+    original=fixture();before=state_manifest(original);path,receipt=self.save(original)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_alias_offset_noncontiguous_stride (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 48, in test_alias_offset_noncontiguous_stride
+    original=fixture();path,receipt=self.save(original);value=load_snapshot(path,expected=receipt)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_all_native_dtypes_and_empty_tensor (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 57, in test_all_native_dtypes_and_empty_tensor
+    path,receipt=self.save(original);restored=load_snapshot(path,expected=receipt)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_compressed_block_corruption_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 123, in test_compressed_block_corruption_rejected
+    path,_=self.save(fixture());raw=bytearray(path.read_bytes());raw[len(MAGIC)+9]^=1;path.write_bytes(raw)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_duplicate_destination_never_overwrites (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 119, in test_duplicate_destination_never_overwrites
+    path,receipt=self.save(fixture())
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_footer_corruption_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 127, in test_footer_corruption_rejected
+    path,_=self.save(fixture());raw=bytearray(path.read_bytes());raw[-1]^=1;path.write_bytes(raw)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_incompressible_block_preserves_exact_bytes (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 116, in test_incompressible_block_preserves_exact_bytes
+    writer=StreamWriter(path);writer.write(data);writer.finish()
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_index_corruption_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 130, in test_index_corruption_rejected
+    path,_=self.save(fixture());raw=bytearray(path.read_bytes());raw[-FOOTER.size-10]^=1;path.write_bytes(raw)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_negative_zero_scalar_bits_and_nested_types (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 68, in test_negative_zero_scalar_bits_and_nested_types
+    path,receipt=self.save(value);out=load_snapshot(path,expected=receipt)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_observer_does_not_change_RNG_or_initialize_CUDA (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 61, in test_observer_does_not_change_RNG_or_initialize_CUDA
+    initialized=torch.cuda.is_initialized();path,receipt=self.save(value);load_snapshot(path,expected=receipt)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_original_torch_load_via_seekable_reader (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 79, in test_original_torch_load_via_seekable_reader
+    path,_=self.save(fixture())
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_per_frame_and_complete_raw_serialization_SHA (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 73, in test_per_frame_and_complete_raw_serialization_SHA
+    path,receipt=self.save(fixture())
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_raw_buffer_bounded_no_uncompressed_disk_file (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 94, in test_raw_buffer_bounded_no_uncompressed_disk_file
+    path,receipt=self.save(dict(big=torch.zeros(3*BLOCK_SIZE,dtype=torch.uint8)))
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_registered_file_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 136, in test_registered_file_SHA_mismatch_rejected
+    path,receipt=self.save(fixture());receipt['sha256']='0'*64
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_registered_raw_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 139, in test_registered_raw_SHA_mismatch_rejected
+    path,receipt=self.save(fixture());receipt['raw_sha256']='0'*64
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_seek_across_blocks_and_readinto (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 87, in test_seek_across_blocks_and_readinto
+    writer=StreamWriter(path);writer.write(raw);writer.finish()
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_source_values_and_unused_storage_unchanged (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 65, in test_source_values_and_unused_storage_unchanged
+    value=fixture();before=state_manifest(value);self.save(value);compare_manifests(before,state_manifest(value))
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+ERROR: test_truncation_rejected (test_stream_snapshot_io.StreamTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 133, in test_truncation_rejected
+    path,_=self.save(fixture());raw=path.read_bytes();path.write_bytes(raw[:-20])
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_stream_snapshot_io.py", line 42, in save
+    path=self.root/'snapshot.pt.gcz';receipt=save_snapshot(value,path);return path,receipt
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 266, in save_snapshot
+    writer=StreamWriter(path,minimum_free,space_provider,wait_for_space,output_reserve)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 49, in __init__
+    try:self._emit(MAGIC)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+======================================================================
+FAIL: test_science_and_approval_frozen (test_recovery_prefix.Reuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/test_recovery_prefix.py", line 60, in test_science_and_approval_frozen
+    self.assertEqual(len(grant['approved_job_keys']),206)
+AssertionError: 186 != 206
+
+----------------------------------------------------------------------
+Ran 115 tests in 1.654s
+
+FAILED (failures=1, errors=26)

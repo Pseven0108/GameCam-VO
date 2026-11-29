@@ -1,0 +1,145 @@
+--- sealed_R8/graphagg_observer.py
++++ isolated_R9/graphagg_observer.py
+@@ -1,8 +1,8 @@
+-"""Observer-only guard for the isolated TASK011E R7 continuation.
+-
+-For valid inputs this calls the frozen torch_scatter function with exactly the
+-same arguments and returns its result unchanged. It records the compact graph
+-indices and estimated output allocation before scatter_mean can allocate.
++"""Task-local GraphAgg guard with an optional equivalent explicit-size path.
++
++R9 supplies the output size inferred from the validated compact CPU inverse
++map to the same frozen scatter_mean. No index, feature, sum or division changes.
++The default remains the earlier pass-through observer for regression tests.
+ """
+ from __future__ import annotations
+ 
+@@ -33,7 +33,8 @@
+ 
+ 
+ def make_scatter_mean_observer(original, emit, *, max_output_bytes=2 * 1024**3,
+-                               max_index_items=1_000_000):
++                               max_index_items=1_000_000,
++                               pin_output_dim_size=False):
+     """Wrap scatter_mean with a compact-index invariant check and audit record."""
+     def observed(src, index, *args, **kwargs):
+         started = time.perf_counter()
+@@ -50,6 +51,7 @@
+             "index_device": str(getattr(index, "device", None)),
+             "dim": int(dim) if isinstance(dim, int) else str(dim),
+             "explicit_dim_size": int(dim_size) if dim_size is not None else None,
++            "pin_output_dim_size": bool(pin_output_dim_size),
+         }
+         violations = []
+         try:
+@@ -63,6 +65,12 @@
+             detail["normalized_dim"] = normalized_dim
+             detail["source_dim_extent"] = int(src.shape[normalized_dim])
+             detail["index_numel"] = int(index.numel())
++            if str(index.dtype) != 'torch.int64':
++                violations.append('inverse_index_not_int64')
++            if int(index.ndim) != 1:
++                violations.append('inverse_index_not_one_dimensional')
++            if int(index.numel()) != int(src.shape[normalized_dim]):
++                violations.append('inverse_index_length_mismatch')
+             if int(index.numel()) > max_index_items:
+                 violations.append("index_vector_exceeds_observer_limit")
+                 raise GraphAggInputGuardError("GraphAgg inverse index exceeds observer limit")
+@@ -80,16 +88,21 @@
+                     violations.append("negative_inverse_index")
+                 if imax >= int(src.shape[normalized_dim]):
+                     violations.append("inverse_index_exceeds_source_extent")
+-                if int(index.ndim) != 1:
+-                    violations.append("inverse_index_not_one_dimensional")
+-                if int(index.numel()) != int(src.shape[normalized_dim]):
+-                    violations.append("inverse_index_length_mismatch")
+                 if imin != 0 or imax + 1 != unique_count:
+                     violations.append("inverse_labels_not_dense_zero_based")
+                 inferred_dim_size = int(dim_size) if dim_size is not None else imax + 1
+             else:
+                 detail.update(index_min=None, index_max=None, index_unique_count=0)
+                 inferred_dim_size = int(dim_size) if dim_size is not None else 0
++
++            if pin_output_dim_size:
++                minimal_dim_size = int(max(flat)) + 1 if flat else 0
++                if dim_size is not None and int(dim_size) != minimal_dim_size:
++                    violations.append('explicit_size_differs_from_validated_minimal_size')
++                if out is not None:
++                    violations.append('explicit_size_GraphAgg_path_requires_no_out')
++                detail['validated_minimal_dim_size'] = minimal_dim_size
++                detail['output_size_source'] = 'CPU_validated_unchanged_inverse_map'
+ 
+             output_shape = list(src.shape)
+             output_shape[normalized_dim] = inferred_dim_size
+@@ -123,11 +136,31 @@
+                 "Could not validate GraphAgg scatter_mean allocation safely"
+             ) from error
+ 
+-        return original(src, index, *args, **kwargs)
++        if not pin_output_dim_size:
++            return original(src, index, *args, **kwargs)
++        # This only bypasses the library's expanded CUDA index.max() sizing.
++        # Use the unchanged original tensors and native scatter_add_/division.
++        forwarded_args = list(args)
++        forwarded_kwargs = dict(kwargs)
++        if len(forwarded_args) > 2:
++            forwarded_args[2] = minimal_dim_size
++        else:
++            forwarded_kwargs['dim_size'] = minimal_dim_size
++        result = original(src, index, *forwarded_args, **forwarded_kwargs)
++        if list(result.shape) != output_shape or result.dtype != src.dtype or result.device != src.device:
++            raise GraphAggInputGuardError('Native scatter output violates validated shape/dtype/device')
++        after_digest, _, _ = _cpu_values(index, limit=max_index_items)
++        if after_digest != digest:
++            raise GraphAggInputGuardError('Inverse map changed during native scatter execution')
++        emit(dict(event='scatter_mean_explicit_size_verified',
++                  output_shape=list(result.shape),output_dim_size=minimal_dim_size,
++                  index_sha256=after_digest,index_unchanged=True,
++                  native_scatter_function_unchanged=True))
++        return result
+     return observed
+ 
+ 
+-def install_graphagg_observer(journal_path, *, context=None):
++def install_graphagg_observer(journal_path, *, context=None, pin_output_dim_size=False):
+     """Install a pass-through observer on the frozen DROID-W GraphAgg call."""
+     import importlib
+     module = importlib.import_module("src.modules.droid_net.droid_net")
+@@ -189,13 +222,15 @@
+         event["call_id"] = getattr(local, "call_id", None)
+         emit(event)
+ 
+-    module.scatter_mean = make_scatter_mean_observer(original_scatter, scatter_emit)
++    module.scatter_mean = make_scatter_mean_observer(
++        original_scatter, scatter_emit,pin_output_dim_size=pin_output_dim_size)
+     module.GraphAgg.forward = graphagg_forward
+     module._task011e_r7_observer = {
+         "original_scatter_mean": original_scatter,
+         "original_graphagg_forward": original_forward,
+         "journal_path": str(path),
+     }
+-    emit({"event": "observer_installed", "status": "PASS"})
++    emit({"event": "observer_installed", "status": "PASS",
++          "pin_output_dim_size": bool(pin_output_dim_size)})
+     return module._task011e_r7_observer
+ 
+--- sealed_R8/native_driver.py
++++ isolated_R9/native_driver.py
+@@ -97,12 +97,13 @@
+             collector=SnapshotCollector(TASK/identity['snapshot_relative_root']/str(self.task_seed)/window,inputs(window)['sequence'],self.task_seed,attempt_id=identity['attempt_id']+f'_s{self.task_seed}_{window}_A0')
+             install_native_collector(self.video,collector,shadow_a5,native_valid)
+         install(self.video,candidate,arm_config(arm),coefficients,out/'native_ba_calls.jsonl',None,native_valid_by_timestamp=native_valid)
+-        # R7-only pass-through diagnostics. The frozen DROID-W source and CUDA
+-        # extension remain untouched; valid scatter inputs reach the same native
+-        # torch_scatter function with the original arguments.
++        # R9 engineering workaround: provide the mathematically identical output
++        # size from the validated compact inverse map, avoiding expanded-index
++        # automatic sizing. Frozen DROID-W, tensors and native scatter stay intact.
+         from graphagg_observer import install_graphagg_observer
+         install_graphagg_observer(out/'GRAPHAGG_DIAGNOSTICS.jsonl',
+-            context=dict(window=window,arm=arm,seed=self.task_seed))
++            context=dict(window=window,arm=arm,seed=self.task_seed),
++            pin_output_dim_size=True)
+         original_call=Frontend.__call__;original_second=Frontend.initialize_second_stage
+         def frontend_call(frontend,*args,**kwargs):
+             frontend.video._task011b_phase=MAIN if frontend.is_initialized else 'INITIALIZATION'

@@ -1,0 +1,31 @@
+{
+  "when_unix": 1795930315.9400375,
+  "disk_free_bytes": 11728650240,
+  "BATCH_CHECKPOINT.json": null,
+  "BATCH_STOPPED.json": null,
+  "BATCH_TERMINAL.json": null,
+  "ARCHIVE_RECEIVER.json": "{\"attempt_id\": \"R9_0bfeaf073183444e96d622d2debed3e1\", \"receiver_id\": \"r9-0bfeaf073183444e96d622d2debed3e1\", \"local_archive\": \"D:/aaa/GameCam-VO/server_backups/TASK011E_R4_R9_0bfeaf073183444e96d622d2debed3e1\", \"when_unix\": 1795930310.187385, \"shutdown_authorized\": false, \"archive_progress\": {\"version\": 1, \"completed_files\": 0, \"active_path\": null, \"active_attempt\": null, \"worker_pid\": null, \"worker_alive\": false, \"downloaded_bytes\": 0, \"expected_bytes\": 0, \"worker_cpu_seconds\": 0.0}}\n",
+  "service_tail": "R9_PREFLIGHT_PASS {\"status\": \"PASS\", \"gpu\": \"NVIDIA GeForce RTX 3090, 24125\", \"disk_free_bytes\": 11728723968, \"shm_free_bytes\": 25762004992, \"attempt_id\": \"R9_0bfeaf073183444e96d622d2debed3e1\", \"retry_job\": \"s43_val_039_00350-00413_A0\", \"frozen_source_root\": \"/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W\", \"candidate_extension\": \"/root/rivermind-data/GAMECAM_TASK011B_20261127_AMP_NATIVE_R2/build_001/task011b_cadp_dr_c3414af6.so\", \"frozen_source_and_extension_identity\": \"PASS\", \"R6_failure_preserved\": true, \"approved_job_count\": 206, \"automatic_retry\": false, \"shutdown\": false, \"when_unix\": 1795930297.0853136}\n",
+  "reused_complete": 79,
+  "new_terminal_count": 0,
+  "new_complete_count": 0,
+  "new_engineering_failures": [],
+  "new_algorithm_failures": [],
+  "terminal_unique_jobs": 79,
+  "active": [
+    {
+      "job_key": "s43_val_039_00350-00413_A0",
+      "order": "80",
+      "started_unix": 1795930298.5747683,
+      "stage": null,
+      "exception": null,
+      "graphagg_tail": null,
+      "stderr_tail": "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n",
+      "stdout_tail": "INFO: 0 images got!\n",
+      "tracking_complete": null,
+      "native_cache_equivalence": null
+    }
+  ],
+  "gpu": "5325, 18800, 0",
+  "gpu_processes": "237864, 5316"
+}

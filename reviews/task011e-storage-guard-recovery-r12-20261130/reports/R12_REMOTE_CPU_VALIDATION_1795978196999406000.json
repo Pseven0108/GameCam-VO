@@ -1,0 +1,857 @@
+{
+  "cpu": {
+    "status": "PASS",
+    "tests": 123,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "CUDA_initialized": false,
+    "log": "test_archival_cannot_overwrite_conflicting_logical_path (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_archive_reader_after_transferred_temporary_removed (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_archive_reconstructs_same_compressed_and_raw_SHA (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_duplicate_attempt_directory_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_preserves_eligibility (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_collector_rejects_changed_alpha (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_complete_collector_continuous_snapshots_and_legacy_30_hashes (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_corrupted_local_object_is_rejected (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_dedup_does_not_duplicate_stable_full_storages (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_generic_native_output_archive_is_byte_exact (test_archive_and_collector.ArchiveCollectorTests) ... ok\ntest_absolute_limit_even_with_progress (test_backpressure_repair.WaitPolicy) ... ok\ntest_already_available_space_needs_no_wait (test_backpressure_repair.WaitPolicy) ... ok\ntest_floor_cannot_be_lowered (test_backpressure_repair.WaitPolicy) ... ok\ntest_foreign_attempt_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_healthy_268_second_transfer_survives_old_120_second_limit (test_backpressure_repair.WaitPolicy) ... ok\ntest_heartbeat_alone_cannot_hide_no_progress (test_backpressure_repair.WaitPolicy) ... ok\ntest_missing_progress_certificate_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_stale_receiver_stops (test_backpressure_repair.WaitPolicy) ... ok\ntest_zero_deadline_rejected (test_backpressure_repair.WaitPolicy) ... ok\ntest_concurrent_consumption_below_floor_still_stops (test_capacity_observation.CapacityObservation) ... ok\ntest_no_wait_callback_does_not_allow_low_capacity (test_capacity_observation.CapacityObservation) ... ok\ntest_observed_shortfall_invokes_wait_before_header (test_capacity_observation.CapacityObservation) ... ok\ntest_r11_two_read_guard_can_fail_without_wait (test_capacity_observation.CapacityObservation) ... ok\ntest_stale_receiver_error_is_not_swallowed (test_capacity_observation.CapacityObservation) ... ok\ntest_threshold_crossing_after_observation_waits_on_next_write (test_capacity_observation.CapacityObservation) ... ok\ntest_unpressured_stream_is_byte_identical_to_legacy (test_capacity_observation.CapacityObservation) ... ok\ntest_wait_return_with_insufficient_capacity_still_stops (test_capacity_observation.CapacityObservation) ... ok\ntest_changed_index_during_scatter_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_empty_case_has_native_zero_groups (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_existing_correct_dim_size (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_float_indices_cannot_be_coerced_to_valid_labels (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_huge_index_is_not_clipped_or_allocated (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_negative_index_is_not_clipped (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_nonminimal_explicit_size_is_not_silently_changed (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_out_is_not_silently_replaced (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_positional_arguments_preserved_without_duplicate_keyword (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_same_tensors_same_result_explicit_minimal_dimension (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_wrong_native_output_shape_stops (test_graphagg_explicit_size.ExplicitSizeTests) ... ok\ntest_invalid_huge_inverse_is_blocked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_negative_inverse_is_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_observer_records_estimated_output_shape_and_bytes (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_output_size_guard_is_checked_before_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_same_objects_and_arguments_reach_original (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_sparse_non_dense_labels_are_blocked (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_valid_compact_indices_match_original_bitwise (test_graphagg_observer.GraphAggObserverTests) ... ok\ntest_changed_inactive_storage_is_still_rejected (test_observer_fields.ObserverFieldTests) ... ok\ntest_cpu_device_dtype_layout_and_independent_storage (test_observer_fields.ObserverFieldTests) ... ok\ntest_duplicate_unsorted_and_out_of_range_slots_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_full500_slot_compressed_roundtrip_preserves_original_args (test_observer_fields.ObserverFieldTests) ... ok\ntest_inactive_slots_are_exact_positive_zero (test_observer_fields.ObserverFieldTests) ... ok\ntest_input_storages_and_rng_are_unchanged (test_observer_fields.ObserverFieldTests) ... ok\ntest_invalid_coefficient_and_support_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_later_source_mutation_cannot_mutate_snapshot (test_observer_fields.ObserverFieldTests) ... ok\ntest_noncontiguous_sources_keep_exact_values (test_observer_fields.ObserverFieldTests) ... ok\ntest_selected_values_are_bitwise_unchanged (test_observer_fields.ObserverFieldTests) ... ok\ntest_wrong_dtype_and_shape_stop (test_observer_fields.ObserverFieldTests) ... ok\ntest_device_and_protocol_environment_are_preserved (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_install_creates_only_attempt_tmp (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_real_fresh_interpreter_inherits_offline_cache (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_stale_user_cache_is_replaced (test_offline_environment.OfflineEnvironmentTests) ... ok\ntest_changed_artifact_stops (test_recovery_prefix.Reuse) ... ok\ntest_changed_old_failure_stops (test_recovery_prefix.Reuse) ... ok\ntest_changed_terminal_stops (test_recovery_prefix.Reuse) ... ok\ntest_exact50_prefix_passes (test_recovery_prefix.Reuse) ... ok\ntest_failed_job_change_stops (test_recovery_prefix.Reuse) ... ok\ntest_reordered_prefix_stops (test_recovery_prefix.Reuse) ... ok\ntest_replaced_reference_stops (test_recovery_prefix.Reuse) ... ok\ntest_retry_source_mismatch_stops (test_recovery_prefix.Reuse) ... ok\ntest_same_job_multiple_failures_bind_exact_source (test_recovery_prefix.Reuse) ... ok\ntest_science_and_approval_frozen (test_recovery_prefix.Reuse) ... ok\ntest_unregistered_job_stops (test_recovery_prefix.Reuse) ... ok\ntest_wrong_prefix_count_stops (test_recovery_prefix.Reuse) ... ok\ntest_changed_success_artifact_blocks_reuse (test_resume_contract.ResumeContract) ... ok\ntest_changed_success_terminal_blocks_reuse (test_resume_contract.ResumeContract) ... ok\ntest_complete_verified_current_temporary_is_reclaimed_only_with_receipt (test_resume_contract.ResumeContract) ... ok\ntest_historical_source_symlink_never_reclaimed (test_resume_contract.ResumeContract) ... ok\ntest_incomplete_or_arbitrary_path_never_reclaimed (test_resume_contract.ResumeContract) ... ok\ntest_only_exact_three_successes_are_reused_without_rewrite (test_resume_contract.ResumeContract) ... ok\ntest_unregistered_current_file_is_preserved (test_resume_contract.ResumeContract) ... ok\ntest_changed_terminal_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_engineering_failure_never_skipped (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_explicit_algorithm_failure_retained (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_legacy_complete_unchanged (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_missing_classification_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_no_claim_of_initialization_success (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_success_cannot_be_reclassified (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_unregistered_algorithm_failure_rejected (test_sealed_terminal_reuse.SealedTerminalTests) ... ok\ntest_R2_approval_rejected_before_model_access (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_frozen_order_and_controller_unchanged (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_missing_approval_rejected (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_private_group_cleanup_does_not_signal_unrelated_process (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_real_spawn_failure_ends_waiting_parent (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_real_spawn_foreign_common_isolation (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_sha_preserves_raw_bytes (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_unique_helper_identity (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_detects_nonzero_and_signal (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_ignores_not_started_success_and_running (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_watchdog_records_failure_before_exit (test_startup_and_supervision.ReleaseRegression) ... ok\ntest_30_input_complete_roundtrip (test_stream_snapshot_io.StreamTests) ... ok\ntest_alias_offset_noncontiguous_stride (test_stream_snapshot_io.StreamTests) ... ok\ntest_all_native_dtypes_and_empty_tensor (test_stream_snapshot_io.StreamTests) ... ok\ntest_compressed_block_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_duplicate_destination_never_overwrites (test_stream_snapshot_io.StreamTests) ... ok\ntest_footer_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_incompressible_block_preserves_exact_bytes (test_stream_snapshot_io.StreamTests) ... ok\ntest_index_corruption_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_legacy_raw_snapshot_reader_remains_compatible (test_stream_snapshot_io.StreamTests) ... ok\ntest_manifest_detects_changed_alias_graph (test_stream_snapshot_io.StreamTests) ... ok\ntest_manifest_detects_changed_unused_storage (test_stream_snapshot_io.StreamTests) ... ok\ntest_midstream_space_failure_preserves_partial_and_no_commit_footer (test_stream_snapshot_io.StreamTests) ... ok\ntest_negative_zero_scalar_bits_and_nested_types (test_stream_snapshot_io.StreamTests) ... ok\ntest_no_space_fails_before_header_with_partial_retained (test_stream_snapshot_io.StreamTests) ... ok\ntest_observer_does_not_change_RNG_or_initialize_CUDA (test_stream_snapshot_io.StreamTests) ... ok\ntest_original_torch_load_via_seekable_reader (test_stream_snapshot_io.StreamTests) ... ok\ntest_per_frame_and_complete_raw_serialization_SHA (test_stream_snapshot_io.StreamTests) ... ok\ntest_raw_buffer_bounded_no_uncompressed_disk_file (test_stream_snapshot_io.StreamTests) ... ok\ntest_registered_file_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_registered_raw_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_reserved_metadata_codec_key_is_rejected (test_stream_snapshot_io.StreamTests) ... ok\ntest_safety_floor_cannot_be_lowered (test_stream_snapshot_io.StreamTests) ... ok\ntest_seek_across_blocks_and_readinto (test_stream_snapshot_io.StreamTests) ... ok\ntest_source_values_and_unused_storage_unchanged (test_stream_snapshot_io.StreamTests) ... ok\ntest_truncation_rejected (test_stream_snapshot_io.StreamTests) ... ok\n\n----------------------------------------------------------------------\nRan 123 tests in 3.960s\n\nOK\n"
+  },
+  "reuse": {
+    "status": "PASS",
+    "terminals": 139,
+    "complete": 134,
+    "initialization_failed": 5,
+    "jobs": [
+      {
+        "job_key": "s43_val_038_00448-00511_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_038_00448-00511_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_038_00448-00511_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_038_00448-00511_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 121
+      },
+      {
+        "job_key": "s43_val_038_00448-00511_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_040_00870-00933_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 36
+      },
+      {
+        "job_key": "s43_val_040_00870-00933_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_040_00870-00933_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_040_00870-00933_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_040_00870-00933_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_025_00255-00318_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_025_00255-00318_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_025_00255-00318_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_025_00255-00318_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_025_00255-00318_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 83
+      },
+      {
+        "job_key": "s43_val_026_00277-00340_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_026_00277-00340_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_026_00277-00340_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_026_00277-00340_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 96
+      },
+      {
+        "job_key": "s43_val_026_00277-00340_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_029_01057-01120_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_029_01057-01120_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_029_01057-01120_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 54
+      },
+      {
+        "job_key": "s43_val_029_01057-01120_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_029_01057-01120_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_035_00464-00527_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 53
+      },
+      {
+        "job_key": "s43_val_035_00464-00527_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_035_00464-00527_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_035_00464-00527_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_035_00464-00527_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_032_00278-00341_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_032_00278-00341_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_032_00278-00341_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 178
+      },
+      {
+        "job_key": "s43_val_032_00278-00341_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_032_00278-00341_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_030_00601-00664_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 73
+      },
+      {
+        "job_key": "s43_val_030_00601-00664_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_030_00601-00664_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_030_00601-00664_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_030_00601-00664_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_027_00590-00653_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_027_00590-00653_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 113
+      },
+      {
+        "job_key": "s43_val_027_00590-00653_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_027_00590-00653_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_027_00590-00653_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_045_01005-01068_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_045_01005-01068_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_045_01005-01068_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_045_01005-01068_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 168
+      },
+      {
+        "job_key": "s43_val_045_01005-01068_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_013_00091-00154_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 65
+      },
+      {
+        "job_key": "s43_val_013_00091-00154_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_013_00091-00154_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_013_00091-00154_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_013_00091-00154_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_036_00752-00815_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_036_00752-00815_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 38
+      },
+      {
+        "job_key": "s43_val_036_00752-00815_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_036_00752-00815_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_036_00752-00815_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_016_00234-00297_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_016_00234-00297_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_016_00234-00297_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_016_00234-00297_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 97
+      },
+      {
+        "job_key": "s43_val_016_00234-00297_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_034_00358-00421_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_034_00358-00421_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_034_00358-00421_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_034_00358-00421_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 64
+      },
+      {
+        "job_key": "s43_val_034_00358-00421_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_028_00256-00319_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_028_00256-00319_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 32
+      },
+      {
+        "job_key": "s43_val_028_00256-00319_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_028_00256-00319_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_028_00256-00319_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_039_00350-00413_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_039_00350-00413_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_039_00350-00413_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_039_00350-00413_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 17
+      },
+      {
+        "job_key": "s43_val_039_00350-00413_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 80
+      },
+      {
+        "job_key": "s43_val_015_00336-00399_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_015_00336-00399_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 144
+      },
+      {
+        "job_key": "s43_val_015_00336-00399_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_015_00336-00399_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_015_00336-00399_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_031_00311-00374_A0",
+        "status": "INITIALIZATION_FAILED",
+        "recomputed": false,
+        "artifacts_verified": 15
+      },
+      {
+        "job_key": "s43_val_031_00311-00374_A5",
+        "status": "INITIALIZATION_FAILED",
+        "recomputed": false,
+        "artifacts_verified": 14
+      },
+      {
+        "job_key": "s43_val_031_00311-00374_A4",
+        "status": "INITIALIZATION_FAILED",
+        "recomputed": false,
+        "artifacts_verified": 14
+      },
+      {
+        "job_key": "s43_val_031_00311-00374_A7",
+        "status": "INITIALIZATION_FAILED",
+        "recomputed": false,
+        "artifacts_verified": 14
+      },
+      {
+        "job_key": "s43_val_031_00311-00374_A1",
+        "status": "INITIALIZATION_FAILED",
+        "recomputed": false,
+        "artifacts_verified": 14
+      },
+      {
+        "job_key": "s43_val_012_00737-00800_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_012_00737-00800_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 75
+      },
+      {
+        "job_key": "s43_val_012_00737-00800_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_012_00737-00800_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s43_val_012_00737-00800_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_026_00277-00340_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_026_00277-00340_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_026_00277-00340_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_026_00277-00340_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_026_00277-00340_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 91
+      },
+      {
+        "job_key": "s44_val_035_00464-00527_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_035_00464-00527_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_035_00464-00527_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_035_00464-00527_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 54
+      },
+      {
+        "job_key": "s44_val_035_00464-00527_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_034_00358-00421_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_034_00358-00421_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_034_00358-00421_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 63
+      },
+      {
+        "job_key": "s44_val_034_00358-00421_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_034_00358-00421_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_045_01005-01068_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_045_01005-01068_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_045_01005-01068_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 169
+      },
+      {
+        "job_key": "s44_val_045_01005-01068_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_045_01005-01068_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_040_00870-00933_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_040_00870-00933_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_040_00870-00933_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_040_00870-00933_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 37
+      },
+      {
+        "job_key": "s44_val_040_00870-00933_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_013_00091-00154_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_013_00091-00154_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_013_00091-00154_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_013_00091-00154_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 68
+      },
+      {
+        "job_key": "s44_val_013_00091-00154_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_025_00255-00318_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_025_00255-00318_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_025_00255-00318_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_025_00255-00318_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_025_00255-00318_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 82
+      },
+      {
+        "job_key": "s44_val_027_00590-00653_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_027_00590-00653_A0",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 116
+      },
+      {
+        "job_key": "s44_val_027_00590-00653_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_027_00590-00653_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_027_00590-00653_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_038_00448-00511_A5",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_038_00448-00511_A1",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_038_00448-00511_A7",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      },
+      {
+        "job_key": "s44_val_038_00448-00511_A4",
+        "status": "COMPLETE",
+        "recomputed": false,
+        "artifacts_verified": 18
+      }
+    ]
+  },
+  "deployed_files_verified": 79,
+  "R11_partial_preserved": true,
+  "CUDA_initialized": false,
+  "as_of_unix": 1795978196.3489408
+}

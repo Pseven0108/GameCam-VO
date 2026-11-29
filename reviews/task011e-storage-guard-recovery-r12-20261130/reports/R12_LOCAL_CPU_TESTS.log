@@ -1,0 +1,128 @@
+test_archival_cannot_overwrite_conflicting_logical_path (test_archive_and_collector.ArchiveCollectorTests.test_archival_cannot_overwrite_conflicting_logical_path) ... ok
+test_archive_reader_after_transferred_temporary_removed (test_archive_and_collector.ArchiveCollectorTests.test_archive_reader_after_transferred_temporary_removed) ... ok
+test_archive_reconstructs_same_compressed_and_raw_SHA (test_archive_and_collector.ArchiveCollectorTests.test_archive_reconstructs_same_compressed_and_raw_SHA) ... ok
+test_collector_duplicate_attempt_directory_rejected (test_archive_and_collector.ArchiveCollectorTests.test_collector_duplicate_attempt_directory_rejected) ... ok
+test_collector_preserves_eligibility (test_archive_and_collector.ArchiveCollectorTests.test_collector_preserves_eligibility) ... ok
+test_collector_rejects_changed_alpha (test_archive_and_collector.ArchiveCollectorTests.test_collector_rejects_changed_alpha) ... ok
+test_complete_collector_continuous_snapshots_and_legacy_30_hashes (test_archive_and_collector.ArchiveCollectorTests.test_complete_collector_continuous_snapshots_and_legacy_30_hashes) ... ok
+test_corrupted_local_object_is_rejected (test_archive_and_collector.ArchiveCollectorTests.test_corrupted_local_object_is_rejected) ... ok
+test_dedup_does_not_duplicate_stable_full_storages (test_archive_and_collector.ArchiveCollectorTests.test_dedup_does_not_duplicate_stable_full_storages) ... ok
+test_generic_native_output_archive_is_byte_exact (test_archive_and_collector.ArchiveCollectorTests.test_generic_native_output_archive_is_byte_exact) ... ok
+test_absolute_limit_even_with_progress (test_backpressure_repair.WaitPolicy.test_absolute_limit_even_with_progress) ... ok
+test_already_available_space_needs_no_wait (test_backpressure_repair.WaitPolicy.test_already_available_space_needs_no_wait) ... ok
+test_floor_cannot_be_lowered (test_backpressure_repair.WaitPolicy.test_floor_cannot_be_lowered) ... ok
+test_foreign_attempt_stops (test_backpressure_repair.WaitPolicy.test_foreign_attempt_stops) ... ok
+test_healthy_268_second_transfer_survives_old_120_second_limit (test_backpressure_repair.WaitPolicy.test_healthy_268_second_transfer_survives_old_120_second_limit) ... ok
+test_heartbeat_alone_cannot_hide_no_progress (test_backpressure_repair.WaitPolicy.test_heartbeat_alone_cannot_hide_no_progress) ... ok
+test_missing_progress_certificate_stops (test_backpressure_repair.WaitPolicy.test_missing_progress_certificate_stops) ... ok
+test_stale_receiver_stops (test_backpressure_repair.WaitPolicy.test_stale_receiver_stops) ... ok
+test_zero_deadline_rejected (test_backpressure_repair.WaitPolicy.test_zero_deadline_rejected) ... ok
+test_concurrent_consumption_below_floor_still_stops (test_capacity_observation.CapacityObservation.test_concurrent_consumption_below_floor_still_stops) ... ok
+test_no_wait_callback_does_not_allow_low_capacity (test_capacity_observation.CapacityObservation.test_no_wait_callback_does_not_allow_low_capacity) ... ok
+test_observed_shortfall_invokes_wait_before_header (test_capacity_observation.CapacityObservation.test_observed_shortfall_invokes_wait_before_header) ... ok
+test_r11_two_read_guard_can_fail_without_wait (test_capacity_observation.CapacityObservation.test_r11_two_read_guard_can_fail_without_wait) ... ok
+test_stale_receiver_error_is_not_swallowed (test_capacity_observation.CapacityObservation.test_stale_receiver_error_is_not_swallowed) ... ok
+test_threshold_crossing_after_observation_waits_on_next_write (test_capacity_observation.CapacityObservation.test_threshold_crossing_after_observation_waits_on_next_write) ... ok
+test_unpressured_stream_is_byte_identical_to_legacy (test_capacity_observation.CapacityObservation.test_unpressured_stream_is_byte_identical_to_legacy) ... ok
+test_wait_return_with_insufficient_capacity_still_stops (test_capacity_observation.CapacityObservation.test_wait_return_with_insufficient_capacity_still_stops) ... ok
+test_changed_index_during_scatter_stops (test_graphagg_explicit_size.ExplicitSizeTests.test_changed_index_during_scatter_stops) ... ok
+test_empty_case_has_native_zero_groups (test_graphagg_explicit_size.ExplicitSizeTests.test_empty_case_has_native_zero_groups) ... ok
+test_existing_correct_dim_size (test_graphagg_explicit_size.ExplicitSizeTests.test_existing_correct_dim_size) ... ok
+test_float_indices_cannot_be_coerced_to_valid_labels (test_graphagg_explicit_size.ExplicitSizeTests.test_float_indices_cannot_be_coerced_to_valid_labels) ... ok
+test_huge_index_is_not_clipped_or_allocated (test_graphagg_explicit_size.ExplicitSizeTests.test_huge_index_is_not_clipped_or_allocated) ... ok
+test_negative_index_is_not_clipped (test_graphagg_explicit_size.ExplicitSizeTests.test_negative_index_is_not_clipped) ... ok
+test_nonminimal_explicit_size_is_not_silently_changed (test_graphagg_explicit_size.ExplicitSizeTests.test_nonminimal_explicit_size_is_not_silently_changed) ... ok
+test_out_is_not_silently_replaced (test_graphagg_explicit_size.ExplicitSizeTests.test_out_is_not_silently_replaced) ... ok
+test_positional_arguments_preserved_without_duplicate_keyword (test_graphagg_explicit_size.ExplicitSizeTests.test_positional_arguments_preserved_without_duplicate_keyword) ... ok
+test_same_tensors_same_result_explicit_minimal_dimension (test_graphagg_explicit_size.ExplicitSizeTests.test_same_tensors_same_result_explicit_minimal_dimension) ... ok
+test_wrong_native_output_shape_stops (test_graphagg_explicit_size.ExplicitSizeTests.test_wrong_native_output_shape_stops) ... ok
+test_invalid_huge_inverse_is_blocked_before_original (test_graphagg_observer.GraphAggObserverTests.test_invalid_huge_inverse_is_blocked_before_original) ... ok
+test_negative_inverse_is_blocked (test_graphagg_observer.GraphAggObserverTests.test_negative_inverse_is_blocked) ... ok
+test_observer_records_estimated_output_shape_and_bytes (test_graphagg_observer.GraphAggObserverTests.test_observer_records_estimated_output_shape_and_bytes) ... ok
+test_output_size_guard_is_checked_before_original (test_graphagg_observer.GraphAggObserverTests.test_output_size_guard_is_checked_before_original) ... ok
+test_same_objects_and_arguments_reach_original (test_graphagg_observer.GraphAggObserverTests.test_same_objects_and_arguments_reach_original) ... ok
+test_sparse_non_dense_labels_are_blocked (test_graphagg_observer.GraphAggObserverTests.test_sparse_non_dense_labels_are_blocked) ... ok
+test_valid_compact_indices_match_original_bitwise (test_graphagg_observer.GraphAggObserverTests.test_valid_compact_indices_match_original_bitwise) ... ok
+test_changed_inactive_storage_is_still_rejected (test_observer_fields.ObserverFieldTests.test_changed_inactive_storage_is_still_rejected) ... ok
+test_cpu_device_dtype_layout_and_independent_storage (test_observer_fields.ObserverFieldTests.test_cpu_device_dtype_layout_and_independent_storage) ... ok
+test_duplicate_unsorted_and_out_of_range_slots_stop (test_observer_fields.ObserverFieldTests.test_duplicate_unsorted_and_out_of_range_slots_stop) ... ok
+test_full500_slot_compressed_roundtrip_preserves_original_args (test_observer_fields.ObserverFieldTests.test_full500_slot_compressed_roundtrip_preserves_original_args) ... ok
+test_inactive_slots_are_exact_positive_zero (test_observer_fields.ObserverFieldTests.test_inactive_slots_are_exact_positive_zero) ... ok
+test_input_storages_and_rng_are_unchanged (test_observer_fields.ObserverFieldTests.test_input_storages_and_rng_are_unchanged) ... ok
+test_invalid_coefficient_and_support_stop (test_observer_fields.ObserverFieldTests.test_invalid_coefficient_and_support_stop) ... ok
+test_later_source_mutation_cannot_mutate_snapshot (test_observer_fields.ObserverFieldTests.test_later_source_mutation_cannot_mutate_snapshot) ... ok
+test_noncontiguous_sources_keep_exact_values (test_observer_fields.ObserverFieldTests.test_noncontiguous_sources_keep_exact_values) ... ok
+test_selected_values_are_bitwise_unchanged (test_observer_fields.ObserverFieldTests.test_selected_values_are_bitwise_unchanged) ... ok
+test_wrong_dtype_and_shape_stop (test_observer_fields.ObserverFieldTests.test_wrong_dtype_and_shape_stop) ... ok
+test_device_and_protocol_environment_are_preserved (test_offline_environment.OfflineEnvironmentTests.test_device_and_protocol_environment_are_preserved) ... ok
+test_install_creates_only_attempt_tmp (test_offline_environment.OfflineEnvironmentTests.test_install_creates_only_attempt_tmp) ... ok
+test_real_fresh_interpreter_inherits_offline_cache (test_offline_environment.OfflineEnvironmentTests.test_real_fresh_interpreter_inherits_offline_cache) ... ok
+test_stale_user_cache_is_replaced (test_offline_environment.OfflineEnvironmentTests.test_stale_user_cache_is_replaced) ... ok
+test_changed_artifact_stops (test_recovery_prefix.Reuse.test_changed_artifact_stops) ... skipped 'Historical directory references require symlink privilege'
+test_changed_old_failure_stops (test_recovery_prefix.Reuse.test_changed_old_failure_stops) ... skipped 'Historical directory references require symlink privilege'
+test_changed_terminal_stops (test_recovery_prefix.Reuse.test_changed_terminal_stops) ... skipped 'Historical directory references require symlink privilege'
+test_exact50_prefix_passes (test_recovery_prefix.Reuse.test_exact50_prefix_passes) ... skipped 'Historical directory references require symlink privilege'
+test_failed_job_change_stops (test_recovery_prefix.Reuse.test_failed_job_change_stops) ... skipped 'Historical directory references require symlink privilege'
+test_reordered_prefix_stops (test_recovery_prefix.Reuse.test_reordered_prefix_stops) ... skipped 'Historical directory references require symlink privilege'
+test_replaced_reference_stops (test_recovery_prefix.Reuse.test_replaced_reference_stops) ... skipped 'Historical directory references require symlink privilege'
+test_retry_source_mismatch_stops (test_recovery_prefix.Reuse.test_retry_source_mismatch_stops) ... skipped 'Historical directory references require symlink privilege'
+test_same_job_multiple_failures_bind_exact_source (test_recovery_prefix.Reuse.test_same_job_multiple_failures_bind_exact_source) ... skipped 'Historical directory references require symlink privilege'
+test_science_and_approval_frozen (test_recovery_prefix.Reuse.test_science_and_approval_frozen) ... skipped 'Historical directory references require symlink privilege'
+test_unregistered_job_stops (test_recovery_prefix.Reuse.test_unregistered_job_stops) ... skipped 'Historical directory references require symlink privilege'
+test_wrong_prefix_count_stops (test_recovery_prefix.Reuse.test_wrong_prefix_count_stops) ... skipped 'Historical directory references require symlink privilege'
+test_changed_success_artifact_blocks_reuse (test_resume_contract.ResumeContract.test_changed_success_artifact_blocks_reuse) ... skipped "Symlink test requires OS support: [WinError 1314] 客户端没有所需的特权。: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-wyp94kyu\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-wyp94kyu\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+test_changed_success_terminal_blocks_reuse (test_resume_contract.ResumeContract.test_changed_success_terminal_blocks_reuse) ... skipped "Symlink test requires OS support: [WinError 1314] 客户端没有所需的特权。: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-7phy5fnj\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-7phy5fnj\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+test_complete_verified_current_temporary_is_reclaimed_only_with_receipt (test_resume_contract.ResumeContract.test_complete_verified_current_temporary_is_reclaimed_only_with_receipt) ... skipped 'Real Linux FD/mapping/lock contract tested on server CPU'
+test_historical_source_symlink_never_reclaimed (test_resume_contract.ResumeContract.test_historical_source_symlink_never_reclaimed) ... skipped "[WinError 1314] 客户端没有所需的特权。: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-rptrgelr\\\\R3' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-rptrgelr\\\\R4\\\\runs\\\\43\\\\window\\\\A0\\\\native'"
+test_incomplete_or_arbitrary_path_never_reclaimed (test_resume_contract.ResumeContract.test_incomplete_or_arbitrary_path_never_reclaimed) ... ok
+test_only_exact_three_successes_are_reused_without_rewrite (test_resume_contract.ResumeContract.test_only_exact_three_successes_are_reused_without_rewrite) ... skipped "Symlink test requires OS support: [WinError 1314] 客户端没有所需的特权。: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-ez4863k3\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-ez4863k3\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+test_unregistered_current_file_is_preserved (test_resume_contract.ResumeContract.test_unregistered_current_file_is_preserved) ... skipped 'Real Linux lock contract tested on server CPU'
+test_changed_terminal_rejected (test_sealed_terminal_reuse.SealedTerminalTests.test_changed_terminal_rejected) ... ok
+test_engineering_failure_never_skipped (test_sealed_terminal_reuse.SealedTerminalTests.test_engineering_failure_never_skipped) ... ok
+test_explicit_algorithm_failure_retained (test_sealed_terminal_reuse.SealedTerminalTests.test_explicit_algorithm_failure_retained) ... ok
+test_legacy_complete_unchanged (test_sealed_terminal_reuse.SealedTerminalTests.test_legacy_complete_unchanged) ... ok
+test_missing_classification_rejected (test_sealed_terminal_reuse.SealedTerminalTests.test_missing_classification_rejected) ... ok
+test_no_claim_of_initialization_success (test_sealed_terminal_reuse.SealedTerminalTests.test_no_claim_of_initialization_success) ... ok
+test_success_cannot_be_reclassified (test_sealed_terminal_reuse.SealedTerminalTests.test_success_cannot_be_reclassified) ... ok
+test_unregistered_algorithm_failure_rejected (test_sealed_terminal_reuse.SealedTerminalTests.test_unregistered_algorithm_failure_rejected) ... ok
+test_R2_approval_rejected_before_model_access (test_startup_and_supervision.ReleaseRegression.test_R2_approval_rejected_before_model_access) ... ok
+test_frozen_order_and_controller_unchanged (test_startup_and_supervision.ReleaseRegression.test_frozen_order_and_controller_unchanged) ... ok
+test_missing_approval_rejected (test_startup_and_supervision.ReleaseRegression.test_missing_approval_rejected) ... ok
+test_private_group_cleanup_does_not_signal_unrelated_process (test_startup_and_supervision.ReleaseRegression.test_private_group_cleanup_does_not_signal_unrelated_process) ... skipped 'Linux process groups exercised on server CPU'
+test_real_spawn_failure_ends_waiting_parent (test_startup_and_supervision.ReleaseRegression.test_real_spawn_failure_ends_waiting_parent) ... ok
+test_real_spawn_foreign_common_isolation (test_startup_and_supervision.ReleaseRegression.test_real_spawn_foreign_common_isolation) ... ok
+test_sha_preserves_raw_bytes (test_startup_and_supervision.ReleaseRegression.test_sha_preserves_raw_bytes) ... ok
+test_unique_helper_identity (test_startup_and_supervision.ReleaseRegression.test_unique_helper_identity) ... ok
+test_watchdog_detects_nonzero_and_signal (test_startup_and_supervision.ReleaseRegression.test_watchdog_detects_nonzero_and_signal) ... ok
+test_watchdog_ignores_not_started_success_and_running (test_startup_and_supervision.ReleaseRegression.test_watchdog_ignores_not_started_success_and_running) ... ok
+test_watchdog_records_failure_before_exit (test_startup_and_supervision.ReleaseRegression.test_watchdog_records_failure_before_exit) ... ok
+test_30_input_complete_roundtrip (test_stream_snapshot_io.StreamTests.test_30_input_complete_roundtrip) ... ok
+test_alias_offset_noncontiguous_stride (test_stream_snapshot_io.StreamTests.test_alias_offset_noncontiguous_stride) ... ok
+test_all_native_dtypes_and_empty_tensor (test_stream_snapshot_io.StreamTests.test_all_native_dtypes_and_empty_tensor) ... ok
+test_compressed_block_corruption_rejected (test_stream_snapshot_io.StreamTests.test_compressed_block_corruption_rejected) ... ok
+test_duplicate_destination_never_overwrites (test_stream_snapshot_io.StreamTests.test_duplicate_destination_never_overwrites) ... ok
+test_footer_corruption_rejected (test_stream_snapshot_io.StreamTests.test_footer_corruption_rejected) ... ok
+test_incompressible_block_preserves_exact_bytes (test_stream_snapshot_io.StreamTests.test_incompressible_block_preserves_exact_bytes) ... ok
+test_index_corruption_rejected (test_stream_snapshot_io.StreamTests.test_index_corruption_rejected) ... ok
+test_legacy_raw_snapshot_reader_remains_compatible (test_stream_snapshot_io.StreamTests.test_legacy_raw_snapshot_reader_remains_compatible) ... ok
+test_manifest_detects_changed_alias_graph (test_stream_snapshot_io.StreamTests.test_manifest_detects_changed_alias_graph) ... ok
+test_manifest_detects_changed_unused_storage (test_stream_snapshot_io.StreamTests.test_manifest_detects_changed_unused_storage) ... ok
+test_midstream_space_failure_preserves_partial_and_no_commit_footer (test_stream_snapshot_io.StreamTests.test_midstream_space_failure_preserves_partial_and_no_commit_footer) ... ok
+test_negative_zero_scalar_bits_and_nested_types (test_stream_snapshot_io.StreamTests.test_negative_zero_scalar_bits_and_nested_types) ... ok
+test_no_space_fails_before_header_with_partial_retained (test_stream_snapshot_io.StreamTests.test_no_space_fails_before_header_with_partial_retained) ... ok
+test_observer_does_not_change_RNG_or_initialize_CUDA (test_stream_snapshot_io.StreamTests.test_observer_does_not_change_RNG_or_initialize_CUDA) ... ok
+test_original_torch_load_via_seekable_reader (test_stream_snapshot_io.StreamTests.test_original_torch_load_via_seekable_reader) ... ok
+test_per_frame_and_complete_raw_serialization_SHA (test_stream_snapshot_io.StreamTests.test_per_frame_and_complete_raw_serialization_SHA) ... ok
+test_raw_buffer_bounded_no_uncompressed_disk_file (test_stream_snapshot_io.StreamTests.test_raw_buffer_bounded_no_uncompressed_disk_file) ... ok
+test_registered_file_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests.test_registered_file_SHA_mismatch_rejected) ... ok
+test_registered_raw_SHA_mismatch_rejected (test_stream_snapshot_io.StreamTests.test_registered_raw_SHA_mismatch_rejected) ... ok
+test_reserved_metadata_codec_key_is_rejected (test_stream_snapshot_io.StreamTests.test_reserved_metadata_codec_key_is_rejected) ... ok
+test_safety_floor_cannot_be_lowered (test_stream_snapshot_io.StreamTests.test_safety_floor_cannot_be_lowered) ... ok
+test_seek_across_blocks_and_readinto (test_stream_snapshot_io.StreamTests.test_seek_across_blocks_and_readinto) ... ok
+test_source_values_and_unused_storage_unchanged (test_stream_snapshot_io.StreamTests.test_source_values_and_unused_storage_unchanged) ... ok
+test_truncation_rejected (test_stream_snapshot_io.StreamTests.test_truncation_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 123 tests in 4.621s
+
+OK (skipped=19)

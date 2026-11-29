@@ -1,0 +1,68 @@
+/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+  0%|          | 0/64 [00:00<?, ?it/s]/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torchvision/transforms/functional.py:1603: UserWarning: The default value of the antialias parameter of all the resizing transforms (Resize(), RandomResizedCrop(), etc.) will change from None to True in v0.17, in order to be consistent across the PIL and Tensor backends. To suppress this warning, directly pass antialias=True (recommended, future default), antialias=None (current default, which means False for Tensors and True for PIL), or antialias=False (only works on Tensors - PIL will still use antialiasing). This also applies if you are using the inference transforms from the models weights: update the call to weights.transforms(antialias=True).
+  warnings.warn(
+[34m[TRACKER] [0m:   0%|          | 0/64 [00:00<?, ?it/s][34m[TRACKER] [0m:   2%|▏         | 1/64 [00:00<00:59,  1.06it/s][34m[TRACKER] [0m:   2%|▏         | 1/64 [00:01<01:03,  1.01s/it][34m[TRACKER] [0m:   3%|▎         | 2/64 [00:01<00:31,  1.97it/s][34m[TRACKER] [0m:   3%|▎         | 2/64 [00:01<00:33,  1.88it/s][34m[TRACKER] [0m:   5%|▍         | 3/64 [00:01<00:21,  2.81it/s][34m[TRACKER] [0m:   5%|▍         | 3/64 [00:01<00:22,  2.73it/s][34m[TRACKER] [0m:   6%|▋         | 4/64 [00:01<00:16,  3.64it/s][34m[TRACKER] [0m:   6%|▋         | 4/64 [00:01<00:17,  3.42it/s][34m[TRACKER] [0m:   8%|▊         | 5/64 [00:01<00:13,  4.27it/s][34m[TRACKER] [0m:   8%|▊         | 5/64 [00:01<00:14,  4.15it/s][34m[TRACKER] [0m:   9%|▉         | 6/64 [00:01<00:11,  4.98it/s][34m[TRACKER] [0m:   9%|▉         | 6/64 [00:01<00:12,  4.74it/s][34m[TRACKER] [0m:  11%|█         | 7/64 [00:01<00:10,  5.53it/s][34m[TRACKER] [0m:  11%|█         | 7/64 [00:01<00:10,  5.36it/s][34m[TRACKER] [0m:  12%|█▎        | 8/64 [00:01<00:09,  6.12it/s][34m[TRACKER] [0m:  12%|█▎        | 8/64 [00:01<00:09,  5.81it/s][34m[TRACKER] [0m:  14%|█▍        | 9/64 [00:01<00:08,  6.53it/s][34m[TRACKER] [0m:  14%|█▍        | 9/64 [00:01<00:08,  6.32it/s][34m[TRACKER] [0m:  16%|█▌        | 10/64 [00:01<00:07,  7.03it/s][34m[TRACKER] [0m:  16%|█▌        | 10/64 [00:01<00:08,  6.72it/s][34m[TRACKER] [0m:  17%|█▋        | 11/64 [00:01<00:07,  7.40it/s][34m[TRACKER] [0m:  17%|█▋        | 11/64 [00:01<00:07,  7.23it/s][34m[TRACKER] [0m:  19%|█▉        | 12/64 [00:01<00:06,  7.88it/s][34m[TRACKER] [0m:  19%|█▉        | 12/64 [00:01<00:06,  7.60it/s][34m[TRACKER] [0m:  20%|██        | 13/64 [00:01<00:06,  8.23it/s][34m[TRACKER] [0m:  20%|██        | 13/64 [00:01<00:06,  8.04it/s][34m[TRACKER] [0m:  22%|██▏       | 14/64 [00:01<00:05,  8.66it/s][34m[TRACKER] [0m:  22%|██▏       | 14/64 [00:01<00:05,  8.37it/s][34m[TRACKER] [0m:  23%|██▎       | 15/64 [00:01<00:05,  8.96it/s][34m[TRACKER] [0m:  23%|██▎       | 15/64 [00:01<00:05,  8.77it/s][34m[TRACKER] [0m:  25%|██▌       | 16/64 [00:01<00:05,  9.36it/s][34m[TRACKER] [0m:  25%|██▌       | 16/64 [00:01<00:05,  9.06it/s][34m[TRACKER] [0m:  27%|██▋       | 17/64 [00:01<00:04,  9.63it/s][34m[TRACKER] [0m:  27%|██▋       | 17/64 [00:01<00:04,  9.44it/s][34m[TRACKER] [0m:  28%|██▊       | 18/64 [00:01<00:04,  9.99it/s][34m[TRACKER] [0m:  28%|██▊       | 18/64 [00:01<00:04,  9.69it/s][34m[TRACKER] [0m:  30%|██▉       | 19/64 [00:01<00:04, 10.23it/s][34m[TRACKER] [0m:  30%|██▉       | 19/64 [00:01<00:04,  9.86it/s][34m[TRACKER] [0m:  31%|███▏      | 20/64 [00:01<00:04, 10.38it/s][34m[TRACKER] [0m:  31%|███▏      | 20/64 [00:01<00:04, 10.13it/s][34m[TRACKER] [0m:  33%|███▎      | 21/64 [00:01<00:04, 10.64it/s][34m[TRACKER] [0m:  33%|███▎      | 21/64 [00:02<00:04, 10.31it/s][34m[TRACKER] [0m:  34%|███▍      | 22/64 [00:02<00:03, 10.80it/s][34m[TRACKER] [0m:  34%|███▍      | 22/64 [00:02<00:03, 10.57it/s][34m[TRACKER] [0m:  36%|███▌      | 23/64 [00:02<00:03, 11.05it/s][34m[TRACKER] [0m:  36%|███▌      | 23/64 [00:03<00:06,  6.53it/s][34m[TRACKER] [0m:  38%|███▊      | 24/64 [00:03<00:05,  6.81it/s][34m[TRACKER] [0m:  38%|███▊      | 24/64 [00:03<00:05,  6.75it/s][34m[TRACKER] [0m:  39%|███▉      | 25/64 [00:03<00:05,  7.03it/s]/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[34m[TRACKER] [0m:  39%|███▉      | 25/64 [02:22<03:42,  5.71s/it][34m[TRACKER] [0m:  41%|████      | 26/64 [02:22<03:28,  5.49s/it][34m[TRACKER] [0m:  41%|████      | 26/64 [02:22<03:28,  5.49s/it][34m[TRACKER] [0m:  42%|████▏     | 27/64 [02:22<03:15,  5.29s/it][34m[TRACKER] [0m:  42%|████▏     | 27/64 [05:38<07:43, 12.52s/it][34m[TRACKER] [0m:  44%|████▍     | 28/64 [05:38<07:14, 12.07s/it][34m[TRACKER] [0m:  44%|████▍     | 28/64 [05:38<07:14, 12.07s/it][34m[TRACKER] [0m:  45%|████▌     | 29/64 [05:38<06:47, 11.66s/it][34m[TRACKER] [0m:  45%|████▌     | 29/64 [07:36<09:11, 15.75s/it][34m[TRACKER] [0m:  47%|████▋     | 30/64 [07:36<08:37, 15.23s/it][34m[TRACKER] [0m:  47%|████▋     | 30/64 [07:36<08:37, 15.23s/it][34m[TRACKER] [0m:  48%|████▊     | 31/64 [07:36<08:06, 14.74s/it][34m[TRACKER] [0m:  48%|████▊     | 31/64 [10:53<11:35, 21.08s/it][34m[TRACKER] [0m:  50%|█████     | 32/64 [10:53<10:53, 20.42s/it][34m[TRACKER] [0m:  50%|█████     | 32/64 [10:53<10:53, 20.42s/it][34m[TRACKER] [0m:  52%|█████▏    | 33/64 [10:53<10:13, 19.80s/it][34m[TRACKER] [0m:  52%|█████▏    | 33/64 [14:12<13:20, 25.84s/it][34m[TRACKER] [0m:  53%|█████▎    | 34/64 [14:12<12:32, 25.08s/it][34m[TRACKER] [0m:  53%|█████▎    | 34/64 [14:12<12:32, 25.08s/it][34m[TRACKER] [0m:  55%|█████▍    | 35/64 [14:12<11:46, 24.36s/it][34m[TRACKER] [0m:  55%|█████▍    | 35/64 [17:32<14:32, 30.07s/it][34m[TRACKER] [0m:  56%|█████▋    | 36/64 [17:32<13:38, 29.23s/it][34m[TRACKER] [0m:  56%|█████▋    | 36/64 [17:32<13:38, 29.24s/it][34m[TRACKER] [0m:  58%|█████▊    | 37/64 [17:32<12:48, 28.45s/it][34m[TRACKER] [0m:  58%|█████▊    | 37/64 [20:54<15:15, 33.90s/it][34m[TRACKER] [0m:  59%|█████▉    | 38/64 [20:54<14:18, 33.01s/it][34m[TRACKER] [0m:  59%|█████▉    | 38/64 [22:56<15:41, 36.23s/it][34m[TRACKER] [0m:  61%|██████    | 39/64 [22:56<14:42, 35.30s/it][34m[TRACKER] [0m:  61%|██████    | 39/64 [26:21<16:54, 40.56s/it][34m[TRACKER] [0m:  62%|██████▎   | 40/64 [26:21<15:49, 39.55s/it][34m[TRACKER] [0m:  62%|██████▎   | 40/64 [28:55<17:21, 43.39s/it][34m[TRACKER] [0m:  64%|██████▍   | 41/64 [28:55<16:13, 42.34s/it]Process Process-2:
+Traceback (most recent call last):
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/serialization.py", line 619, in save
+    _save(obj, opened_zipfile, pickle_module, pickle_protocol, _disable_byteorder_record)
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/serialization.py", line 853, in _save
+    zip_file.write_record(name, storage.data_ptr(), num_bytes)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 86, in write
+    self._frame(self.pending);self.pending.clear()
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 71, in _frame
+    self._emit(compressed);self.frames.append(row)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 61, in _emit
+    if self.space_provider()<required:raise SpaceFloorError('SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB')
+stream_snapshot_io.SpaceFloorError: SNAPSHOT_COMPRESSED_STORAGE_BLOCKED: retain10GiB
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/opt/conda/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/native_driver.py", line 38, in tracking
+    try:return self._tracking_impl(pipe)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/native_driver.py", line 118, in _tracking_impl
+    super().tracking(pipe)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/slam.py", line 106, in tracking
+    self.tracker.run(self.stream)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/tracker.py", line 69, in run
+    self.frontend(force_to_add_keyframe, self.event_writer)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/native_driver.py", line 110, in frontend_call
+    return original_call(frontend,*args,**kwargs)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/frontend.py", line 224, in __call__
+    self.__update(force_to_add_keyframe, event_writer)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/frontend.py", line 71, in __update
+    self.graph.update(None, None, use_inactive=True,
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/factor_graph.py", line 274, in update
+    self.video.ba(target, weight, damping, ii, jj, t0, t1,
+  File "/root/rivermind-data/GAMECAM_TASK011E_FAST_20261128_R1/repo/experiments/TASK011B/CADP_DR_EXPERIMENTAL_BRANCH/controller.py", line 187, in wrapped
+    try:return original(*args,**kwargs)
+  File "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/depth_video.py", line 363, in ba
+    droid_backends.ba(self.poses, self.disps, self.intrinsics[0], self.mono_disps,
+  File "/root/rivermind-data/GAMECAM_TASK011E_FAST_20261128_R1/repo/experiments/TASK011B/CADP_DR_EXPERIMENTAL_BRANCH/controller.py", line 134, in ba
+    result=native_ba(*args)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/collect_snapshots.py", line 156, in ba
+    collector.capture(phase,args,True,a5_host,a7_host,vf_host,proof)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/collect_snapshots.py", line 94, in capture
+    saved=save_snapshot(record,partial,minimum_free=self.minimum_free,wait_for_space=wait,output_reserve=512*1024**2)
+  File "/root/rivermind-data/GAMECAM_TASK011E_STORAGE_RESUME_20261129_R11_6f333dddec1742a58f6be9c40ea7d4c0/repo/experiments/TASK011E/stream_snapshot_io.py", line 268, in save_snapshot
+    torch.save(encoded,writer)
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/serialization.py", line 618, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/serialization.py", line 482, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: [enforce fail at inline_container.cc:424] . unexpected pos 51818752 vs 51818704
+/opt/conda/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 12 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

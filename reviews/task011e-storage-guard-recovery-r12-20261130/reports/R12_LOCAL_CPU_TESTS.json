@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "tests": 123,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 19,
+  "skip_reasons": [
+    {
+      "test": "test_changed_artifact_stops (test_recovery_prefix.Reuse.test_changed_artifact_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_changed_old_failure_stops (test_recovery_prefix.Reuse.test_changed_old_failure_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_changed_terminal_stops (test_recovery_prefix.Reuse.test_changed_terminal_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_exact50_prefix_passes (test_recovery_prefix.Reuse.test_exact50_prefix_passes)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_failed_job_change_stops (test_recovery_prefix.Reuse.test_failed_job_change_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_reordered_prefix_stops (test_recovery_prefix.Reuse.test_reordered_prefix_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_replaced_reference_stops (test_recovery_prefix.Reuse.test_replaced_reference_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_retry_source_mismatch_stops (test_recovery_prefix.Reuse.test_retry_source_mismatch_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_same_job_multiple_failures_bind_exact_source (test_recovery_prefix.Reuse.test_same_job_multiple_failures_bind_exact_source)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_science_and_approval_frozen (test_recovery_prefix.Reuse.test_science_and_approval_frozen)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_unregistered_job_stops (test_recovery_prefix.Reuse.test_unregistered_job_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_wrong_prefix_count_stops (test_recovery_prefix.Reuse.test_wrong_prefix_count_stops)",
+      "reason": "Historical directory references require symlink privilege"
+    },
+    {
+      "test": "test_changed_success_artifact_blocks_reuse (test_resume_contract.ResumeContract.test_changed_success_artifact_blocks_reuse)",
+      "reason": "Symlink test requires OS support: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-wyp94kyu\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-wyp94kyu\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+    },
+    {
+      "test": "test_changed_success_terminal_blocks_reuse (test_resume_contract.ResumeContract.test_changed_success_terminal_blocks_reuse)",
+      "reason": "Symlink test requires OS support: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-7phy5fnj\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-7phy5fnj\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+    },
+    {
+      "test": "test_complete_verified_current_temporary_is_reclaimed_only_with_receipt (test_resume_contract.ResumeContract.test_complete_verified_current_temporary_is_reclaimed_only_with_receipt)",
+      "reason": "Real Linux FD/mapping/lock contract tested on server CPU"
+    },
+    {
+      "test": "test_historical_source_symlink_never_reclaimed (test_resume_contract.ResumeContract.test_historical_source_symlink_never_reclaimed)",
+      "reason": "[WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-rptrgelr\\\\R3' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-rptrgelr\\\\R4\\\\runs\\\\43\\\\window\\\\A0\\\\native'"
+    },
+    {
+      "test": "test_only_exact_three_successes_are_reused_without_rewrite (test_resume_contract.ResumeContract.test_only_exact_three_successes_are_reused_without_rewrite)",
+      "reason": "Symlink test requires OS support: [WinError 1314] \u5ba2\u6237\u7aef\u6ca1\u6709\u6240\u9700\u7684\u7279\u6743\u3002: 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-ez4863k3\\\\R3\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4' -> 'D:\\\\aaa\\\\tmp\\\\gamecam-vo\\\\task011e-r4-contract-ez4863k3\\\\R4\\\\runs\\\\43\\\\val_038_00448-00511\\\\A4'"
+    },
+    {
+      "test": "test_unregistered_current_file_is_preserved (test_resume_contract.ResumeContract.test_unregistered_current_file_is_preserved)",
+      "reason": "Real Linux lock contract tested on server CPU"
+    },
+    {
+      "test": "test_private_group_cleanup_does_not_signal_unrelated_process (test_startup_and_supervision.ReleaseRegression.test_private_group_cleanup_does_not_signal_unrelated_process)",
+      "reason": "Linux process groups exercised on server CPU"
+    }
+  ],
+  "CUDA_initialized": false,
+  "when_unix": 1795978136.512719
+}

@@ -1,0 +1,33 @@
+{
+  "when_unix": 1795978301.3597684,
+  "disk_free_bytes": 11389472768,
+  "BATCH_CHECKPOINT.json": null,
+  "BATCH_STOPPED.json": null,
+  "BATCH_TERMINAL.json": null,
+  "ARCHIVE_RECEIVER.json": "{\"attempt_id\": \"R12_8893bfd600424aac9b70258b3410e860\", \"receiver_id\": \"r12-8893bfd600424aac9b70258b3410e860\", \"local_archive\": \"D:/aaa/GameCam-VO/server_backups/TASK011E_R4_R12_8893bfd600424aac9b70258b3410e860\", \"when_unix\": 1795978300.9237287, \"shutdown_authorized\": false, \"archive_progress\": {\"version\": 1, \"completed_files\": 0, \"active_path\": null, \"active_attempt\": null, \"worker_pid\": null, \"worker_alive\": false, \"downloaded_bytes\": 0, \"expected_bytes\": 0, \"worker_cpu_seconds\": 0.0}}\n",
+  "service_tail": "R12_PREFLIGHT_PASS {\"status\": \"PASS\", \"gpu\": \"NVIDIA GeForce RTX 3090, 24125\", \"disk_free_bytes\": 11389554688, \"shm_free_bytes\": 25756819456, \"attempt_id\": \"R12_8893bfd600424aac9b70258b3410e860\", \"retry_job\": \"s44_val_038_00448-00511_A0\", \"frozen_source_root\": \"/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W\", \"candidate_extension\": \"/root/rivermind-data/GAMECAM_TASK011B_20261127_AMP_NATIVE_R2/build_001/task011b_cadp_dr_c3414af6.so\", \"frozen_source_and_extension_identity\": \"PASS\", \"R6_failure_preserved\": true, \"approved_job_count\": 146, \"automatic_retry\": false, \"shutdown\": false, \"when_unix\": 1795978272.8312275}\n",
+  "reused_terminal": 139,
+  "reused_complete": 134,
+  "reused_algorithm_failures": 5,
+  "new_terminal_count": 0,
+  "new_complete_count": 0,
+  "new_engineering_failures": [],
+  "new_algorithm_failures": [],
+  "terminal_unique_jobs": 139,
+  "active": [
+    {
+      "job_key": "s44_val_038_00448-00511_A0",
+      "order": "140",
+      "started_unix": 1795978274.1892903,
+      "stage": "{\n  \"stage\": \"LOAD_COMMON_PRIORS\"\n}\n",
+      "exception": null,
+      "graphagg_tail": null,
+      "stderr_tail": "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()\n  return self.fget.__get__(instance, owner)()\n",
+      "stdout_tail": "INFO: 0 images got!\n",
+      "tracking_complete": null,
+      "native_cache_equivalence": null
+    }
+  ],
+  "gpu": "5586, 18539, 0",
+  "gpu_processes": "446413, 5316\n446576, 256"
+}

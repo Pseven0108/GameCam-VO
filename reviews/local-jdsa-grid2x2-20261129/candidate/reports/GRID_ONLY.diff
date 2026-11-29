@@ -1,0 +1,15 @@
+--- frozen_5x5/jdsa_controller.py
++++ candidate_2x2/jdsa_controller.py
+@@ -17,10 +17,10 @@
+         if any(s<0 or s>=len(stamps) for s in ids):raise RuntimeError('Invalid source identity')
+         p0=args[3][sources].detach().cpu().double().numpy()
+         Bs=[];before=[]
+-        if self.kind=='hi' and self.grid is None:self.grid=bilinear_basis(h,w)
++        if self.kind=='hi' and self.grid is None:self.grid=bilinear_basis(h,w,(2,2))
+         for pos,slot in enumerate(ids):
+             stamp=stamps[slot];p=p0[pos].ravel();m=p>0
+-            if stamp not in self.params:self.params[stamp]=np.array([1.,0.]) if self.kind=='splat' else np.ones(25)
++            if stamp not in self.params:self.params[stamp]=np.array([1.,0.]) if self.kind=='splat' else np.ones(self.grid.shape[1])
+             B=np.stack([p,np.ones_like(p)],axis=-1) if self.kind=='splat' else p[:,None]*self.grid
+             B[~m]=0;Bs.append(B);before.append(self.params[stamp].copy())
+         update=timestamp!=self.last_timestamp;proof=dict(jdsa_active=update,jdsa_reused_alignment=not update)

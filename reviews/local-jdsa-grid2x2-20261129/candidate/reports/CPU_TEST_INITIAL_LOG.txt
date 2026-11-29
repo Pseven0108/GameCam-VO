@@ -1,0 +1,101 @@
+test_degenerate_alignment_rejected (test_evaluation.EvaluationKnownAnswers.test_degenerate_alignment_rejected) ... ok
+test_global_rigid_transform (test_evaluation.EvaluationKnownAnswers.test_global_rigid_transform) ... ok
+test_identical_trajectory (test_evaluation.EvaluationKnownAnswers.test_identical_trajectory) ... ok
+test_invalid_rotation_rejected (test_evaluation.EvaluationKnownAnswers.test_invalid_rotation_rejected) ... ok
+test_nonconstant_scale_is_not_removed (test_evaluation.EvaluationKnownAnswers.test_nonconstant_scale_is_not_removed) ... ok
+test_relative_translation_and_rotation (test_evaluation.EvaluationKnownAnswers.test_relative_translation_and_rotation) ... ok
+test_rpe_uses_actual_frame_ids (test_evaluation.EvaluationKnownAnswers.test_rpe_uses_actual_frame_ids) ... ok
+test_sim3_removes_only_one_global_scale (test_evaluation.EvaluationKnownAnswers.test_sim3_removes_only_one_global_scale) ... ok
+test_bad_strength_rejected (test_jdsa_math.JDSATests.test_bad_strength_rejected) ... ok
+test_grid_constant_scale (test_jdsa_math.JDSATests.test_grid_constant_scale) ... ok
+test_grid_nonnegative (test_jdsa_math.JDSATests.test_grid_nonnegative) ... ok
+test_grid_partition (test_jdsa_math.JDSATests.test_grid_partition) ... ok
+test_grid_schur_vs_full_joint (test_jdsa_math.JDSATests.test_grid_schur_vs_full_joint) ... ok
+test_inputs_immutable (test_jdsa_math.JDSATests.test_inputs_immutable) ... ok
+test_no_prior_recovers_native_damping (test_jdsa_math.JDSATests.test_no_prior_recovers_native_damping) ... ok
+test_nonfinite_rejected (test_jdsa_math.JDSATests.test_nonfinite_rejected) ... ok
+test_not_fixed_map_scale_fit (test_jdsa_math.JDSATests.test_not_fixed_map_scale_fit) ... ok
+test_prior_gradient_sign (test_jdsa_math.JDSATests.test_prior_gradient_sign) ... ok
+test_prior_mask_eta_route (test_jdsa_math.JDSATests.test_prior_mask_eta_route) ... ok
+test_splat_schur_vs_full_joint (test_jdsa_math.JDSATests.test_splat_schur_vs_full_joint) ... ok
+test_zero_residual_zero_update (test_jdsa_math.JDSATests.test_zero_residual_zero_update) ... ok
+test_empty_support_neutral (test_reliability.ReliabilityTests.test_empty_support_neutral) ... ok
+test_flip_agreement (test_reliability.ReliabilityTests.test_flip_agreement) ... ok
+test_flip_floor (test_reliability.ReliabilityTests.test_flip_floor) ... ok
+test_flip_reject_zero (test_reliability.ReliabilityTests.test_flip_reject_zero) ... ok
+test_flip_scale_invariant (test_reliability.ReliabilityTests.test_flip_scale_invariant) ... ok
+test_flip_symmetric (test_reliability.ReliabilityTests.test_flip_symmetric) ... ok
+test_initialization_backend_filler_neutral (test_reliability.ReliabilityTests.test_initialization_backend_filler_neutral) ... ok
+test_invalid_phase_stops (test_reliability.ReliabilityTests.test_invalid_phase_stops) ... ok
+test_missing_phase_stops (test_reliability.ReliabilityTests.test_missing_phase_stops) ... ok
+test_motion_only_neutral (test_reliability.ReliabilityTests.test_motion_only_neutral) ... ok
+test_no_cuda_initialization (test_reliability.ReliabilityTests.test_no_cuda_initialization) ... ok
+test_only_main_local_allowed (test_reliability.ReliabilityTests.test_only_main_local_allowed) ... ok
+test_rank_direction (test_reliability.ReliabilityTests.test_rank_direction) ... ok
+test_rank_invariant_units (test_reliability.ReliabilityTests.test_rank_invariant_units) ... ok
+test_rank_permutation (test_reliability.ReliabilityTests.test_rank_permutation) ... ok
+test_rank_reject_nan (test_reliability.ReliabilityTests.test_rank_reject_nan) ... ok
+test_rank_reject_negative (test_reliability.ReliabilityTests.test_rank_reject_negative) ... ok
+test_rank_ties (test_reliability.ReliabilityTests.test_rank_ties) ... ok
+test_uniform_same_support_mass (test_reliability.ReliabilityTests.test_uniform_same_support_mass) ... ok
+test_2x2_partition_and_nonnegative_at_native_size (__main__.GridComplexityChecks.test_2x2_partition_and_nonnegative_at_native_size) ... FAIL
+test_2x2_reproduces_analytic_bilinear_field (__main__.GridComplexityChecks.test_2x2_reproduces_analytic_bilinear_field) ... ok
+test_2x2_schur_matches_full_joint_system (__main__.GridComplexityChecks.test_2x2_schur_matches_full_joint_system) ... ok
+test_cuda_never_initialized (__main__.GridComplexityChecks.test_cuda_never_initialized) ... ok
+test_fixed_budget_and_existing_windows (__main__.GridComplexityChecks.test_fixed_budget_and_existing_windows) ... ok
+test_no_gt_reader_or_communication_added (__main__.GridComplexityChecks.test_no_gt_reader_or_communication_added) ... ok
+test_only_two_controller_source_edits (__main__.GridComplexityChecks.test_only_two_controller_source_edits) ... ok
+test_preserved_source_tree (__main__.GridComplexityChecks.test_preserved_source_tree) ... ok
+test_real_controller_four_parameters_preserves_poses_and_prior (__main__.GridComplexityChecks.test_real_controller_four_parameters_preserves_poses_and_prior) ... ok
+test_runner_and_seed_code_unchanged (__main__.GridComplexityChecks.test_runner_and_seed_code_unchanged) ... ok
+test_weak_geometry_remains_finite_without_fabricated_scale_anchor (__main__.GridComplexityChecks.test_weak_geometry_remains_finite_without_fabricated_scale_anchor) ... FAIL
+
+======================================================================
+FAIL: test_2x2_partition_and_nonnegative_at_native_size (__main__.GridComplexityChecks.test_2x2_partition_and_nonnegative_at_native_size)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\aaa\GameCam-VO-JDSA-GRID2X2-20261129\cpu_checks.py", line 27, in test_2x2_partition_and_nonnegative_at_native_size
+    np.testing.assert_allclose(B.sum(1),1,rtol=0,atol=2e-16)
+  File "D:\aaa\envs\gamecam-vo\Lib\site-packages\numpy\testing\_private\utils.py", line 1715, in assert_allclose
+    assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
+  File "D:\aaa\envs\gamecam-vo\Lib\site-packages\numpy\testing\_private\utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Not equal to tolerance rtol=0, atol=2e-16
+
+Mismatched elements: 92 / 3600 (2.56%)
+Max absolute difference among violations: 2.22044605e-16
+Max relative difference among violations: 2.22044605e-16
+ ACTUAL: array([1., 1., 1., ..., 1., 1., 1.], shape=(3600,))
+ DESIRED: array(1)
+
+======================================================================
+FAIL: test_weak_geometry_remains_finite_without_fabricated_scale_anchor (__main__.GridComplexityChecks.test_weak_geometry_remains_finite_without_fabricated_scale_anchor)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\aaa\GameCam-VO-JDSA-GRID2X2-20261129\cpu_checks.py", line 41, in test_weak_geometry_remains_finite_without_fabricated_scale_anchor
+    np.testing.assert_array_equal(result['dz'],np.zeros(48))
+  File "D:\aaa\envs\gamecam-vo\Lib\site-packages\numpy\_utils\__init__.py", line 86, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "D:\aaa\envs\gamecam-vo\Lib\site-packages\numpy\testing\_private\utils.py", line 1057, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "D:\aaa\envs\gamecam-vo\Lib\site-packages\numpy\testing\_private\utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 8 / 48 (16.7%)
+Max absolute difference among violations: 1.38777878e-17
+Max relative difference among violations: inf
+ ACTUAL: array([ 0.000000e+00,  0.000000e+00, -3.469447e-18,  0.000000e+00,
+        0.000000e+00,  0.000000e+00, -3.469447e-18,  0.000000e+00,
+        0.000000e+00,  0.000000e+00, -6.938894e-18,  0.000000e+00,...
+ DESIRED: array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.,
+       0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.913s
+
+FAILED (failures=2)

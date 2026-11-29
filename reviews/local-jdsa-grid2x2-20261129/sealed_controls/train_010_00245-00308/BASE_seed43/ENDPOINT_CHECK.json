@@ -1,0 +1,214 @@
+{
+  "atol": 1e-05,
+  "rtol": 0.0001,
+  "scope": "one_real_frontend_state",
+  "input_sha256": {
+    "0": "b621a0c6c114c47501cae2fa65164f76bec8f3b9b2ab467dd1baed1982b1bf5e",
+    "1": "72eadd8cf9abce34f8fb00ef3525907d4c9c531324c6f5184cb111f6cc2fa05e",
+    "2": "dd9107934c04e51dad492f648a529a3fcfe9479adacf75e9e2a69fcb585b3e62",
+    "3": "9aaccec69d2c6fed3031afea442dc68eb011a74376a8a717500dbf9131b6eff3",
+    "4": "7b1532b0811df32b5bbe5e4c40b8c8b4446c0571ea008a0bf3e866290bfc9c4d",
+    "5": "9a8d23319ccd317142bdba091e9a284414838ac2b9813411152d7adfda2d023b",
+    "6": "cd46534e6a187c7b218ba656578e3ee5398104d5847c9a3aae9e2e8a3e000db1",
+    "7": "9df6e56c0763f348e86ed03d8110bacbffed34d3e4a3f79a39b7a9b215245689",
+    "8": "995ca92b73891866e6deeb69faffd2d68b83a9034057d834fb14dadcb21c525c",
+    "9": "7f31f727b4c7b9561cdf6deb24b1a77a9752e2fd2a85661f07368ae3ae90c473",
+    "10": "979c29ec8b39c068a97d44683098184efd7e9c93d470643b807abd89dfb5af48",
+    "11": "e71f047313252c9acbe4194353133bd7ef927133cd7a6b601b59ea938c3800e5",
+    "12": "906f86cc23ee149630047c5523759e938c84bea7095b365091a6943b2a813c0d"
+  },
+  "comparisons": [
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "poses",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "disparities",
+      "bitwise_equal": false,
+      "max_abs": 2.9802322387695312e-08,
+      "rmse": 3.4249033893385465e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 4.062863227969131e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 8.253057224384482e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 1.862645149230957e-09,
+      "rmse": 1.2307641549747372e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "dx",
+      "bitwise_equal": false,
+      "max_abs": 3.725290298461914e-09,
+      "rmse": 4.4257257809235325e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "native_2",
+      "field": "dz",
+      "bitwise_equal": false,
+      "max_abs": 1.6763806343078613e-08,
+      "rmse": 4.643331101110235e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "poses",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "disparities",
+      "bitwise_equal": false,
+      "max_abs": 7.450580596923828e-09,
+      "rmse": 2.0101395161305106e-11,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.7881393432617188e-07,
+      "rmse": 4.260774861593303e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 2.384185791015625e-07,
+      "rmse": 8.49799363466096e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 1.862645149230957e-09,
+      "rmse": 1.2886162258886833e-10,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "dx",
+      "bitwise_equal": false,
+      "max_abs": 1.4551915228366852e-11,
+      "rmse": 2.4629232953387327e-12,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_disabled",
+      "field": "dz",
+      "bitwise_equal": false,
+      "max_abs": 6.51925802230835e-09,
+      "rmse": 3.8930804581766484e-11,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "poses",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "disparities",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "uncertainties",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 2.733760364512332e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "temp_y_cdot",
+      "bitwise_equal": false,
+      "max_abs": 1.1920928955078125e-07,
+      "rmse": 5.427183398571823e-09,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "affine_weights",
+      "bitwise_equal": false,
+      "max_abs": 9.313225746154785e-10,
+      "rmse": 5.5203202219032167e-11,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "dx",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    },
+    {
+      "left": "native_1",
+      "right": "candidate_ones",
+      "field": "dz",
+      "bitwise_equal": true,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "within_tolerance": true
+    }
+  ],
+  "all_comparisons_pass": true,
+  "live_inputs_unchanged": true,
+  "interpretation": "Local same-state check only; Native U atomic reductions are not guaranteed bitwise deterministic."
+}

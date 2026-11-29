@@ -48,3 +48,10 @@
 [固定阶段报告](reviews/local-depth-cross-window-20261129/FINAL_REVIEW.md) · [完整原始评审ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-depth-cross-window-20261129/GAMECAM_LOCAL_DEPTH_CROSS_WINDOW_REVIEW.zip)
 
 Night/Rain/Snow三个Train新窗口，四方案×三种子，36/36完整完成；同一有界显存策略。两个候选均未通过形状＋尺度联合筛选，不晋升Baseline。全部逐种子配对结果保留，不称最终盲测。
+
+
+## 2026-11-29：A5＋固定Pose JDSA，2×2尺度网格验证
+
+[固定阶段报告](reviews/local-jdsa-grid2x2-20261129/FINAL_REVIEW.md) · [完整原始评审ZIP](https://github.com/Pseven0108/GameCam-VO/releases/download/local-jdsa-grid2x2-20261129/GAMECAM_LOCAL_JDSA_GRID2X2_REVIEW.zip)
+
+仅将5×5网格改为2×2；四个既有64帧窗口×三个种子，12/12新增完成，复用36条原版/A5/5×5对照。不作为通用改进晋升Baseline；保留全部正负结果，按窗口判断网格缩减的作用。

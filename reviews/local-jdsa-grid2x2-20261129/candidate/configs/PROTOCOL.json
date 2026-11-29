@@ -1,0 +1,628 @@
+{
+  "task": "FIXED_POSE_JDSA_GRID_COMPLEXITY_2X2",
+  "date": "2026-11-29",
+  "authorization": "User approved the proposed A5 + independent fixed-pose JDSA + 2x2 grid experiment",
+  "scientific_change": "Only scale grid 5x5 -> 2x2; no BA/JDSA order, formula, damping, weight or acceptance changes",
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "windows": [
+    {
+      "window": "train_004_01658-01721",
+      "split": "Train",
+      "sequence": "004",
+      "environment": "Day",
+      "rgb_start": 1658,
+      "rgb_end": 1721,
+      "role": "Previously used development window; not independent validation",
+      "data_root": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\data\\train_004_01658-01721",
+      "cache_root": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\cache\\train_004_01658-01721",
+      "data_linux": "/mnt/d/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/data/train_004_01658-01721",
+      "cache_linux": "/mnt/d/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/cache/train_004_01658-01721"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "split": "Train",
+      "sequence": "010",
+      "environment": "Night",
+      "rgb_start": 245,
+      "rgb_end": 308,
+      "role": "Previously observed cross-window results; follow-up diagnosis, not blind validation",
+      "data_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_010_00245-00308",
+      "cache_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_010_00245-00308",
+      "data_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_010_00245-00308",
+      "cache_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_010_00245-00308"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "split": "Train",
+      "sequence": "031",
+      "environment": "Rain",
+      "rgb_start": 42,
+      "rgb_end": 105,
+      "role": "Previously observed cross-window results; follow-up diagnosis, not blind validation",
+      "data_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_031_00042-00105",
+      "cache_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_031_00042-00105",
+      "data_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_031_00042-00105",
+      "cache_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_031_00042-00105"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "split": "Train",
+      "sequence": "034",
+      "environment": "Snow",
+      "rgb_start": 956,
+      "rgb_end": 1019,
+      "role": "Previously observed cross-window results; follow-up diagnosis, not blind validation",
+      "data_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_034_00956-01019",
+      "cache_root": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_034_00956-01019",
+      "data_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_034_00956-01019",
+      "cache_linux": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_034_00956-01019"
+    }
+  ],
+  "schedule": [
+    {
+      "sequence": 1,
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_004_01658-01721__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 2,
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_004_01658-01721__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 3,
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_004_01658-01721__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 4,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 5,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 6,
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 7,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 8,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 9,
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed45_001"
+    },
+    {
+      "sequence": 10,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed43_001"
+    },
+    {
+      "sequence": 11,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed44_001"
+    },
+    {
+      "sequence": 12,
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "grid_hw": [
+        2,
+        2
+      ],
+      "attempt": "001",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed45_001"
+    }
+  ],
+  "references": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 43,
+      "arm": "BASE",
+      "run_id": "BASE_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\BASE_seed43_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 43,
+      "arm": "A5",
+      "run_id": "A5_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_seed43_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "A5_HI_GRID_JDSA_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_HI_GRID_JDSA_seed43_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "A5_HI_GRID_JDSA_seed44_003",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_HI_GRID_JDSA_seed44_003",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 44,
+      "arm": "A5",
+      "run_id": "A5_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_seed44_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 44,
+      "arm": "BASE",
+      "run_id": "BASE_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\BASE_seed44_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 45,
+      "arm": "BASE",
+      "run_id": "BASE_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\BASE_seed45_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "A5_HI_GRID_JDSA_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_HI_GRID_JDSA_seed45_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "seed": 45,
+      "arm": "A5",
+      "run_id": "A5_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CANDIDATE-REPEAT-20261129\\candidate\\outputs\\A5_seed45_001",
+      "published_source": "f2c36297b0d4ebf26264014cc8f2221a486d5cb3",
+      "runtime_policy": "Historical repeat includes mixed allocator policies; explicitly reported"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "BASE",
+      "run_id": "train_010_00245-00308__BASE_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__BASE_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "A5",
+      "run_id": "train_010_00245-00308__A5_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_HI_GRID_JDSA_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "BASE",
+      "run_id": "train_010_00245-00308__BASE_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__BASE_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "A5",
+      "run_id": "train_010_00245-00308__A5_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_HI_GRID_JDSA_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "BASE",
+      "run_id": "train_010_00245-00308__BASE_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__BASE_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "A5",
+      "run_id": "train_010_00245-00308__A5_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_010_00245-00308__A5_HI_GRID_JDSA_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_010_00245-00308__A5_HI_GRID_JDSA_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "BASE",
+      "run_id": "train_031_00042-00105__BASE_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__BASE_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "A5",
+      "run_id": "train_031_00042-00105__A5_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_HI_GRID_JDSA_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "BASE",
+      "run_id": "train_031_00042-00105__BASE_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__BASE_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "A5",
+      "run_id": "train_031_00042-00105__A5_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_HI_GRID_JDSA_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "BASE",
+      "run_id": "train_031_00042-00105__BASE_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__BASE_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "A5",
+      "run_id": "train_031_00042-00105__A5_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_031_00042-00105__A5_HI_GRID_JDSA_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_031_00042-00105__A5_HI_GRID_JDSA_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "BASE",
+      "run_id": "train_034_00956-01019__BASE_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__BASE_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "A5",
+      "run_id": "train_034_00956-01019__A5_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 43,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed43_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_HI_GRID_JDSA_seed43_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "BASE",
+      "run_id": "train_034_00956-01019__BASE_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__BASE_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "A5",
+      "run_id": "train_034_00956-01019__A5_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 44,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed44_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_HI_GRID_JDSA_seed44_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "BASE",
+      "run_id": "train_034_00956-01019__BASE_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__BASE_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "A5",
+      "run_id": "train_034_00956-01019__A5_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "seed": 45,
+      "arm": "A5_HI_GRID_JDSA",
+      "run_id": "train_034_00956-01019__A5_HI_GRID_JDSA_seed45_001",
+      "folder": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\outputs\\train_034_00956-01019__A5_HI_GRID_JDSA_seed45_001",
+      "published_source": "b14abb0d7e826911edc8abd3750a50f1a89200c5",
+      "runtime_policy": "Uniform bounded allocator, identical to new runs"
+    }
+  ],
+  "arms": [
+    "A5_HI_GRID_JDSA"
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "tracking_attempt_budget": 12,
+  "frames": 64,
+  "buffer": 96,
+  "stride": 1,
+  "image_hw": [
+    360,
+    640
+  ],
+  "gamma_depth": 0.01,
+  "allocator": "expandable_segments:False,garbage_collection_threshold:0.7,max_split_size_mb:128",
+  "allocator_fraction": 0.8,
+  "new_prior_forwards": 0,
+  "new_downloads": 0,
+  "grid_hw": [
+    2,
+    2
+  ],
+  "previous_grid_hw": [
+    5,
+    5
+  ],
+  "scale_parameters": 4,
+  "previous_scale_parameters": 25,
+  "shift_parameters": 0,
+  "call_order": "Auxiliary fixed-pose JDSA -> unchanged native DROID-W BA",
+  "scope": "Local bounded follow-up, total frontend effect including keyframe feedback, final BA and filler; no remote operations",
+  "evaluation": "Recompute all 12 new and 36 reused trajectories with the same frozen scorer; GT offline only",
+  "screen": "Report paired Sim3, SE3, abs(log(raw path ratio)), RPE15 and per-seed failures; no promotion from a single window",
+  "stop": "First engineering/CUDA/OOM/identity/log failure stops all later slots; no retries or replacement windows",
+  "online_viewer": false,
+  "forbidden": [
+    "remote access",
+    "production edits",
+    "CUDA rebuild",
+    "new models",
+    "new windows",
+    "new seeds",
+    "automatic retries"
+  ]
+}

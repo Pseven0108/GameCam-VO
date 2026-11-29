@@ -1,0 +1,3 @@
+# Complete 2x2-grid review
+
+Start at FINAL_REVIEW.md. Includes every new trajectory/log/config/seed, frontend/keyframe state, auxiliary JDSA array, 12-run scheduler receipt, CPU checks including initial expectation failures, independent metric/protection checks, all36 sealed paired-control outputs, and source. The old results were copied for review, never recomputed or overwritten. The evaluator is shared; only the scale-grid dimension changes. No raw RGB/GT, pretrained weights, cached depth/features, built extensions, environment binaries or credentials. The complete original ZIP retains all derived arrays; GitHub expanded files omit binary arrays to limit Git history size.

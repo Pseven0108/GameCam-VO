@@ -1,0 +1,14 @@
+--- previous/runtime_local.py
++++ candidate/runtime_local.py
+@@ -19,8 +19,9 @@
+ WINDOW=os.environ.get('LOCAL_STUDY_WINDOW')
+ if WINDOW not in {w['window'] for w in json.loads((TASK/'configs/PROTOCOL.json').read_text())['windows']}:
+     raise RuntimeError('Missing or unauthorized frozen window identity')
+-DATA=TASK/'data'/WINDOW
+-CACHE=TASK/'cache'/WINDOW
++WINDOW_SPEC=next(w for w in json.loads((TASK/'configs/PROTOCOL.json').read_text())['windows'] if w['window']==WINDOW)
++DATA=pathlib.Path(WINDOW_SPEC['data_linux'])
++CACHE=pathlib.Path(WINDOW_SPEC['cache_linux'])
+ def sha(path):
+     h=hashlib.sha256()
+     with open(path,'rb') as f:

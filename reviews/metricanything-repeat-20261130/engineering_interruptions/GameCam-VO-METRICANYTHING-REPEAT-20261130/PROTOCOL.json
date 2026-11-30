@@ -1,0 +1,530 @@
+{
+  "study": "METRICANYTHING_REPEATABILITY_24_AND_CPU_FAILURE_DIAGNOSTICS",
+  "date": "2026-11-30",
+  "authorization": "User approved the proposed 24 new paired full64 runs and CPU failure diagnostics; no acceptance/fallback implementation or 36-run held-out stage.",
+  "windows": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "data": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\data\\train_004_01658-01721",
+      "common_cache": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\cache\\train_004_01658-01721",
+      "runtime": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_010_00245-00308",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_010_00245-00308",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_031_00042-00105",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_031_00042-00105",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_034_00956-01019",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_034_00956-01019",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    }
+  ],
+  "arms": [
+    "BASE",
+    "MA"
+  ],
+  "schedule": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "seed": 44
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "MA",
+      "seed": 44
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "MA",
+      "seed": 44
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "seed": 44
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "seed": 44
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "MA",
+      "seed": 44
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "MA",
+      "seed": 44
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "seed": 44
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "MA",
+      "seed": 45
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "seed": 45
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "seed": 45
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "MA",
+      "seed": 45
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "MA",
+      "seed": 45
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "seed": 45
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "seed": 45
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "MA",
+      "seed": 45
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "seed": 46
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "MA",
+      "seed": 46
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "MA",
+      "seed": 46
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "seed": 46
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "seed": 46
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "MA",
+      "seed": 46
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "MA",
+      "seed": 46
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "seed": 46
+    }
+  ],
+  "maximum_tracking_runs": 24,
+  "frames": 64,
+  "stride": 1,
+  "image_hw": [
+    360,
+    640
+  ],
+  "local_buffer": 96,
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "metricanything_source_revision": "616a5e6762f5fc40d1a4ef990fee04c800532f59",
+  "metricanything_asset": {
+    "repository": "yjh001/metricanything_student_depthmap",
+    "revision": "cae9b4eb052e827048c9b385366c6d0dce83fb01",
+    "files": [
+      {
+        "file": "student_depthmap.pt",
+        "bytes": 1756159065,
+        "sha256": "4553a58de46664c26616829183cfb38db09e986d706c4c43e06f6a37e2bebddc",
+        "publisher_sha256": "4553a58de46664c26616829183cfb38db09e986d706c4c43e06f6a37e2bebddc",
+        "seconds": 78.22259059996577
+      }
+    ]
+  },
+  "metricanything_weights": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\model_cache\\metricanything\\student_depthmap.pt",
+  "sources": {
+    "metricanything": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\upstream\\MetricAnything\\models\\student_depthmap",
+    "metricanything_repo": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\upstream\\MetricAnything",
+    "native": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\upstream\\DROID-W",
+    "native_day": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\upstream\\DROID-W",
+    "evaluation": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\src\\evaluation.py",
+    "pose_math": "D:\\aaa\\GameCam-VO-FIXED-SHAPE-SCALE-20261129\\scale_math.py",
+    "runner_reference": "D:\\aaa\\GameCam-VO-VDA-CAUSAL-PILOT-20261130-R2\\run_native.py",
+    "native_config": "D:\\aaa\\GameCam-VO-TASK011B\\experiments\\TASK011B\\configs\\frozen_r2.yaml",
+    "old_inference": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\infer_candidates.py"
+  },
+  "old_cache": {
+    "path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001",
+    "receipt_sha256": "39ea0e68cdbbf579a59a25fe7b18063a6dd1266ccdee3d25511b77c817247505",
+    "precision": "BF16 model and autocast; bounded local candidate, not FP32 equivalence",
+    "reused_indices": [
+      0,
+      9,
+      18,
+      27,
+      36,
+      45,
+      54,
+      63
+    ],
+    "per_window": {
+      "train_004_01658-01721": [
+        {
+          "index": 0,
+          "rgb_id": 1658,
+          "rgb_sha256": "ef6bf98d5d1b9e482dcd5ff26d0e78a0aa7d0771c9e5792de65ddea9ccf73f40",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00000.npz",
+          "source_sha256": "94f113929ab3f4424f73514e6e32fde562b16042e946cf6d6327df2570b1a38c"
+        },
+        {
+          "index": 9,
+          "rgb_id": 1667,
+          "rgb_sha256": "cf7f1e08b81461364ec26e6daa17f993459c2be6b901427011f761e574407caa",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00009.npz",
+          "source_sha256": "3d9b3a617f09e0868ccba77de5fafefa43ed8db1cbb4932559ac527e9917f90b"
+        },
+        {
+          "index": 18,
+          "rgb_id": 1676,
+          "rgb_sha256": "c7ce1ef11a871de2a4ea69bd1e82ab6b205770e79abba7337e1fa50d7aed5792",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00018.npz",
+          "source_sha256": "28453c74f3571ec7f931864027a7897d0d6b4d27bb96c00230c67e4dad4155bb"
+        },
+        {
+          "index": 27,
+          "rgb_id": 1685,
+          "rgb_sha256": "2241d1f3a85736767b7a004f098638d38e8eb718fed56cd1f24fc4f4b34e4ad4",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00027.npz",
+          "source_sha256": "df77fd1aff58bcd06ba1ef3debf6c0cd763db52a075e10f22d10688521ea2825"
+        },
+        {
+          "index": 36,
+          "rgb_id": 1694,
+          "rgb_sha256": "1c332372386cd6015f7ea57fea12110dec8af025fe794a034eb6c3176b382adc",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00036.npz",
+          "source_sha256": "41703a6e923dc0e0fa650cd40d69a2705e2d2aab8b4e9aa9f307da205f6dfe35"
+        },
+        {
+          "index": 45,
+          "rgb_id": 1703,
+          "rgb_sha256": "874683d19bfe71996941c88a6136821e8c5cd5c44acd553caaa1e70184d8a44c",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00045.npz",
+          "source_sha256": "c511b65210a4d611d4ac535a0959663212cef0ad82ed251e8ef4270ed38a136d"
+        },
+        {
+          "index": 54,
+          "rgb_id": 1712,
+          "rgb_sha256": "0489eccf7497fc42f3eb1f3bc849886487a671e642655dc8ca636e3b37c98979",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00054.npz",
+          "source_sha256": "7fc81c244bbabe576a5d602bbb4071de8249c9bb83eb35d3bf069f694ae5f124"
+        },
+        {
+          "index": 63,
+          "rgb_id": 1721,
+          "rgb_sha256": "9c0b82f49fd166a3dcc5ee2de580d6b0b4682ee810bcbe297f92b251912d5709",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_004_01658-01721__00063.npz",
+          "source_sha256": "b12308a3c1c3a2c9578b2052df0f12b88afb698466e8a9de38e214a83b46b151"
+        }
+      ],
+      "train_010_00245-00308": [
+        {
+          "index": 0,
+          "rgb_id": 245,
+          "rgb_sha256": "cdc6d0e7e2c228e09d7d3520d94ea0eec6b9b0ffc75ecc9e1aa09d08d29a5c75",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00000.npz",
+          "source_sha256": "7e8d4c8181e8baeca2297a60bff6982aeff79cc639022872ea7263dacc2b6175"
+        },
+        {
+          "index": 9,
+          "rgb_id": 254,
+          "rgb_sha256": "6f294e27b3325b1923740f5ff52b65326497fe0e509f29a0909cb56799210fe1",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00009.npz",
+          "source_sha256": "c407f3f2a305525cc055170d13705c38fe167e01073768554b2972b894b3abdb"
+        },
+        {
+          "index": 18,
+          "rgb_id": 263,
+          "rgb_sha256": "cead6601ba957d3327b98b37d91d00e00b07523fbef6d3166ae5679e24aab858",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00018.npz",
+          "source_sha256": "6eac058f6bef2448844512f171e58486626d15b243f0b074c910b5f883682354"
+        },
+        {
+          "index": 27,
+          "rgb_id": 272,
+          "rgb_sha256": "68d89b0ae25749dbd1c234aee6ded9b6ec3a75d615b4ffc558a728be113bdbe7",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00027.npz",
+          "source_sha256": "c40490bf11106f63ccd3c6ef9a7e3d1557a8e451ac278fe765e5e7517f27164f"
+        },
+        {
+          "index": 36,
+          "rgb_id": 281,
+          "rgb_sha256": "fbabe229d6d41a9a495724e48669e7a0c91cbdb0e1a120518f0e71762a2aa6bb",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00036.npz",
+          "source_sha256": "4f08bd1875a6e1fc546a19562a05c0ad0b284803ba4c915e4ff7f104b26011bc"
+        },
+        {
+          "index": 45,
+          "rgb_id": 290,
+          "rgb_sha256": "3330d72c2f7bc1183520a7bfe7d293ead1ee7e6ab248a08222655a14dfa878b2",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00045.npz",
+          "source_sha256": "ba33acb0f5cedbb89d17ccbda6d9c032a43a7afaca090c8a8cf91b0f3fe9a8f6"
+        },
+        {
+          "index": 54,
+          "rgb_id": 299,
+          "rgb_sha256": "5769061085b3c4fe7384c757c6229657e293c7a9dfc55c44c8c6412938c3e4a2",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00054.npz",
+          "source_sha256": "8006a9631c2a80836ef76adb3fe56b8866db4a916858971991ffd4bc96959874"
+        },
+        {
+          "index": 63,
+          "rgb_id": 308,
+          "rgb_sha256": "4db20ff71dab57b46b2e36a0500818121dd9abcf5b417f340e9d94af7f4c8946",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_010_00245-00308__00063.npz",
+          "source_sha256": "b610869ad2b3ae357ab085ebc431a6e4e61ddcffd1cab55828db02425f928529"
+        }
+      ],
+      "train_031_00042-00105": [
+        {
+          "index": 0,
+          "rgb_id": 42,
+          "rgb_sha256": "50f049b770acf04956e08d8c0bf83a8e30bbddca6b8481efb07e9caf33823fe7",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00000.npz",
+          "source_sha256": "6be4aafd213b5e0d1a1a68b9dd3e119cc594fb56d3608368dc49ed4afd33e93c"
+        },
+        {
+          "index": 9,
+          "rgb_id": 51,
+          "rgb_sha256": "b8f1a1b64757941ba936a5fbf9e287005b71f708a4120a9f6576c024099c601a",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00009.npz",
+          "source_sha256": "c03270dfd5a968cf448d47904140d0efbcfdaac2abc161e2bfba98c63c1d0de8"
+        },
+        {
+          "index": 18,
+          "rgb_id": 60,
+          "rgb_sha256": "6a3eabdc7552d70d22eafa5fff195daf1df9924d140e8b203d67513e62214d78",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00018.npz",
+          "source_sha256": "8838794019fe54609751881ab93dc14d8e9473f2d6354777f208dd452d4cc92d"
+        },
+        {
+          "index": 27,
+          "rgb_id": 69,
+          "rgb_sha256": "28583b82a18d83aae1818d2e965a5f37ad5ebad7860cd6fa11ca535e35f4bc17",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00027.npz",
+          "source_sha256": "71bbe03a998020be4b893ef87e855a2ccb2f93b5684fe4e65aac8940bc664888"
+        },
+        {
+          "index": 36,
+          "rgb_id": 78,
+          "rgb_sha256": "491feffec2559cdc415156a4f7ac700bd7c7a46e65ba90c5c1dcb75fa920f586",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00036.npz",
+          "source_sha256": "66b80e26c26bd8dd937aaf1def5c82aa1dedd3138e606c6e683214bcf129019f"
+        },
+        {
+          "index": 45,
+          "rgb_id": 87,
+          "rgb_sha256": "e2acb3b94ff74348f271459cadcfca7331cdebeb8c68f3d9c0dc3686a9bbf64b",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00045.npz",
+          "source_sha256": "a1cd638965e723bc262a5d9107d9b725e67bd3922254bc63f1208b9cebd96be4"
+        },
+        {
+          "index": 54,
+          "rgb_id": 96,
+          "rgb_sha256": "0851b61f7e94c9492f10c0fecbf0f291dbeea654e81773eca4d1259ba89da6e4",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00054.npz",
+          "source_sha256": "3d77071cf4663ec25b5a30383221820a84428482719c143e4568b6f0adcaee7f"
+        },
+        {
+          "index": 63,
+          "rgb_id": 105,
+          "rgb_sha256": "3118b49eeade43e5abb2aa831e72243f371048564a618cd7ef840ecc386df0b6",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_031_00042-00105__00063.npz",
+          "source_sha256": "10ebd523ada072d066628d85f5c75e2ac67e12cc102ca9d475d27334171b7c71"
+        }
+      ],
+      "train_034_00956-01019": [
+        {
+          "index": 0,
+          "rgb_id": 956,
+          "rgb_sha256": "efeb5b3dd935a8d3d0ebfd2fc23ef9927c902b2c875fad6654cc9406b86ab5f7",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00000.npz",
+          "source_sha256": "ec2d831e8cc989b8a9c52d84d4c442bcec4ae6d2838549a90375b6c8f1f94280"
+        },
+        {
+          "index": 9,
+          "rgb_id": 965,
+          "rgb_sha256": "9526536af963554afddeedb2851cad257234ba31062fb9eba9d33fe820a3d31f",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00009.npz",
+          "source_sha256": "85e3bcbffd55a916414f58a247ec4eac4d89ab5ed1326bda95c3dfad3d975821"
+        },
+        {
+          "index": 18,
+          "rgb_id": 974,
+          "rgb_sha256": "1dd3e1177a8977ae6a3cbcda52fea8c4c4e0b1ad4974af9532e1934f58886991",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00018.npz",
+          "source_sha256": "41e36e3066520668f24848db76456887f29c9878a05946f33f70c742d1a9dca2"
+        },
+        {
+          "index": 27,
+          "rgb_id": 983,
+          "rgb_sha256": "6e49568fe9b5dc3016cce22062ca9a46cce07f9f71495cf3723f0d2e4eeb416f",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00027.npz",
+          "source_sha256": "cef3e6eda187e091c9d49a58e709af7b7670f94cc4a64c50206163ccf50535d3"
+        },
+        {
+          "index": 36,
+          "rgb_id": 992,
+          "rgb_sha256": "5d3d0fa01ea46c8c06ae94ef2e62160e280c6f13cb164c19617f19fc710c364b",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00036.npz",
+          "source_sha256": "b898b24e2d082291ce52421c019038132d54d70de3ef1b9b183cb2b4ae70dc68"
+        },
+        {
+          "index": 45,
+          "rgb_id": 1001,
+          "rgb_sha256": "893f33a1c40b70cb6c81cd9cad98dc0ed084a8c6d656e8011fd332edaa40e4e4",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00045.npz",
+          "source_sha256": "d5d66d00ebf95a7a720bd2371ed529c3cdd4c1e167860b3f2b37139b0e8a2250"
+        },
+        {
+          "index": 54,
+          "rgb_id": 1010,
+          "rgb_sha256": "da18f9c735547c8416dc9c11eb7ce309f3f4d037643164894d98242c928da8df",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00054.npz",
+          "source_sha256": "a95c77b0b4bd6decee2169f3e59bc951c30cca7b6d2350008ca5300ba4e3141f"
+        },
+        {
+          "index": 63,
+          "rgb_id": 1019,
+          "rgb_sha256": "0fb960a047f152518d9d29ab284bbd122e399ad547c4eaf4c0668ae831477e8e",
+          "source_path": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\candidate\\prior_cache\\metricanything\\five_environment_001\\train_034_00956-01019__00063.npz",
+          "source_sha256": "b6ba056e5edc0ebfbe82f3912a195371e4485709ac531750740d23d87ae6c52a"
+        }
+      ]
+    }
+  },
+  "causal_contract": "Current-frame independent depth only. Index<=current; no future RGB, GT, final BA map or offline smoothing.",
+  "preprocessing": "Official Student DepthMap make_transform and infer; RGB bilinear640x360; explicit f_px=K[0]; BF16 model/autocast. Official inference applies focal conversion and depth clamp; no external scale/focal multiplier.",
+  "support_contract": "BASE native Metric3D unchanged. MA raw depth retained everywhere; injected MA depth uses exactly finite positive native Metric3D support, with +inf elsewhere. Native zeros/absent constraints remain absent; no learned validity mask or confidence is invented.",
+  "injection": "Only monocular depth input changes, including initialization. Retain native U, FiT3D, UBA, gamma_depth=.01, graph/iterations, Final BA and Filler. No A5, scale correction, fusion, or solver changes.",
+  "common_engineering": "Local RTX5060 bounded study. Windows inference and existing WSL native tracking run sequentially. No installs, rebuilds, service/driver changes, process termination, or remote scientific jobs.",
+  "primary": "Immutable causal emitted keyframes at actual emission. Compare both arms on their common emitted timestamps; adjacent-common-KF raw relative translation RMSE is primary, with rotation, Sim3/SE3 ATE, counts, gaps and emission delays.",
+  "secondary": "Separately score offline FinalBA+Filler full64 trajectory with Sim3/SE3 ATE, raw RPE1/15/60 and path ratio. No offline result is labeled online.",
+  "gate": {
+    "purpose": "Prospective development continuation only; pilot failure is unchanged",
+    "Day": {
+      "all_three_improve": true,
+      "median_improvement_at_least": 0.2
+    },
+    "Rain": {
+      "at_least_two_improve_by": 0.05,
+      "median_improvement_at_least": 0.05
+    },
+    "protected_metrics": [
+      "online_sim3_ate",
+      "offline_se3_ate",
+      "offline_raw_rpe15_translation_rmse"
+    ],
+    "maximum_degradation_fraction": 0.1,
+    "minimum_emission_coverage_ratio": 0.9,
+    "completion_regression_allowed": false,
+    "negative_controls": [
+      "Night",
+      "Snow"
+    ],
+    "automatic_new_stage": false
+  },
+  "stop": "Stop on first engineering error, preserving all records; initialization/numerical algorithm failure is a terminal scientific outcome, never silently retried or replaced.",
+  "GT_policy": "Tracking and input diagnostics never read GT. CPU scoring starts only after every one of the 24 scheduled conditions has a sealed terminal status. All windows and seeds retained.",
+  "evidence": "Hash lock for RGB, native caches, model/source, old reused outputs, DROID-W weights/extensions and code. Preserve online seals, BA calls, actual prior receipts and every failure.",
+  "coordinate_units": "VIPER supplied game-coordinate translation units; no claim of physical metres or absolute metric calibration.",
+  "reuse_rule": "Old selected outputs are reused only after source/checkpoint/precision/inference method, RGB identity and cache SHA checks; missing frames are newly inferred under the same adapter.",
+  "seeds": [
+    44,
+    45,
+    46
+  ],
+  "historical_reference": {
+    "root": "D:\\aaa\\GameCam-VO-METRICANYTHING-PRIOR-PILOT-20261130-R2",
+    "seed": 43,
+    "new_run_count": 0,
+    "included_in_new_seed_gates": false
+  },
+  "prior_cache_reuse": {
+    "root": "D:\\aaa\\GameCam-VO-METRICANYTHING-PRIOR-PILOT-20261130-R2",
+    "raw_frames": 256,
+    "injected_frames": 256,
+    "new_network_inferences": 0,
+    "paths_retained": true
+  },
+  "read_only_observer": {
+    "change": "Log before native BA: current prior/map discrepancy, and native reproject residual on at most eight deterministic graph edges.",
+    "random_numbers_used": false,
+    "optimization_targets_changed": false,
+    "limitation": "Each arm has its own evolving state. These are state-conditioned diagnostics, not common-state counterfactuals or a validated online selector."
+  },
+  "diagnostic_scope": "Numerical status, native-vs-MA discrepancies, pre-update native geometric residuals; descriptive association with motion errors only. Four known sequences are insufficient for generalization or learned routing."
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "D:\\aaa\\GameCam-VO-METRICANYTHING-REPEAT-20261130-R2",
+  "previous_recovery": {
+    "parent": "D:\\aaa\\GameCam-VO-METRICANYTHING-REPEAT-20261130",
+    "prior_complete_trajectories": 0,
+    "prior_engineering_interruption_preserved": true,
+    "change": "Remove additional in-process GPU projection probes. Common-state geometry comparison remains CPU-only after all trajectory seals. Add process-local Windows commit-headroom guard and durable hidden scheduler.",
+    "scientific_configuration_unchanged": true,
+    "maximum_further_resource_retries": 0
+  },
+  "authorization": "User requests continuation after freeing resources; R2 remains sealed. One new resource-conditioned continuation, no automatic retry on failure.",
+  "measured_host_before_preparation": {
+    "committed_bytes": 23289786368,
+    "commit_limit_bytes": 45200412672,
+    "available_commit_bytes": 21910626304,
+    "available_physical_bytes": 7339565056
+  },
+  "prior_R2_complete_trajectories": 0,
+  "first_condition_only_until_resource_review": true,
+  "launch_commit_GiB": 16,
+  "launch_physical_GiB": 6,
+  "stop_commit_GiB": 2,
+  "stop_physical_GiB": 0.75,
+  "launch_note": "8 GiB available physical was a conservative recommendation, not a measured full-run minimum. Permit one monitored first condition at >=6 GiB physical and >=16 GiB commit after material improvement.",
+  "process_memory_monitor": "External Linux /proc sampler; no Torch or CUDA calls and no worker-state mutation.",
+  "scientific_configuration_unchanged": true,
+  "maximum_further_resource_retries": 0,
+  "previous_interruption_evidence_retained": true,
+  "system_settings_changed": false,
+  "unrelated_processes_terminated": false,
+  "created_utc": "2026-11-30T12:08:17.096493+00:00"
+}

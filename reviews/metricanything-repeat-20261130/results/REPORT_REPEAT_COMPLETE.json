@@ -1,0 +1,69 @@
+{
+  "status": "COMPLETE",
+  "environment_summaries": [
+    {
+      "environment": "Day",
+      "scored_pairs": 3,
+      "primary_improved_seeds": 3,
+      "median_improvement_fraction": "0.7818126882036949",
+      "mean_base_RMSE": 0.7775262359763506,
+      "mean_MA_RMSE": 0.2082548030418241,
+      "minimum_emission_coverage_ratio": 1.0,
+      "protected_metric_regression_seeds": 0,
+      "benefit_reproduced": "True",
+      "protected_and_coverage_pass": "True",
+      "eligible_for_further_research": "True",
+      "role": "benefit_repeatability"
+    },
+    {
+      "environment": "Night",
+      "scored_pairs": 3,
+      "primary_improved_seeds": 3,
+      "median_improvement_fraction": "0.021002077399794872",
+      "mean_base_RMSE": 4.964289659908565,
+      "mean_MA_RMSE": 4.852221433487568,
+      "minimum_emission_coverage_ratio": 1.0,
+      "protected_metric_regression_seeds": 0,
+      "benefit_reproduced": "",
+      "protected_and_coverage_pass": "True",
+      "eligible_for_further_research": "False",
+      "role": "negative_control"
+    },
+    {
+      "environment": "Rain",
+      "scored_pairs": 3,
+      "primary_improved_seeds": 3,
+      "median_improvement_fraction": "0.0734435500587336",
+      "mean_base_RMSE": 0.9064161411911485,
+      "mean_MA_RMSE": 0.840252979104726,
+      "minimum_emission_coverage_ratio": 1.0285714285714285,
+      "protected_metric_regression_seeds": 0,
+      "benefit_reproduced": "True",
+      "protected_and_coverage_pass": "True",
+      "eligible_for_further_research": "True",
+      "role": "benefit_repeatability"
+    },
+    {
+      "environment": "Snow",
+      "scored_pairs": 3,
+      "primary_improved_seeds": 0,
+      "median_improvement_fraction": "-0.1902565593045873",
+      "mean_base_RMSE": 0.26407311719394755,
+      "mean_MA_RMSE": 0.30912054444895026,
+      "minimum_emission_coverage_ratio": 1.0,
+      "protected_metric_regression_seeds": 3,
+      "benefit_reproduced": "",
+      "protected_and_coverage_pass": "False",
+      "eligible_for_further_research": "False",
+      "role": "negative_control"
+    }
+  ],
+  "plotted_data": "PAIRED_NEW_SEEDS.csv",
+  "resource_conditions": 24,
+  "plot_files": [
+    "figures/online_local_rmse.png",
+    "figures/online_local_rmse.svg",
+    "figures/online_local_rmse.pdf"
+  ],
+  "scientific_scope_expanded": false
+}

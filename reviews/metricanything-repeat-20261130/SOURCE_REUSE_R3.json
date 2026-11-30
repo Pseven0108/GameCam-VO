@@ -1,0 +1,94 @@
+{
+  "parent": "D:\\aaa\\GameCam-VO-METRICANYTHING-REPEAT-20261130-R2",
+  "files": [
+    {
+      "path": "common.py",
+      "parent_sha256": "9fc38d29cffc2d92b7b3753bc8d246db8b724e0136e3f8804e0f8552002084cf",
+      "copied_sha256": "9fc38d29cffc2d92b7b3753bc8d246db8b724e0136e3f8804e0f8552002084cf"
+    },
+    {
+      "path": "run_wsl.py",
+      "parent_sha256": "985e73f82fd61b3fe32211a32ca94c27c611107eacf12ff1a332c24549f2f141",
+      "copied_sha256": "985e73f82fd61b3fe32211a32ca94c27c611107eacf12ff1a332c24549f2f141"
+    },
+    {
+      "path": "run_native.py",
+      "parent_sha256": "4fc2cea55412e17ccc48346fee75c40c83984d4f5c3ef93e564b22cc54e6947c",
+      "copied_sha256": "4fc2cea55412e17ccc48346fee75c40c83984d4f5c3ef93e564b22cc54e6947c"
+    },
+    {
+      "path": "prior_contract.py",
+      "parent_sha256": "9e3577d10fab773f9a8b01b6f5c1b4671f5418352f539ff3f33164ad3924d200",
+      "copied_sha256": "9e3577d10fab773f9a8b01b6f5c1b4671f5418352f539ff3f33164ad3924d200"
+    },
+    {
+      "path": "audit_priors_cpu.py",
+      "parent_sha256": "bc440baf911a81580848b2dfcb199c94a213f8a9371c00f1b7e6137f36411178",
+      "copied_sha256": "bc440baf911a81580848b2dfcb199c94a213f8a9371c00f1b7e6137f36411178"
+    },
+    {
+      "path": "test_repeat_cpu.py",
+      "parent_sha256": "9c046729c76fe350991dcf562983ecd12fd726f0499d636c8fcefa4dc3caaf1d",
+      "copied_sha256": "9c046729c76fe350991dcf562983ecd12fd726f0499d636c8fcefa4dc3caaf1d"
+    },
+    {
+      "path": "score_repeat_cpu.py",
+      "parent_sha256": "dc740e990e8d4b55bf3cffd73b410862520740969def67a6123d09a697d1d437",
+      "copied_sha256": "dc740e990e8d4b55bf3cffd73b410862520740969def67a6123d09a697d1d437"
+    },
+    {
+      "path": "diagnose_cpu.py",
+      "parent_sha256": "d6f57f0b15e6ce37e30f7cbd7c29d3e82af2c408012503810ac02f5a1c671db7",
+      "copied_sha256": "d6f57f0b15e6ce37e30f7cbd7c29d3e82af2c408012503810ac02f5a1c671db7"
+    },
+    {
+      "path": "ba_observer.py",
+      "parent_sha256": "958211e35f836f75afe87bbadd56c8e6a59cb386aa1233bb1ee03baa7f1789f4",
+      "copied_sha256": "958211e35f836f75afe87bbadd56c8e6a59cb386aa1233bb1ee03baa7f1789f4"
+    },
+    {
+      "path": "input_features_cpu.py",
+      "parent_sha256": "196dcfb1248cdc986a800f7e91b71c2af850ce6b9a57f74f7884cc242460fc3f",
+      "copied_sha256": "196dcfb1248cdc986a800f7e91b71c2af850ce6b9a57f74f7884cc242460fc3f"
+    },
+    {
+      "path": "SOURCE_REUSE.json",
+      "parent_sha256": "b71f7cd1cf04b4f3d3c4eee684cb810b71363f7544fbdae4f506fd4fb87e14a0",
+      "copied_sha256": "b71f7cd1cf04b4f3d3c4eee684cb810b71363f7544fbdae4f506fd4fb87e14a0"
+    },
+    {
+      "path": "CACHE_REGISTRY.json",
+      "parent_sha256": "c9f9671ac6759ece334968ca59965c720af98ab97498ec7d55d01e831043b872",
+      "copied_sha256": "c9f9671ac6759ece334968ca59965c720af98ab97498ec7d55d01e831043b872"
+    }
+  ],
+  "result_reuse": [
+    {
+      "path": "results/PRIOR_AUDIT_COMPLETE.json",
+      "sha256": "b4421911f7d0e10be011bcef9882aa26d3a38c8bf981c6a045e4ca42e86033a0"
+    },
+    {
+      "path": "results/PRIOR_SUPPORT_AUDIT.csv",
+      "sha256": "6fd7ce8b6c3930e4aee0b9534311e28d07c1f313645ac33dd05e58e834735add"
+    },
+    {
+      "path": "results/CPU_GEOMETRY_TEST.json",
+      "sha256": "594d4326a6b667c2cbf1213de561a0dda552c14ec8842dfa49ef071d8d402e08"
+    },
+    {
+      "path": "results/INPUT_FEATURES_COMPLETE.json",
+      "sha256": "76dbbfecacc177e32c645a22d75e5dfdfb43283a34b6825fca3ab2f756ed3159"
+    },
+    {
+      "path": "results/INPUT_FEATURES_NO_GT.csv",
+      "sha256": "65a4e75191795cb4b3245d08c19a67a360ce3cb1e27cc1fd07749fb692d87e89"
+    },
+    {
+      "path": "results/INPUT_FEATURE_SUMMARY.csv",
+      "sha256": "79bb99d57a3657e110b362640176ff0ad5c2c2a2184c5654c67825b5e85d4c21"
+    }
+  ],
+  "rationale": "Same frozen source, predictions, numerical support and non-GT input features. CPU design/observer/source tests rerun in R3.",
+  "new_depth_network_inferences": 0,
+  "GT_read": false
+}

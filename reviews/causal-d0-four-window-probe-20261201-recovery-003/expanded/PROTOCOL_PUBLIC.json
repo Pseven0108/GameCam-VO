@@ -1,0 +1,72 @@
+{
+  "study": "CAUSAL_FIXED_SCALE_E1_D0_FOUR_WINDOW_PROBE",
+  "date": "2026-12-01",
+  "seed": 43,
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "frames": 64,
+  "buffer": 96,
+  "image_size": "640x360",
+  "stride": 1,
+  "windows": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "first_rgb": 1658,
+      "last_rgb": 1721,
+      "camera_frame_rule": "camera_id = rgb_id - 1"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "first_rgb": 245,
+      "last_rgb": 308,
+      "camera_frame_rule": "camera_id = rgb_id - 1"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "first_rgb": 42,
+      "last_rgb": 105,
+      "camera_frame_rule": "camera_id = rgb_id - 1"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "first_rgb": 956,
+      "last_rgb": 1019,
+      "camera_frame_rule": "camera_id = rgb_id - 1"
+    }
+  ],
+  "intervention": "Set video.metric_depth_reg=False only for initialized Frontend.__call__ (FRONTEND_MAIN_LOOP_LOCAL_BA); keep INITIALIZATION, INITIALIZATION_SECOND_STAGE, FINAL_GLOBAL_BA, TRAJECTORY_FILLER native behavior.",
+  "method": "Reuse geometric_support and median log(prior_depth*map_disparity). SHARED_SCALE fits one bounded log scale to the window. TEMPORAL_SCALE fits one bounded log scale per settled KF with Huber observations and first-difference temporal smoothness. Convert the frozen current-map disparities to scale-only prior targets d*exp(-x). Replace only admitted KF targets in a cloned native prior argument. Native UBA jointly optimizes poses/depths with its original graph, anchors, U, coefficients, iteration schedule. No direct pose multiplication or map mutation by the observer.",
+  "scale_parameters": {
+    "settled_keyframes": 12,
+    "minimum_admitted_keyframes": 5,
+    "eta": 0.15,
+    "delta_step": 0.04879016416943204,
+    "maximum_between_frame_log_mad": 0.11486409730327682,
+    "log_bounds": [
+      -2.3025850929940455,
+      2.995732273553991
+    ]
+  },
+  "geometry_support": {
+    "keyframe_neighbor_offsets": [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    "minimum_supporting_views": 2,
+    "minimum_parallax_degrees": 0.5,
+    "maximum_relative_z_disagreement": 0.05,
+    "maximum_roundtrip_pixels": 1.0,
+    "minimum_disparity_exclusive": 1e-05,
+    "minimum_pixels_per_keyframe": 100,
+    "minimum_admitted_keyframes": 5,
+    "pixel_convention": "Native DROID geometry uses K/8 and integer low-res grid; priors use native [3::8,3::8] samples, without changing the frozen system",
+    "caveat": "This checks internal map consistency, NOT independently verified static objects or image correspondences"
+  },
+  "gt_policy": "GT read only by the independent CPU scorer after the scale output seal; never fed into tracking, BA, or scale selection.",
+  "hardware": "Local NVIDIA GeForce RTX 5060; CPU-only scoring; remote_connections=0"
+}

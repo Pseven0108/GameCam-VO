@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETE_SMOKE",
+  "window": "train_004_01658-01721",
+  "environment": "Day",
+  "mode": "smoke",
+  "frames": [
+    {
+      "index": 1,
+      "rgb_id": 1659,
+      "rgb_sha256": "57917cd73c27ca077e10e555e0ac0d1403529e595e0782a693ac8a6b2a3135d7",
+      "sha256": "ec90cf0c966f7a180e8b0cc7cce26e32b44e8e967ea20eb1520e0649ef6d357d",
+      "file": "D:\\aaa\\GameCam-VO-METRICANYTHING-PRIOR-PILOT-20261130\\cache\\train_004_01658-01721\\SMOKE_RAW.npz",
+      "mode": "NEW_FORWARD",
+      "forward_seconds": 3.9039682000875473,
+      "peak_allocated_bytes": 4430975488,
+      "depth_percentiles": [
+        2.0488202571868896,
+        2.285713369846344,
+        12.263473510742188,
+        999.9999389648438,
+        999.9999389648438
+      ],
+      "near_upper_limit_fraction": 0.20365017361111112
+    }
+  ],
+  "model": "MetricAnythingDepthMap Student DepthMap (prompt-free)",
+  "source_revision": "616a5e6762f5fc40d1a4ef990fee04c800532f59",
+  "checkpoint_sha256": "4553a58de46664c26616829183cfb38db09e986d706c4c43e06f6a37e2bebddc",
+  "strict_load": true,
+  "precision": "BF16 model and autocast; bounded local candidate, not FP32 equivalence",
+  "focal_source": "Explicit K_640x360 fx for each frame",
+  "inference": "Official infer.make_transform and MetricAnythingDepthMap.infer",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 5060",
+  "free_vram_before": 7373586432,
+  "total_vram": 8546353152,
+  "GT_read": false,
+  "old_output_origin": null
+}

@@ -1,0 +1,174 @@
+{
+  "study": "MOGE2_DEPTH_VALUES_COMMON_SUPPORT_CONTROLLED_PILOT",
+  "date": "2026-11-30",
+  "authorization": "User approved the proposed MoGe-2 four-window three-arm seed43 pilot: ok开始实验.",
+  "windows": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "data": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\data\\train_004_01658-01721",
+      "common_cache": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\cache\\train_004_01658-01721",
+      "runtime": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_010_00245-00308",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_010_00245-00308",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_031_00042-00105",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_031_00042-00105",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_034_00956-01019",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_034_00956-01019",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    }
+  ],
+  "arms": [
+    "BASE",
+    "BASE_COMMON",
+    "MOGE_COMMON"
+  ],
+  "seed": 43,
+  "schedule": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "MOGE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "MOGE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "MOGE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "MOGE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE_COMMON",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "seed": 43
+    }
+  ],
+  "maximum_tracking_runs": 12,
+  "frames": 64,
+  "stride": 1,
+  "image_hw": [
+    360,
+    640
+  ],
+  "local_buffer": 96,
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "moge_source_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "moge_asset": {
+    "repository": "Ruicheng/moge-2-vits-normal",
+    "revision": "26b477f41595707c5db6770294c0d1721e8ed4ed",
+    "files": [
+      {
+        "file": "model.pt",
+        "bytes": 140550416,
+        "sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+        "publisher_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+        "seconds": 6.29266470001312
+      }
+    ]
+  },
+  "moge_weights": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\model_cache\\moge2\\model.pt",
+  "sources": {
+    "moge": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\upstream\\MoGe",
+    "utils3d": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\upstream\\utils3d-moge",
+    "native": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\upstream\\DROID-W",
+    "native_day": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\upstream\\DROID-W",
+    "evaluation": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\src\\evaluation.py",
+    "pose_math": "D:\\aaa\\GameCam-VO-FIXED-SHAPE-SCALE-20261129\\scale_math.py",
+    "runner_reference": "D:\\aaa\\GameCam-VO-VDA-CAUSAL-PILOT-20261130-R2\\run_native.py",
+    "inference_reference": "D:\\aaa\\GameCam-VO-DEPTH-PRIOR-SCREEN-20261129\\infer_candidates.py",
+    "native_config": "D:\\aaa\\GameCam-VO-TASK011B\\experiments\\TASK011B\\configs\\frozen_r2.yaml"
+  },
+  "causal_contract": "Independent current-image depth. Only index<=current may be loaded. No future RGB,GT,FinalBA map or offline smoothing in online path.",
+  "preprocessing": "Official moge.model.v2.MoGeModel, vits-normal, resolution_level=0, RGB bilinear640x360, batch1, official FP16 autocast/FP32 geometry. Known horizontal FoV from fixed native fx. Preserve raw unmasked Z and official mask; internal learned metric scale retained. No external scale/fx multiplier.",
+  "support_contract": "BASE unchanged native Metric3D including zeros. Common=MoGe mask & finite positive MoGe Z & finite positive native depth. BASE_COMMON uses native values and MOGE_COMMON MoGe values on exactly this support; outside both +inf, native inverse prior0. Mask is valid geometry,not motion segmentation or uncertainty.",
+  "intrinsics_contract": "Native K never replaced. utils3d normalized pixel-edge K converts via fx*W,fy*H,cx*W-.5,cy*H-.5. Check against native integer-centre K within5e-4 pixels.",
+  "injection": "Only cached monocular depth/support changes,including initialization. Retain native U,FiT3D,UBA,gamma_depth.01,graph/iterations,FinalBA/Filler. No A5,TTA,scale correction,normals,point-cloud BA or solver changes.",
+  "common_engineering": "Local RTX5060 bounded pilot. Sequential Windows inference and existing WSL native tracking; buffer96,allocator fraction.8. No installs,rebuilds,driver/service changes,other-process termination or remote scientific run.",
+  "preflight": "CPU zero/+inf/common-support/subsampling/FoV tests; then one Day RGB MoGe smoke. First counted tracking=Day BASE64. Smoke prediction reused only with exact RGB/hash/config.",
+  "primary": "Three-arm common real emitted keyframes,immutable at actual emission: adjacent-common-KF raw relative translation RMSE;rotation RMSE,SE3/Sim3 ATE,pair counts and frame gaps. FinalBA/Filler excluded.",
+  "secondary": "Separately offline FinalBA+Filler full64 Sim3/SE3 ATE,raw RPE1/15/60,path ratio; frontend-retained common KF only secondary.",
+  "gate": {
+    "moge_beats_masked_windows_at_least": 3,
+    "moge_not_worse_base_windows_at_least": 3,
+    "maximum_any_window_relative_local_or_sim3_degradation": 0.1,
+    "adverse_comparators": [
+      "BASE",
+      "BASE_COMMON"
+    ],
+    "completion_regression_allowed": false
+  },
+  "stop": "Stop schedule on first engineering error;preserve attempt and all unstarted conditions. Any bounded implementation repair uses explicit new revision,no silent retries or scientific parameter changes. No multi-seed expansion authorized.",
+  "GT_policy": "GT only read by separate CPU scoring after all outputs sealed. No GT depth,scale fitting,window/model selection or parameter tuning.",
+  "evidence": "SHA256 input/source/checkpoint/cache locks; online seals,all BA calls,input receipts,failed/unstarted conditions. Public review excludes RGB,GT camera files,weights,environments,binaries.",
+  "coordinate_units": "VIPER supplied game-coordinate translation units;do not assert physical metres or absolute metric calibration.",
+  "source_reference": "https://github.com/microsoft/MoGe/tree/74fbce054ebed49800de42d0ad0e83495065719a"
+}

@@ -1,0 +1,49 @@
+{
+  "status": "COMPLETE_SMOKE",
+  "window": "train_004_01658-01721",
+  "environment": "Day",
+  "mode": "smoke",
+  "frames": [
+    {
+      "index": 0,
+      "rgb_id": 1658,
+      "rgb_sha256": "ef6bf98d5d1b9e482dcd5ff26d0e78a0aa7d0771c9e5792de65ddea9ccf73f40",
+      "path": "D:\\aaa\\GameCam-VO-MOGE2-PRIOR-PILOT-20261130\\cache\\train_004_01658-01721\\MOGE_RAW\\00000.npz",
+      "sha256": "6fb1b734863c39e35583d36d23ec9606ebf18f130aa97c578d1e0fc183f6e848",
+      "maximum_input_index": 0,
+      "mode": "NEW_FORWARD",
+      "seconds": 1.668356499983929,
+      "forward_seconds": 1.5214452999643981,
+      "peak_allocated_bytes": 497759232,
+      "official_valid_fraction": 0.7507421875,
+      "common_valid_fraction": 0.7507421875,
+      "common_lowres_valid_fraction": 0.75,
+      "max_intrinsic_error_pixels": 5.348099699631348e-05,
+      "raw_valid_depth_percentiles": [
+        2.507991313934326,
+        2.6225915908813477,
+        7.085338115692139,
+        196.76110229492159,
+        251.98353576660156
+      ]
+    }
+  ],
+  "GT_read": false,
+  "model": "moge.model.v2.MoGeModel",
+  "checkpoint_sha256": "79a16621928c2bf0ed04659218c55c01075e950507f40bb3332fb4c873d3e1dc",
+  "source_revision": "74fbce054ebed49800de42d0ad0e83495065719a",
+  "resolution_level": 0,
+  "fov_x_degrees": 79.3168796389365,
+  "native_K": [
+    386.01123802290925,
+    386.011247646167,
+    319.5,
+    179.5
+  ],
+  "precision": "official FP16 autocast and FP32 geometry",
+  "raw_mask": "Official threshold>.5 and camera Z>0;not dynamic mask or confidence",
+  "free_vram_before": 7373586432,
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "strict_load": true
+}

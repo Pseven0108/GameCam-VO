@@ -1,0 +1,171 @@
+{
+  "status": "PROPOSAL_PENDING_USER_REVIEW",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "mainline": "VIPER dynamic uncertainty",
+  "decision": "Stop expanding DINOv3. The next item in the recovered candidate order is DCS/GNC robust reweighting. This proposal selects one bounded DCS-style adapter; GNC is not included in this batch.",
+  "authorization": "Submit a concrete proposal for review before starting a new module, as requested earlier in this chat. No new research experiment is authorized by this file.",
+  "work_this_turn": {
+    "prior_reports_read": [
+      "D:/aaa/GameCam-VO-U-LEAP-PILOT-20261130/FINAL_REVIEW.md",
+      "D:/aaa/GameCam-VO-U-ANYUP-PILOT-20261130/FINAL_REVIEW.md",
+      "D:/aaa/GameCam-VO-U-SENTRY-PILOT-20261130/FINAL_REVIEW.md",
+      "D:/aaa/GameCam-VO-U-DINOV3-PILOT-20261130/FINAL_REVIEW.md"
+    ],
+    "candidate_order_source": "Dynamic Uncertainty chat, completed turn 01a22a04-7792-7192-9b2f-20d0d23e2a58: SENTRY, DINOv3, DCS/GNC, DSINE.",
+    "new_research_experiments": 0,
+    "model_downloads": 0,
+    "remote_connections": 0
+  },
+  "prior_evidence": [
+    {
+      "module": "LEAP reliable motion evidence",
+      "scope": "Day004, seed43, one 64-frame window",
+      "paired_ATE_change_percent": 0.754,
+      "intervention_edge_pixel_visit_percent": 0.018375,
+      "interpretation": "Sparse actual intervention; no stable trajectory benefit established. Not comparable in scope to the four-window studies."
+    },
+    {
+      "module": "AnyUp plus native U",
+      "scope": "Four development windows, three seeds, 24 trajectories",
+      "paired_equal_window_ATE_change_percent": 4.832,
+      "qualified_windows": 0,
+      "interpretation": "Failed the predeclared development gate."
+    },
+    {
+      "module": "SENTRY-style trusted U history",
+      "scope": "Four development windows, seed43, 16 of 48 planned trajectories",
+      "paired_equal_window_ATE_change_percent": 0.164339,
+      "interpretation": "Stopped before GT scoring because only two windows met actual-intervention coverage admission. Night and Snow had zero intervention; their score changes are not module effects."
+    },
+    {
+      "module": "DINOv3 plus native U",
+      "scope": "Four development windows, three seeds, 36 trajectories including repeated baseline",
+      "paired_equal_window_ATE_change_vs_baseline1_percent": 1.163594,
+      "paired_equal_window_ATE_change_vs_baseline2_percent": 7.959267,
+      "qualified_windows": 1,
+      "interpretation": "Only Snow was stable against both baselines. Failed the predeclared gate; no further expansion."
+    }
+  ],
+  "candidate": {
+    "name": "Native U plus bounded DCS-style external geometric-weight scaling",
+    "paper": {
+      "title": "Robust Map Optimization using Dynamic Covariance Scaling",
+      "authors": "Pratik Agarwal, Gian Diego Tipaldi, Luciano Spinello, Cyrill Stachniss, Wolfram Burgard",
+      "venue": "ICRA 2013",
+      "doi": "10.1109/ICRA.2013.6630557",
+      "author_pdf": "https://www.ipb.uni-bonn.de/wp-content/papercite-data/pdf/agarwal13icra.pdf"
+    },
+    "implementation_reference": "https://github.com/RainerKuemmerle/g2o/blob/master/g2o/core/robust_kernel_impl.cpp",
+    "method_identity": "Borrow the paper's nonnegative covariance scaling s=min(1,2*Phi/(Phi+chi2)) and apply s squared to geometric information. The fixed scale, bounded factor, dense BA interface and outer-call update are this proposal's adaptation, not an exact reproduction of the paper or the g2o robust solver.",
+    "implementation_caution": "Do not copy g2o rho[1] as the external multiplier: its DCS derivative can be negative. Use the explicitly defined nonnegative s squared field, with an independently checked formula.",
+    "hypothesis": "An explicit robust influence control may complement feature-based native U when some current BA correspondences disagree with the estimated geometry.",
+    "no_new_model": true,
+    "no_training": true,
+    "meaning": "Geometric consistency is neither a calibrated dynamic probability nor ground-truth matching error. Large residuals can also arise from pose/depth errors in static regions.",
+    "research_position": "An optimizer mechanism control. Directly adding an established robust kernel does not by itself establish methodological novelty."
+  },
+  "proposed_adapter": {
+    "stage": "FRONTEND_MAIN_LOOP_LOCAL_BA after native initialization only",
+    "owning_source": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/upstream/DROID-W",
+    "owner_files": [
+      "src/depth_video.py",
+      "src/lib/droid_kernels.cu"
+    ],
+    "residual": "r = native target coordinate minus projection from current native poses, disparities and intrinsics, in the native 45x80 BA grid. Recompute before every controlled backend call. Use raw coordinate residual, without whitening by learned network confidence or native U.",
+    "projection_contract": "Match the frozen CUDA projection, homogeneous-disparity convention, self-edge special transform and Z>=0.25 gate. Do not silently substitute the Python reproject validity mask, which has additional tests.",
+    "fixed_residual_scale_BA_pixels": 1.0,
+    "full_resolution_pixel_equivalent": 8.0,
+    "Phi": 1.0,
+    "normalized_squared_residual": "q=(r_x*r_x+r_y*r_y)/(1.0 BA pixel)^2",
+    "DCS_scale": "s=min(1,2/(1+q))",
+    "applied_information_factor": "a=max(0.1,s*s)",
+    "factor_lower_bound": 0.1,
+    "examples": "Residual norm <=1 BA pixel gives a=1; norm=2 gives a=0.16; larger outliers eventually reach the 0.1 floor.",
+    "parameter_status": "Predeclared engineering starting values, not calibrated noise statistics. Same values in all four windows; no per-window tuning or post-GT adjustment.",
+    "application": "Multiply both x/y components of original network weight by a once. The native solver then multiplies by its own current UBA factor. Do not multiply UBA into network weight again.",
+    "invalid_geometry": "Use neutral a=1 where the native projection has zero geometric information. Any unexpected nonfinite state or coordinate closes the queue and preserves evidence.",
+    "update_granularity": "Freeze a within each existing backend call and recompute at the next call. Preserve native internal iteration counts; no extra BA calls and no splitting native calls to simulate inner-loop IRLS.",
+    "native_U": "Retain FiT3D, native bilinear recovery, affine initialization, U formula, native online U update and regularization. In the current CUDA source, the feature-consistency U update does not directly take network weight. U can change indirectly through changed poses and disparities.",
+    "protected": [
+      "RGB, timestamps and intrinsics",
+      "tracking resolution and frame stride",
+      "Metric3D depth cache and FiT3D feature cache",
+      "DROID matching targets and recurrent network",
+      "native U formula, affine head and optimizer configuration",
+      "depth-prior gamma and all native BA iteration counts",
+      "native CUDA extension and shared environments"
+    ],
+    "excluded_stages": ["INITIALIZATION", "INITIALIZATION_SECOND_STAGE", "FINAL_GLOBAL_BA", "TRAJECTORY_FILLER"],
+    "final_BA": "Keep the frozen original 7+12 final BA path and native filler settings in every arm."
+  },
+  "proposed_runs": {
+    "device_scope": "Local CPU and RTX 5060 only; inspect local resource availability after approval. No remote connections.",
+    "windows": [
+      {"name": "Day004", "sequence": "train_004", "rgb_first": 1658, "rgb_last": 1721},
+      {"name": "Night010", "sequence": "train_010", "rgb_first": 245, "rgb_last": 308},
+      {"name": "Rain031", "sequence": "train_031", "rgb_first": 42, "rgb_last": 105},
+      {"name": "Snow034", "sequence": "train_034", "rgb_first": 956, "rgb_last": 1019}
+    ],
+    "frames_per_window": 64,
+    "seeds": [43, 44, 45],
+    "arms": [
+      {"name": "BASE_U_1", "role": "Native U, adapter passthrough; primary paired baseline"},
+      {"name": "BASE_U_2", "role": "Same native configuration and seed, separate process; estimate repeat variability"},
+      {"name": "DCS_U", "role": "Native U plus the bounded spatial DCS-style information factor"},
+      {"name": "UNIFORM_U", "role": "At its own current BA state, calculate DCS candidate factors, then replace them with per-source-frame constants matching their effective geometric information sum"}
+    ],
+    "max_trajectory_runs": 48,
+    "first_seed43_engineering_runs": 16,
+    "conditional_remaining_runs": 32,
+    "ordering": "Freeze a balanced arm order before execution. Rerun both baselines in the same batch; do not substitute scores from an earlier pilot.",
+    "uniform_mass": "For each source frame, sum original network x/y weights times its current native source UBA factor times frozen-CUDA Z-validity. Match sum(mass*a) using a spatially uniform factor. Check relative matching error <=2e-6 at every controlled entry.",
+    "uniform_interpretation": "Controls the scalar sum of geometric observation weights at each arm's own BA entry, not the residual energy, Jacobian, Hessian or later inner states. This is geometric observation weakening; depth-prior strength is not the quantity being matched.",
+    "data_role": "Four previously observed development windows, not an independent holdout; seeds and baseline repeats do not create independent scenes."
+  },
+  "admission_and_stop": {
+    "before_execution": "User review of this proposal; then create a separate pilot directory and freeze protocol, inputs, source/extension identity, execution code and arm order. Never overwrite any sealed previous pilot.",
+    "CPU_checks": [
+      "Synthetic DCS formula: neutral region, boundedness, monotonicity and correct squared information factor",
+      "Projection coordinates, homogeneous Z-validity and self-edge behavior against frozen native source",
+      "Both residual components receive exactly one factor; native UBA is not applied twice",
+      "Per-source uniform mass match, including zero-mass groups",
+      "Passthrough and unmodified tensors/arguments outside controlled stages",
+      "Protected input identity and frozen evaluation contract"
+    ],
+    "GPU_smoke": "After local resource inspection, use a bounded single native integration smoke to verify finite output, real weight injection, unchanged iteration counts, memory and timing. Stop on the first engineering failure.",
+    "actual_intervention_gate": "Complete all 16 seed43 runs without reading GT. DCS must change the factor by >1e-6 at >=0.1% of positive-mass valid edge-pixel visits, pooled over controlled calls, in at least 3/4 windows. Otherwise close the queue; do not lower the threshold or adjust the residual scale after observing coverage.",
+    "coverage_denominator": "Repeated edge-pixel visits whose original x/y effective geometric mass sum is positive; not unique image pixels or dynamic-mask accuracy.",
+    "first_failure": "Stop queue on OOM, initialization failure, nonfinite states, identity mismatch, wrong projection geometry or wrong-stage injection. Retain all completed and failed conditions; no automatic scientific reruns.",
+    "GT_policy": "No GT in adapters, scale selection or engineering gate. Read GT only for offline scoring after all planned runs finish or a declared stop closes the queue."
+  },
+  "evaluation": {
+    "primary": "Full64 Sim3 ATE, one global alignment per trajectory, VIPER game-coordinate units",
+    "aggregation": "Within each window and seed compute paired percent change versus BASE_U_1, then average seeds within each window and equal-weight windows. Also show all absolute values, ratios of means and comparisons against BASE_U_2.",
+    "additional": [
+      "SE3 ATE; globally scaled RPE translation and rotation at 1/15/60 frames",
+      "Raw path length ratio, especially Night010",
+      "Completion and failure accounting",
+      "DCS factor distribution, floor frequency, actual valid intervention coverage and effective geometric mass",
+      "U/UBA distributions, saturation and initial affine-head identity",
+      "Repeat baseline variability, adapter overhead and peak tensor memory"
+    ],
+    "continuation_gate": {
+      "all_48_complete": true,
+      "paired_equal_window_ATE_improvement_vs_BASE_U_1_at_least_percent": 3,
+      "qualified_windows_at_least": 3,
+      "qualified_window": "DCS improves mean paired ATE against both baseline repetitions, and beats both baselines in at least 2 of 3 seeds.",
+      "RPE15_translation_equal_window_deterioration_vs_BASE_U_1_at_most_percent": 5,
+      "spatial_selectivity_additional_requirement": "DCS equal-window paired ATE must also improve versus UNIFORM_U; otherwise do not attribute any baseline benefit to spatial selection.",
+      "interpretation": "Development screening only; baseline repetitions are descriptive, not a significance test. Passing the gate does not authorize the next stage."
+    },
+    "causal_limits": "Comparing independent end-to-end trajectories with per-entry weight matching does not isolate feedback causally. Do not call residual scores calibrated uncertainty or claim true-error prediction without separately audited error labels."
+  },
+  "out_of_scope": [
+    "GNC or DSINE implementation in the same batch",
+    "New model downloads, training or parameter searches",
+    "New datasets, windows or long-sequence expansion",
+    "Remote 3090 inspection, connection or modification",
+    "Automatic follow-on research stage"
+  ]
+}

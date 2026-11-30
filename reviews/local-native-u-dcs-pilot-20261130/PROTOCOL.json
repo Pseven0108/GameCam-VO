@@ -1,0 +1,123 @@
+{
+  "windows": [
+    {
+      "environment": "Day",
+      "window": "train_004_01658-01721",
+      "rgb_start": 1658,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/data/train_004_01658-01721",
+      "cache": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/cache/train_004_01658-01721"
+    },
+    {
+      "environment": "Night",
+      "window": "train_010_00245-00308",
+      "rgb_start": 245,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_010_00245-00308",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_010_00245-00308"
+    },
+    {
+      "environment": "Rain",
+      "window": "train_031_00042-00105",
+      "rgb_start": 42,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_031_00042-00105",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_031_00042-00105"
+    },
+    {
+      "environment": "Snow",
+      "window": "train_034_00956-01019",
+      "rgb_start": 956,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_034_00956-01019",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_034_00956-01019"
+    }
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "frames": 64,
+  "tracking_hw": [
+    360,
+    640
+  ],
+  "stride": 1,
+  "buffer": 96,
+  "gamma_depth": 0.01,
+  "A5": false,
+  "units": "VIPER game units; not asserted metres",
+  "aggregation": "Per-window mean of three paired percent changes, then equal-weight mean over four windows; also absolute per-seed/per-window metrics",
+  "study": "BOUNDED_DCS_NATIVE_U",
+  "date": "2026-11-30",
+  "arms": [
+    "BASE_U_1",
+    "BASE_U_2",
+    "DCS_U",
+    "UNIFORM_U"
+  ],
+  "max_tracking_runs": 48,
+  "dcs": {
+    "scale_BA_pixels": 1.0,
+    "Phi": 1.0,
+    "factor_floor": 0.1,
+    "changed_tolerance": 1e-06,
+    "coverage_gate": 0.001,
+    "min_windows": 3
+  },
+  "mass_relative_tolerance": 2e-06,
+  "pair_order": "Rotate four arms by (seed_index+window_index)%4",
+  "schedule": "All16 seed43; GT-free intervention gate; remaining32 only if passed",
+  "scoring": "Only after queue closure; global full64 Sim3,SE3,RPE1/15/60",
+  "remote_connections": 0,
+  "approved_adapter": {
+    "stage": "FRONTEND_MAIN_LOOP_LOCAL_BA after native initialization only",
+    "owning_source": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/upstream/DROID-W",
+    "owner_files": [
+      "src/depth_video.py",
+      "src/lib/droid_kernels.cu"
+    ],
+    "residual": "r = native target coordinate minus projection from current native poses, disparities and intrinsics, in the native 45x80 BA grid. Recompute before every controlled backend call. Use raw coordinate residual, without whitening by learned network confidence or native U.",
+    "projection_contract": "Match the frozen CUDA projection, homogeneous-disparity convention, self-edge special transform and Z>=0.25 gate. Do not silently substitute the Python reproject validity mask, which has additional tests.",
+    "fixed_residual_scale_BA_pixels": 1.0,
+    "full_resolution_pixel_equivalent": 8.0,
+    "Phi": 1.0,
+    "normalized_squared_residual": "q=(r_x*r_x+r_y*r_y)/(1.0 BA pixel)^2",
+    "DCS_scale": "s=min(1,2/(1+q))",
+    "applied_information_factor": "a=max(0.1,s*s)",
+    "factor_lower_bound": 0.1,
+    "examples": "Residual norm <=1 BA pixel gives a=1; norm=2 gives a=0.16; larger outliers eventually reach the 0.1 floor.",
+    "parameter_status": "Predeclared engineering starting values, not calibrated noise statistics. Same values in all four windows; no per-window tuning or post-GT adjustment.",
+    "application": "Multiply both x/y components of original network weight by a once. The native solver then multiplies by its own current UBA factor. Do not multiply UBA into network weight again.",
+    "invalid_geometry": "Use neutral a=1 where the native projection has zero geometric information. Any unexpected nonfinite state or coordinate closes the queue and preserves evidence.",
+    "update_granularity": "Freeze a within each existing backend call and recompute at the next call. Preserve native internal iteration counts; no extra BA calls and no splitting native calls to simulate inner-loop IRLS.",
+    "native_U": "Retain FiT3D, native bilinear recovery, affine initialization, U formula, native online U update and regularization. In the current CUDA source, the feature-consistency U update does not directly take network weight. U can change indirectly through changed poses and disparities.",
+    "protected": [
+      "RGB, timestamps and intrinsics",
+      "tracking resolution and frame stride",
+      "Metric3D depth cache and FiT3D feature cache",
+      "DROID matching targets and recurrent network",
+      "native U formula, affine head and optimizer configuration",
+      "depth-prior gamma and all native BA iteration counts",
+      "native CUDA extension and shared environments"
+    ],
+    "excluded_stages": [
+      "INITIALIZATION",
+      "INITIALIZATION_SECOND_STAGE",
+      "FINAL_GLOBAL_BA",
+      "TRAJECTORY_FILLER"
+    ],
+    "final_BA": "Keep the frozen original 7+12 final BA path and native filler settings in every arm."
+  },
+  "development_gate": {
+    "all_48_complete": true,
+    "paired_equal_window_ATE_improvement_vs_BASE_U_1_at_least_percent": 3,
+    "qualified_windows_at_least": 3,
+    "qualified_window": "DCS improves mean paired ATE against both baseline repetitions, and beats both baselines in at least 2 of 3 seeds.",
+    "RPE15_translation_equal_window_deterioration_vs_BASE_U_1_at_most_percent": 5,
+    "spatial_selectivity_additional_requirement": "DCS equal-window paired ATE must also improve versus UNIFORM_U; otherwise do not attribute any baseline benefit to spatial selection.",
+    "interpretation": "Development screening only; baseline repetitions are descriptive, not a significance test. Passing the gate does not authorize the next stage."
+  },
+  "failure_policy": "Stop queue on OOM, initialization failure, nonfinite states, identity mismatch, wrong projection geometry or wrong-stage injection. Retain all completed and failed conditions; no automatic scientific reruns."
+}

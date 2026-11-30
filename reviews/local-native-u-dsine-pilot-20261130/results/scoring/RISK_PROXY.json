@@ -1,0 +1,150 @@
+{
+  "status": "COMPLETE",
+  "rows": [
+    {
+      "environment": "Day",
+      "visits": 638011,
+      "proxy_bad_visits": 99769,
+      "proxy_bad_fraction": 0.15637504682521147,
+      "scores": {
+        "normal_angle": {
+          "AUROC": 0.3178839922402668,
+          "spearman_with_proxy": -0.27954941732788907,
+          "distinct_score": true
+        },
+        "normal_risk": {
+          "AUROC": 0.42098480484557427,
+          "spearman_with_proxy": -0.17413116038420423,
+          "distinct_score": true
+        },
+        "native_U_risk": {
+          "AUROC": 0.7162791082254217,
+          "spearman_with_proxy": 0.41743014802572787,
+          "distinct_score": true
+        },
+        "combined_risk": {
+          "AUROC": 0.6922343267515982,
+          "spearman_with_proxy": 0.32083996157256195,
+          "distinct_score": true
+        }
+      }
+    },
+    {
+      "environment": "Night",
+      "visits": 1994684,
+      "proxy_bad_visits": 394633,
+      "proxy_bad_fraction": 0.19784236500618643,
+      "scores": {
+        "normal_angle": {
+          "AUROC": 0.5152714674720307,
+          "spearman_with_proxy": -0.04580601016614232,
+          "distinct_score": true
+        },
+        "normal_risk": {
+          "AUROC": 0.4613869614132657,
+          "spearman_with_proxy": -0.13086384672485663,
+          "distinct_score": true
+        },
+        "native_U_risk": {
+          "AUROC": 0.49932486691340366,
+          "spearman_with_proxy": -0.010949512563869107,
+          "distinct_score": true
+        },
+        "combined_risk": {
+          "AUROC": 0.46101230189734127,
+          "spearman_with_proxy": -0.13119544954864196,
+          "distinct_score": true
+        }
+      }
+    },
+    {
+      "environment": "Rain",
+      "visits": 689976,
+      "proxy_bad_visits": 167843,
+      "proxy_bad_fraction": 0.2432591858267534,
+      "scores": {
+        "normal_angle": {
+          "AUROC": 0.37359948373764396,
+          "spearman_with_proxy": -0.2527608822519154,
+          "distinct_score": true
+        },
+        "normal_risk": {
+          "AUROC": 0.4368982588154595,
+          "spearman_with_proxy": -0.12466258911642933,
+          "distinct_score": true
+        },
+        "native_U_risk": {
+          "AUROC": 0.5045269627209371,
+          "spearman_with_proxy": 0.04857239933807249,
+          "distinct_score": true
+        },
+        "combined_risk": {
+          "AUROC": 0.44148823159780726,
+          "spearman_with_proxy": -0.11005624313860508,
+          "distinct_score": true
+        }
+      }
+    },
+    {
+      "environment": "Snow",
+      "visits": 292130,
+      "proxy_bad_visits": 14094,
+      "proxy_bad_fraction": 0.04824564406257488,
+      "scores": {
+        "normal_angle": {
+          "AUROC": 0.44734348959424425,
+          "spearman_with_proxy": -0.22639912595324718,
+          "distinct_score": true
+        },
+        "normal_risk": {
+          "AUROC": 0.4579596205834489,
+          "spearman_with_proxy": -0.13589226084810377,
+          "distinct_score": true
+        },
+        "native_U_risk": {
+          "AUROC": 0.6547364543100812,
+          "spearman_with_proxy": 0.34245811718019586,
+          "distinct_score": true
+        },
+        "combined_risk": {
+          "AUROC": 0.6426764707624855,
+          "spearman_with_proxy": 0.28453236636083323,
+          "distinct_score": true
+        }
+      }
+    },
+    {
+      "environment": "POOLED_DESCRIPTIVE",
+      "visits": 3614801,
+      "proxy_bad_visits": 676339,
+      "proxy_bad_fraction": 0.1871026925133638,
+      "scores": {
+        "normal_angle": {
+          "AUROC": 0.4459736808973812,
+          "spearman_with_proxy": -0.18757154381349003,
+          "distinct_score": true
+        },
+        "normal_risk": {
+          "AUROC": 0.45021824846761965,
+          "spearman_with_proxy": -0.15880059163492397,
+          "distinct_score": true
+        },
+        "native_U_risk": {
+          "AUROC": 0.5184294506909332,
+          "spearman_with_proxy": 0.04201695497822962,
+          "distinct_score": true
+        },
+        "combined_risk": {
+          "AUROC": 0.47522068468840917,
+          "spearman_with_proxy": -0.08964052235259655,
+          "distinct_score": true
+        }
+      }
+    }
+  ],
+  "label": "sqrt Sampson epipolar distance under GT camera poses >1 native BA pixel (=8 tracking RGB pixels)",
+  "source": "Only first/selected BASE_U_1 BA-entry snapshots; common normal-eligible positive-mass visits",
+  "limitation": "Proxy for camera-rigid correspondence violation. No dense correspondence/depth labels, motion ground truth or probability calibration. Repeated visits are not independent samples. Pooled values descriptive.",
+  "tuning": false,
+  "remote_connections": 0
+}

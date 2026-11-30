@@ -1,0 +1,113 @@
+{
+  "windows": [
+    {
+      "environment": "Day",
+      "window": "train_004_01658-01721",
+      "rgb_start": 1658,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/data/train_004_01658-01721",
+      "cache": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/cache/train_004_01658-01721"
+    },
+    {
+      "environment": "Night",
+      "window": "train_010_00245-00308",
+      "rgb_start": 245,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_010_00245-00308",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_010_00245-00308"
+    },
+    {
+      "environment": "Rain",
+      "window": "train_031_00042-00105",
+      "rgb_start": 42,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_031_00042-00105",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_031_00042-00105"
+    },
+    {
+      "environment": "Snow",
+      "window": "train_034_00956-01019",
+      "rgb_start": 956,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_034_00956-01019",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_034_00956-01019"
+    }
+  ],
+  "frames": 64,
+  "tracking_hw": [
+    360,
+    640
+  ],
+  "stride": 1,
+  "buffer": 96,
+  "gamma_depth": 0.01,
+  "A5": false,
+  "units": "VIPER game units; not asserted metres",
+  "study": "NATIVE_U_DSINE_NORMAL_CONSISTENCY",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "seeds": [
+    43
+  ],
+  "arms": [
+    "BASE_U_1",
+    "BASE_U_2",
+    "NORMAL_U",
+    "UNIFORM_U"
+  ],
+  "max_tracking_runs": 16,
+  "remote_connections": 0,
+  "stage": "FRONTEND_MAIN_LOOP_LOCAL_BA after initialization; no extra or split BA calls",
+  "excluded_stages": [
+    "INITIALIZATION",
+    "INITIALIZATION_SECOND_STAGE",
+    "FINAL_GLOBAL_BA",
+    "TRAJECTORY_FILLER"
+  ],
+  "final_BA": "Original 7+12 final BA, native filler, final BA metric depth regularization disabled equally",
+  "aggregation": "Four equally weighted window-specific paired percent changes; also report absolute scores",
+  "dsine": {
+    "official_repo": "https://github.com/baegwangbin/DSINE",
+    "checkpoint": "exp001_cvpr2024/dsine.pt",
+    "architecture": "v02",
+    "precision": "FP32",
+    "batch": 1,
+    "input_hw": [
+      360,
+      640
+    ],
+    "normal_updates": 5,
+    "preprocessing": "Same OpenCV RGB tracking resize; official zero padding and ImageNet normalization; actual K copy",
+    "signal": "angle(R_source_to_target * normal_source(p), normal_target(native_matching_target(p)))",
+    "sampling": "Source native BA centers [::8,::8]; target full-resolution float normals sampled bilinearly at 8*BA target",
+    "no_absolute_dot_product": true,
+    "smooth_max_degrees": 20.0,
+    "smooth_neighborhood": 3,
+    "angle_start_degrees": 10.0,
+    "angle_end_degrees": 30.0,
+    "factor_floor": 0.5,
+    "factor": "1 - 0.5 * clip((angle_deg - 10)/20,0,1)",
+    "normal_invalid": "Out of bounds, nonfinite/zero normals, boundary neighborhoods or self edges: factor=1",
+    "causality": "Per-frame RGB only; runtime cache access limited to timestamps <= current input index",
+    "native_U": "Original FiT3D, affine head, U formula and online update retained; UBA only once inside native solver",
+    "apply": "Multiply both network weight components once at existing BA call; hold factor fixed within call",
+    "uniform": "Per-source-frame constant matching sum(network_weight * current native UBA * native Z validity * normal_factor)",
+    "mass_relative_tolerance": 2e-06,
+    "changed_tolerance": 1e-06,
+    "coverage_gate": 0.001,
+    "min_windows": 3
+  },
+  "development_gate": {
+    "all_16_complete": true,
+    "ATE_improvement_vs_each_baseline_percent": 3.0,
+    "windows_beating_both_baselines": 3,
+    "overall_ATE_better_than_uniform": true,
+    "RPE15_translation_deterioration_max_percent": 5.0,
+    "RPE15_rotation_deterioration_max_percent": 5.0,
+    "no_new_failures": true,
+    "interpretation": "Single-seed development screening; seeds44/45 require another decision"
+  },
+  "failure_policy": "First OOM/nonfinite/wrong-stage/input drift/initialization failure stops queue; preserve all evidence; no scientific retries",
+  "scoring": "GT values accessed only after all16 finish or queue stops; complete64 global Sim3 once, SE3, same-scale RPE1/15/60, raw path ratio",
+  "authorization": "User approved this exact proposed first stage: ok执行实验. No second-stage runs, training or remote access."
+}

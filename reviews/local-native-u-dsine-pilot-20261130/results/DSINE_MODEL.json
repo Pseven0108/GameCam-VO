@@ -1,0 +1,25 @@
+{
+  "status": "STRICT_CHECKPOINT_LOADED",
+  "args": {
+    "NNET_encoder_B": 5,
+    "NNET_decoder_NF": 2048,
+    "NNET_decoder_BN": false,
+    "NNET_decoder_down": 8,
+    "NNET_learned_upsampling": true,
+    "NNET_output_dim": 3,
+    "NNET_feature_dim": 64,
+    "NNET_hidden_dim": 64,
+    "NRN_prop_ps": 5,
+    "NRN_num_iter_train": 5,
+    "NRN_num_iter_test": 5,
+    "NRN_ray_relu": true
+  },
+  "source_sha": "629472c66ea9ec83bab6ba7c957ad7d983bb9c91063a54ad74ff5b8229cbf22f",
+  "empty_encoder_init_then_full_strict_load": true,
+  "training": false,
+  "autocast": false,
+  "TF32": false,
+  "torch": "2.7.1+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5060"
+}

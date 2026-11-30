@@ -1,0 +1,75 @@
+{
+  "status": "ASSET_NETWORK_PROBE_ONLY",
+  "origin": "https://dl.fbaipublicfiles.com/dinov3/dinov3_vits16/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+  "probes": [
+    {
+      "name": "official_origin_proxy",
+      "method": "HEAD",
+      "direct": false,
+      "error_type": "SSLError",
+      "seconds": 0.734
+    },
+    {
+      "name": "official_origin_direct",
+      "method": "HEAD",
+      "direct": true,
+      "error_type": "SSLError",
+      "seconds": 5.76
+    },
+    {
+      "name": "official_hf_metadata",
+      "method": "GET",
+      "direct": false,
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "bytes": null,
+      "gated": "manual",
+      "revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+      "files": [
+        ".gitattributes",
+        "LICENSE.md",
+        "README.md",
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json"
+      ],
+      "seconds": 1.84
+    },
+    {
+      "name": "google_dns",
+      "method": "GET",
+      "direct": false,
+      "error_type": "SSLError",
+      "seconds": 4.607
+    },
+    {
+      "name": "cloudflare_dns",
+      "method": "GET",
+      "direct": false,
+      "status": 200,
+      "content_type": "application/dns-json",
+      "bytes": "531",
+      "answers": [
+        "3.165.39.34",
+        "3.165.39.72",
+        "3.165.39.64",
+        "3.165.39.18"
+      ],
+      "seconds": 1.642
+    }
+  ],
+  "existing_hf_token_available": true,
+  "proxy_endpoints": {
+    "HTTPS_PROXY": {
+      "host": "127.0.0.1",
+      "port": 7897
+    },
+    "HTTP_PROXY": {
+      "host": "127.0.0.1",
+      "port": 7897
+    }
+  },
+  "model_loaded": false,
+  "CUDA_initialized": false,
+  "remote_connections": 0
+}

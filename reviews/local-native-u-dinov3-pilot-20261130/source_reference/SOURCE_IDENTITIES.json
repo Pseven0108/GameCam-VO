@@ -1,0 +1,80 @@
+{
+  "dinov3": {
+    "status": "IDENTITY_VERIFIED",
+    "repository": "https://github.com/facebookresearch/dinov3",
+    "commit": "6876159a11b4df116f30f667f8c9888617df0751",
+    "source": "Public NYU VisionX redistribution of original Meta checkpoint",
+    "redistribution_repository": "nyu-visionx/RAEv2-models",
+    "revision": "9770b7b980fa1875c8e6d65f226c615c0ce908a8",
+    "checkpoint": "D:\\aaa\\GameCam-VO-U-DINOV3-PILOT-20261130\\weights\\dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "bytes": 86531063,
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "identity_basis": "Redistributor LFS full hash; official filename hash prefix; matching full hash reported by approved downloader in official issue 63 (not an official Meta full-hash attestation)",
+    "license_file": "weights/DINOV3_LICENSE.md",
+    "license_sha256": "70caeefb829f11a21cd8fe524e8c3e9efeaeb8ec6e9326810878b9104f4255fc",
+    "use": "Local scientific research; original license retained; weights excluded from publication",
+    "downloaded_utc": "2026-11-30T07:03:53.792729+00:00",
+    "remote_connections": 0
+  },
+  "DROID_W_exported_source_tree": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\upstream\\DROID-W",
+  "DROID_W_identity": "Per-file INPUT_LOCK hashes; no inferred Git HEAD",
+  "native_extension": {
+    "status": "PASS",
+    "torch": "2.7.1+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060",
+    "extension_path": "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/droid_backends.cpython-310-x86_64-linux-gnu.so",
+    "extension_sha256": "de87a5bc8167634b0aa0986fac02782ebcaa5a9a0793ed388562168bfddfe1fc",
+    "source_file": "/mnt/d/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/upstream/DROID-W/src/depth_video.py",
+    "native_BA_calls": 0,
+    "tracking_runs": 0,
+    "records": [
+      {
+        "arm": "BASE_U_1",
+        "coarse_shape": [
+          25,
+          45,
+          384
+        ],
+        "restored_shape": [
+          384,
+          45,
+          80
+        ],
+        "native_U_finite": true
+      },
+      {
+        "arm": "BASE_U_2",
+        "coarse_shape": [
+          25,
+          45,
+          384
+        ],
+        "restored_shape": [
+          384,
+          45,
+          80
+        ],
+        "native_U_finite": true
+      },
+      {
+        "arm": "DINOV3_U",
+        "coarse_shape": [
+          22,
+          40,
+          384
+        ],
+        "restored_shape": [
+          384,
+          45,
+          80
+        ],
+        "native_U_finite": true
+      }
+    ],
+    "same_seed_affine_exact": true,
+    "filler_use_dino_features": false,
+    "GT_deserialized": false
+  },
+  "native_extension_rebuilt": false
+}

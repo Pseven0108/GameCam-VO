@@ -1,0 +1,95 @@
+{
+  "windows": [
+    {
+      "environment": "Day",
+      "window": "train_004_01658-01721",
+      "rgb_start": 1658,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/data/train_004_01658-01721",
+      "cache": "D:/aaa/GameCam-VO-DROID-SPLAT-CANDIDATE/candidate/cache/train_004_01658-01721"
+    },
+    {
+      "environment": "Night",
+      "window": "train_010_00245-00308",
+      "rgb_start": 245,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_010_00245-00308",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_010_00245-00308"
+    },
+    {
+      "environment": "Rain",
+      "window": "train_031_00042-00105",
+      "rgb_start": 42,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_031_00042-00105",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_031_00042-00105"
+    },
+    {
+      "environment": "Snow",
+      "window": "train_034_00956-01019",
+      "rgb_start": 956,
+      "frames": 64,
+      "data": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/data/train_034_00956-01019",
+      "cache": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/candidate/cache/train_034_00956-01019"
+    }
+  ],
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "frames": 64,
+  "tracking_hw": [
+    360,
+    640
+  ],
+  "stride": 1,
+  "buffer": 96,
+  "gamma_depth": 0.01,
+  "A5": false,
+  "units": "VIPER game units; not asserted metres",
+  "aggregation": "Per-window mean of three paired percent changes, then equal-weight mean over four windows; also absolute per-seed/per-window metrics",
+  "study": "DINOV3_FEATURE_SOURCE_NATIVE_U",
+  "date": "2026-11-30",
+  "authorization": "User approved local DINOv3 native-U pilot",
+  "arms": [
+    "BASE_U_1",
+    "BASE_U_2",
+    "DINOV3_U"
+  ],
+  "max_tracking_runs": 36,
+  "dinov3": {
+    "commit": "6876159a11b4df116f30f667f8c9888617df0751",
+    "checkpoint": "weights/dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+    "sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+    "input_hw": [
+      352,
+      640
+    ],
+    "coarse_hwc": [
+      22,
+      40,
+      384
+    ],
+    "precision": "FP32 parameters/input/output; retain official internal dtype behavior",
+    "autocast": false,
+    "batch": 1,
+    "patch_tokens": "x_norm_patchtokens",
+    "storage_tokens": 4
+  },
+  "schedule": "Seed43 all12; GT-free engineering gate; seeds44/45 remaining24",
+  "pair_order": "Rotate three arms by (seed_index+window_index)%3",
+  "scoring": "After queue closure only; frozen full64 global Sim3, SE3, RPE1/15/60",
+  "development_gate": {
+    "all_36_complete": true,
+    "primary_equal_window_mean_ATE_improvement_at_least_percent": 3,
+    "qualified_windows_at_least": 3,
+    "qualified_window": "Candidate improves mean paired ATE against both baseline repetitions, and improves against both in at least 2 of the 3 seeds.",
+    "primary_RPE15_translation_deterioration_at_most_percent": 5,
+    "interpretation": "Development screening only; repeating the baseline does not establish statistical significance.",
+    "no_automatic_next_stage": true
+  },
+  "failure_policy": "Stop GPU queue on first OOM, nonfinite output, initialization failure, asset identity failure, wrong geometry or cache bypass. Preserve evidence; no automatic retries or protocol changes.",
+  "remote_connections": 0,
+  "claim_limit": "Feature source, patch geometry, pretraining and feature numerical statistics differ jointly. The pilot cannot isolate a specific DINOv3 component or prove calibrated dynamic probability."
+}

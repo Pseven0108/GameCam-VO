@@ -1,0 +1,169 @@
+{
+  "status": "PROPOSAL_PENDING_USER_REVIEW",
+  "date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "mainline": "VIPER dynamic uncertainty",
+  "decision": "Stop further SENTRY-style trusted-history work; next candidate in the previously proposed order is DINOv3 ViT-S/16 for the native-U feature source.",
+  "work_done_this_turn": [
+    "Read completed LEAP, AnyUp and SENTRY reports",
+    "Recovered candidate order from this chat",
+    "Verified native DROID-W DINOv3 cache branch and feature geometry",
+    "Verified DINOv3 paper, official small-model architecture and weight access instructions"
+  ],
+  "experiments_started_this_turn": 0,
+  "model_downloads_this_turn": 0,
+  "remote_instance_connections": 0,
+  "candidate": {
+    "name": "dinov3_vits16",
+    "official_paper": "https://arxiv.org/abs/2508.10104",
+    "official_repository": "https://github.com/facebookresearch/dinov3",
+    "official_architecture_source": "https://github.com/facebookresearch/dinov3/blob/main/dinov3/hub/backbones.py",
+    "parameters_approx_million": 21,
+    "feature_channels": 384,
+    "patch_stride": 16,
+    "weight_identity": "Official LVD-1689M ViT-S/16 distilled; exact repository commit, asset path and full SHA-256 must be locked before any model execution.",
+    "weight_access": "Official README requires approved access. Existing authorized assets have not yet been established; this is an execution admission check.",
+    "training": "Frozen backbone; retain native online U affine optimization only.",
+    "hypothesis": "Replacing the features used by native U may improve its useful spatial discrimination and downstream trajectories. This is a feature-source pilot, not a new uncertainty probability model."
+  },
+  "interface": {
+    "owning_source": "D:/aaa/GameCam-VO-DEPTH-CROSS-WINDOW-20261129/upstream/DROID-W",
+    "owner_files": [
+      "src/utils/mono_priors/img_feature_extractors.py",
+      "src/depth_video.py"
+    ],
+    "native_rgb_hw": [
+      360,
+      640
+    ],
+    "native_source_preprocess": "ImageNet normalization and bilinear resize to floor(H/stride)*stride, floor(W/stride)*stride.",
+    "baseline_feature_input_hw": [
+      350,
+      630
+    ],
+    "baseline_coarse_hwc": [
+      25,
+      45,
+      384
+    ],
+    "candidate_feature_input_hw": [
+      352,
+      640
+    ],
+    "candidate_coarse_hwc": [
+      22,
+      40,
+      384
+    ],
+    "candidate_output": "Official normalized patch tokens only; remove class/storage tokens.",
+    "restore": "Native bilinear recovery to 360x640, then existing slice [3::8,3::8] to 384x45x80.",
+    "precision": "Load candidate backbone float32; disable autocast for the initial admission; record actual internal/output dtypes. Baseline uses its frozen existing cache and precision.",
+    "initial_head": "Same numeric native random affine initialization for the same seed; never transfer an already optimized FiT3D head to the candidate.",
+    "change_scope": "All native U feature insertions use the selected feature cache. Native U formula and online update stay active; final BA and filler follow the frozen native configuration.",
+    "protected": [
+      "RGB and timestamps",
+      "intrinsics and tracking resolution",
+      "Metric3D depth cache",
+      "DROID matching network and targets",
+      "native BA CUDA extension",
+      "gamma_depth and original local/final BA iteration counts"
+    ],
+    "interpretation_limit": "Feature source, patch geometry, pretraining and feature numerical statistics differ jointly. The pilot cannot isolate a specific DINOv3 component or prove calibrated dynamic probability."
+  },
+  "proposed_runs": {
+    "environment": "Local CPU and RTX 5060 only; cached feature extraction followed by separate DROID processes.",
+    "windows": [
+      {
+        "name": "Day004",
+        "sequence": "train_004",
+        "rgb_first": 1658,
+        "rgb_last": 1721
+      },
+      {
+        "name": "Night010",
+        "sequence": "train_010",
+        "rgb_first": 245,
+        "rgb_last": 308
+      },
+      {
+        "name": "Rain031",
+        "sequence": "train_031",
+        "rgb_first": 42,
+        "rgb_last": 105
+      },
+      {
+        "name": "Snow034",
+        "sequence": "train_034",
+        "rgb_first": 956,
+        "rgb_last": 1019
+      }
+    ],
+    "frames_per_window": 64,
+    "seeds": [
+      43,
+      44,
+      45
+    ],
+    "arms": [
+      {
+        "name": "BASE_U_1",
+        "role": "Native FiT3D plus native U, primary paired control"
+      },
+      {
+        "name": "BASE_U_2",
+        "role": "Exact same configuration and same seed as BASE_U_1, separate process, to observe repeat variability"
+      },
+      {
+        "name": "DINOV3_U",
+        "role": "DINOv3 ViT-S/16 features plus native U"
+      }
+    ],
+    "max_trajectory_runs": 36,
+    "initial_seed43_runs": 12,
+    "conditional_remaining_runs": 24,
+    "baseline_repetitions": "A repeat estimates same-seed execution variability, not an additional independent scene.",
+    "data_role": "Previously observed development windows; no holdout or generalization claim."
+  },
+  "admission_and_stop": {
+    "before_model": "Verify original protected asset hashes, official model identity and weight access, current local device/free VRAM/processes and environment packages.",
+    "cpu_checks": [
+      "Baseline cache passthrough equivalence",
+      "Coarse and restored tensor shapes and coordinates",
+      "Patch token selection and normalization",
+      "Initial head identity and RNG behavior",
+      "Frozen evaluation and input identity"
+    ],
+    "model_smoke": "One real frame, batch size 1, no training; check finite output, real feature geometry, peak memory and elapsed time; then a bounded native integration smoke.",
+    "engineering_batch": "Complete the predeclared 12 seed43 runs before GT-based performance decisions; verify that the candidate features are written to the actual native-U input buffer and used by its native update.",
+    "changed_signal": "Report feature differences, U distribution and UBA saturation at shared initial heads and matched frame timestamps, then post-optimization distributions; do not call cross-trajectory differences a same-state causal effect.",
+    "failures": "Stop GPU queue on first OOM, nonfinite output, initialization failure, asset identity failure, wrong geometry or cache bypass. Preserve evidence; no automatic retries or protocol changes.",
+    "ineffective_features": "If the first batch shows no effect through native U/UBA, stop at engineering review; do not retune thresholds or add parameters after viewing scores.",
+    "ground_truth": "Read GT only for final offline scoring after the queue has completed or a predeclared stop has closed it."
+  },
+  "evaluation": {
+    "primary": "Full64 Sim3 ATE; one global alignment per trajectory, VIPER coordinate units",
+    "aggregation": "Compute percent changes within window/seed vs BASE_U_1, average seeds within each window and then equal-weight the four windows. Also list all absolute results and ratios of means as a sensitivity check.",
+    "additional": [
+      "SE3 ATE",
+      "RPE translation and rotation at 1/15/60 frames using the same global scale",
+      "Raw path length ratio",
+      "Completion and failure rates",
+      "Feature/U/UBA distributions and saturation",
+      "Initial affine-head identity",
+      "Wall time and peak tensor memory including feature-cache cost"
+    ],
+    "repeat_comparison": "Report BASE_U_1 vs BASE_U_2 and candidate vs each; same-seed repeats are descriptive and not a significance test.",
+    "error_calibration": "No AUROC, calibration or dense true-error claims unless suitable existing VIPER labels pass an independent semantic, geometry and validity audit.",
+    "feedback": "No causal feedback-amplification claim from trajectory or U changes alone."
+  },
+  "proposed_continuation_gate": {
+    "all_36_complete": true,
+    "primary_equal_window_mean_ATE_improvement_at_least_percent": 3,
+    "qualified_windows_at_least": 3,
+    "qualified_window": "Candidate improves mean paired ATE against both baseline repetitions, and improves against both in at least 2 of the 3 seeds.",
+    "primary_RPE15_translation_deterioration_at_most_percent": 5,
+    "interpretation": "Development screening only; repeating the baseline does not establish statistical significance.",
+    "no_automatic_next_stage": true
+  },
+  "approval_context": "The user's earlier instruction was to submit a simple concrete plan for review before a new module experiment. This file is the next proposal and does not mark experiments as authorized or executed."
+}

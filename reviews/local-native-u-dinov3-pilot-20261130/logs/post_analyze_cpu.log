@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\aaa\GameCam-VO-U-DINOV3-PILOT-20261130\analyze_cpu.py", line 110, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "D:\aaa\GameCam-VO-U-DINOV3-PILOT-20261130\analyze_cpu.py", line 28, in main
+    spec=importlib.util.spec_from_file_location('dinov3_frozen_eval',scorer);ref=importlib.util.module_from_spec(spec);spec.loader.exec_module(ref)
+                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "D:\aaa\GameCam-VO-TASK011E-R4\experiments\TASK011E_R4\frozen_metrics\offline_eval.py", line 10, in <module>
+    from fullseq_common import ROOT, atomic_json, sha_file
+ModuleNotFoundError: No module named 'fullseq_common'

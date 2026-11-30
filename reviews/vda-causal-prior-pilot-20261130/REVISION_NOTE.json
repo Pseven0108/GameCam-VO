@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30",
+  "revision": 2,
+  "previous_root": "D:/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130",
+  "previous_outcome": "First Day BASE attempt stopped at first cached depth access before a completed tracking frame. Adapter incorrectly demanded all Metric3D pixels strictly positive; the sealed native depth includes one zero pixel in frame0.",
+  "evidence": "Native DepthVideo maps depth<=0 to zero prior disparity. Original cached first three frames have1,2,4 zeros and no negative/nonfinite values.",
+  "change": "Preserve the native BASE depth tensor exactly and apply strict positivity only to VDA. Continue enforcing finite360x640 outputs in all arms. Add CPU contract check.",
+  "algorithm_parameters_or_weights_changed": false,
+  "original_attempt_preserved": true,
+  "silent_retry": false,
+  "scientific_schedule": "Independent R2 twelve-condition attempt; seed43,four same windows,three same arms. No result-based tuning."
+}

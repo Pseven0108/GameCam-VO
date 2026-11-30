@@ -1,0 +1,151 @@
+{
+  "status": "COMPLETE",
+  "rows": 393,
+  "summary": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "reference_keyframe_pairs": 51,
+      "fixed_common_pixels": 14154,
+      "possible_pixels": 183600,
+      "reference_coverage": 0.07709150326797386,
+      "median_abs_log_ratio_residual": 0.025753649993994248,
+      "log_ratio_RMSE": 0.041352248110816996,
+      "GT_used": false
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "VDA_SINGLE",
+      "reference_keyframe_pairs": 51,
+      "fixed_common_pixels": 14154,
+      "possible_pixels": 183600,
+      "reference_coverage": 0.07709150326797386,
+      "median_abs_log_ratio_residual": 0.031846364181056734,
+      "log_ratio_RMSE": 0.060676021132882584,
+      "GT_used": false
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "VDA_STREAM",
+      "reference_keyframe_pairs": 51,
+      "fixed_common_pixels": 14154,
+      "possible_pixels": 183600,
+      "reference_coverage": 0.07709150326797386,
+      "median_abs_log_ratio_residual": 0.028573822903587814,
+      "log_ratio_RMSE": 0.05946582131056532,
+      "GT_used": false
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "reference_keyframe_pairs": 27,
+      "fixed_common_pixels": 1740,
+      "possible_pixels": 97200,
+      "reference_coverage": 0.017901234567901235,
+      "median_abs_log_ratio_residual": 0.0232434793495792,
+      "log_ratio_RMSE": 0.0421179332140916,
+      "GT_used": false
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "VDA_SINGLE",
+      "reference_keyframe_pairs": 27,
+      "fixed_common_pixels": 1740,
+      "possible_pixels": 97200,
+      "reference_coverage": 0.017901234567901235,
+      "median_abs_log_ratio_residual": 0.034407766644538665,
+      "log_ratio_RMSE": 0.05962216041230163,
+      "GT_used": false
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "VDA_STREAM",
+      "reference_keyframe_pairs": 27,
+      "fixed_common_pixels": 1740,
+      "possible_pixels": 97200,
+      "reference_coverage": 0.017901234567901235,
+      "median_abs_log_ratio_residual": 0.033377049728978384,
+      "log_ratio_RMSE": 0.04826352357508777,
+      "GT_used": false
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "reference_keyframe_pairs": 34,
+      "fixed_common_pixels": 11218,
+      "possible_pixels": 122400,
+      "reference_coverage": 0.09165032679738562,
+      "median_abs_log_ratio_residual": 0.01797126085830405,
+      "log_ratio_RMSE": 0.047001838113906125,
+      "GT_used": false
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "VDA_SINGLE",
+      "reference_keyframe_pairs": 34,
+      "fixed_common_pixels": 11218,
+      "possible_pixels": 122400,
+      "reference_coverage": 0.09165032679738562,
+      "median_abs_log_ratio_residual": 0.04025873146450182,
+      "log_ratio_RMSE": 0.07018935163352495,
+      "GT_used": false
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "VDA_STREAM",
+      "reference_keyframe_pairs": 34,
+      "fixed_common_pixels": 11218,
+      "possible_pixels": 122400,
+      "reference_coverage": 0.09165032679738562,
+      "median_abs_log_ratio_residual": 0.03474979590052732,
+      "log_ratio_RMSE": 0.06177790455139789,
+      "GT_used": false
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "reference_keyframe_pairs": 19,
+      "fixed_common_pixels": 14698,
+      "possible_pixels": 68400,
+      "reference_coverage": 0.2148830409356725,
+      "median_abs_log_ratio_residual": 0.016430000010067863,
+      "log_ratio_RMSE": 0.06016394675907741,
+      "GT_used": false
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "VDA_SINGLE",
+      "reference_keyframe_pairs": 19,
+      "fixed_common_pixels": 14698,
+      "possible_pixels": 68400,
+      "reference_coverage": 0.2148830409356725,
+      "median_abs_log_ratio_residual": 0.03198381143077855,
+      "log_ratio_RMSE": 0.0627762232430139,
+      "GT_used": false
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "VDA_STREAM",
+      "reference_keyframe_pairs": 19,
+      "fixed_common_pixels": 14698,
+      "possible_pixels": 68400,
+      "reference_coverage": 0.2148830409356725,
+      "median_abs_log_ratio_residual": 0.030705546864414568,
+      "log_ratio_RMSE": 0.08448432266869074,
+      "GT_used": false
+    }
+  ],
+  "interpretation": "Identical BASE-derived correspondences and common valid pixels across all methods. Residual compares prior/map log depth ratios along reference warps. Internal,offline,reference-dependent diagnostic;not pixel-depth GT,static ground truth,online availability,or trajectory accuracy. No gate or model selection uses this proxy."
+}

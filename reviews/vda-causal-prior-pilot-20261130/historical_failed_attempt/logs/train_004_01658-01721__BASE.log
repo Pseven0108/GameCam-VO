@@ -1,0 +1,37 @@
+INFO: 0 images got!
+nt call last):
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 176, in <module>
+    try:main()
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 140, in main
+    torch.cuda.reset_peak_memory_stats();started=time.perf_counter();tracker.run(stream);torch.cuda.synchronize()
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/tracker.py", line 67, in run
+    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic)   # only pre-compute dino features, ...
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 132, in track
+    result=original_track(filter_object,index,*values,**kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/motion_filter.py", line 72, in track
+    mono_depth = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']["enable"]))
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 81, in depth
+    if value.shape!=(360,640) or not np.isfinite(value).all() or (value<=0).any():raise RuntimeError('Invalid depth output')
+RuntimeError: Invalid depth output
+Traceback (most recent call last):
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 176, in <module>
+    try:main()
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 140, in main
+    torch.cuda.reset_peak_memory_stats();started=time.perf_counter();tracker.run(stream);torch.cuda.synchronize()
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/tracker.py", line 67, in run
+    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic)   # only pre-compute dino features, ...
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 132, in track
+    result=original_track(filter_object,index,*values,**kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/lsuser/.local/share/gamecam-vo/envs/droid-w/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/mnt/d/aaa/GameCam-VO-MODULE-SWEEP-20261128/upstream/DROID-W/src/motion_filter.py", line 72, in track
+    mono_depth = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']["enable"]))
+  File "/mnt/d/aaa/GameCam-VO-VDA-CAUSAL-PILOT-20261130/run_native.py", line 81, in depth
+    if value.shape!=(360,640) or not np.isfinite(value).all() or (value<=0).any():raise RuntimeError('Invalid depth output')
+RuntimeError: Invalid depth output

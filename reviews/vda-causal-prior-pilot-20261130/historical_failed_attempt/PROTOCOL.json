@@ -1,0 +1,186 @@
+{
+  "study": "OFFICIAL_METRIC_VDA_SINGLE_VS_CAUSAL_12_RUN_PILOT",
+  "date": "2026-11-30",
+  "authorization": "User approved the proposed four-window,three-arm,seed43 experiment: ok开始实验.",
+  "windows": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "data": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\data\\train_004_01658-01721",
+      "common_cache": "D:\\aaa\\GameCam-VO-DROID-SPLAT-CANDIDATE\\candidate\\cache\\train_004_01658-01721",
+      "runtime": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\scripts\\runtime_local.py",
+      "existing_vda": {
+        "VDA_SINGLE": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\prior_cache\\vda_single",
+        "VDA_STREAM": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\prior_cache\\vda_stream"
+      }
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_010_00245-00308",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_010_00245-00308",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_031_00042-00105",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_031_00042-00105",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "data": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_034_00956-01019",
+      "common_cache": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\cache\\train_034_00956-01019",
+      "runtime": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\scripts\\runtime_local.py"
+    }
+  ],
+  "arms": [
+    "BASE",
+    "VDA_SINGLE",
+    "VDA_STREAM"
+  ],
+  "seed": 43,
+  "schedule": [
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "VDA_SINGLE",
+      "seed": 43
+    },
+    {
+      "window": "train_004_01658-01721",
+      "environment": "Day",
+      "arm": "VDA_STREAM",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "VDA_STREAM",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "VDA_SINGLE",
+      "seed": 43
+    },
+    {
+      "window": "train_010_00245-00308",
+      "environment": "Night",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "BASE",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "VDA_SINGLE",
+      "seed": 43
+    },
+    {
+      "window": "train_031_00042-00105",
+      "environment": "Rain",
+      "arm": "VDA_STREAM",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "VDA_STREAM",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "VDA_SINGLE",
+      "seed": 43
+    },
+    {
+      "window": "train_034_00956-01019",
+      "environment": "Snow",
+      "arm": "BASE",
+      "seed": 43
+    }
+  ],
+  "maximum_tracking_runs": 12,
+  "frames": 64,
+  "stride": 1,
+  "image_hw": [
+    360,
+    640
+  ],
+  "local_buffer": 96,
+  "source_commit": "c3414af6047d06bafc1a6645d09f23247f3b2cdc",
+  "vda_source_revision": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+  "vda_asset": {
+    "repository": "depth-anything/Metric-Video-Depth-Anything-Small",
+    "revision": "273d090f2ce17df50c2872d82c8322c45da5b4dd",
+    "files": [
+      {
+        "file": "metric_video_depth_anything_vits.pth",
+        "bytes": 116444063,
+        "sha256": "3c28432b4e1f0d7bb31cad5151b6313b49457db5aa58d82e85bfb0f8b1311b33",
+        "publisher_sha256": "3c28432b4e1f0d7bb31cad5151b6313b49457db5aa58d82e85bfb0f8b1311b33",
+        "seconds": 7.420773983001709
+      }
+    ]
+  },
+  "vda_weights": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\model_cache\\vda\\metric_video_depth_anything_vits.pth",
+  "sources": {
+    "vda": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\upstream\\Video-Depth-Anything",
+    "native": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\upstream\\DROID-W",
+    "evaluation": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\src\\evaluation.py",
+    "pose_math": "D:\\aaa\\GameCam-VO-FIXED-SHAPE-SCALE-20261129\\scale_math.py",
+    "runner_reference": "D:\\aaa\\GameCam-VO-ONLINE-LOCAL-SCALE-20261130-R3\\run_native.py",
+    "inference_reference": "D:\\aaa\\GameCam-VO-MODULE-SWEEP-20261128\\candidate\\scripts\\infer_vda.py",
+    "native_config": "D:\\aaa\\GameCam-VO-TASK011B\\experiments\\TASK011B\\configs\\frozen_r2.yaml"
+  },
+  "causal_contract": "Reset at each64-frame window start; process every frame in order, including non-keyframes. VDA_SINGLE resets all official cache state on every frame. VDA_STREAM retains the official past state. No frame preceding the window, future image, reverse inference,offline temporal smoothing or GT enters the prior.",
+  "preprocessing": "Official metric-small,vits,features64,out_channels48/96/192/384,input_size518,RGB640x360,official FP16 autocast. Same checkpoint and preprocessing in both VDA arms. Preserve native positive/finite validation; no clipping or invented confidence.",
+  "injection": "Only cached monocular depth input changes, including initialization and tracking. Native U,FiT3D,UBA,graph/iteration settings,Final BA,Filler and depth coefficient0.01 retained. No A5,TTA,new scale correction or solver changes.",
+  "common_engineering": "Local RTX5060 only; Windows prior inference and WSL native tracker run sequentially,not co-resident. Native tracker uses previously successful0.8 PyTorch allocator fraction and buffer96. No extension rebuild,driver/environment install or server experiment operation.",
+  "preflight": {
+    "first_frame_allclose": {
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "prefix_replay_allclose": {
+      "rtol": 0.0001,
+      "atol": 1e-05
+    },
+    "history_effect": "Same final RGB after two different past histories must produce a detectable difference; report it as state-use evidence,not accuracy.",
+    "cache_isolation": "Freshly reset stream must reproduce the original prefix, independent of another completed sequence.",
+    "smoking": "One frame before longer official VDA inference. Run a16-frame preflight with repeat/reset/past-perturbation checks. Every original historical prediction hash remains protected."
+  },
+  "primary": "Online emitted real keyframes on the three-arm common timestamp intersection per window: adjacent-common-KF raw relative translation RMSE,rotation RMSE,SE3/Sim3 ATE. Export pair intervals and counts; warmup poses labelled by actual emission delay. No Final BA/Filler data in online metrics.",
+  "secondary": "Complete64-frame offline Final BA+Filler: Sim3/SE3 ATE,raw RPE1/15/60,path ratio. Fixed-reference reprojected-depth consistency and coverage are diagnostic only,not pixel-depth GT.",
+  "gate": {
+    "stream_beats_single_windows_at_least": 3,
+    "stream_not_worse_than_base_windows_at_least": 3,
+    "maximum_any_window_relative_local_or_sim3_degradation": 0.1,
+    "adverse_comparators": [
+      "BASE",
+      "VDA_SINGLE"
+    ],
+    "completion_regression_allowed": false,
+    "meaning": "Exploratory continuation gate only,not significance or authorization for multi-seed/full-data expansion."
+  },
+  "stop": "First engineering error stops the whole schedule. Record failed/unstarted conditions,do not silently retry,change resolution,buffer,precision,model,drivers or restart services. Preserve all evidence. No multi-seed follow-up in this authorization.",
+  "GT_policy": "Input manifests contain no poses. GT only read by separate CPU analysis after output sealing. No GT-based model/window/parameter selection or depth targets.",
+  "evidence": "Protect original source,weights,data,caches by SHA256. Save all executed adapters,cache receipts,BA call logs,causal outputs,complete/failed receipts and evaluation tables. Public review excludes raw RGB,GT camera files,weights,environments and CUDA binaries.",
+  "source_reference": "https://github.com/DepthAnything/Video-Depth-Anything/tree/4f5ae23172ba60fd7bc11ef671cca678842c7072"
+}

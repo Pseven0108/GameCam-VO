@@ -1,0 +1,65 @@
+{
+  "status": "COMPLETE",
+  "primary": "NEXT_RETAINED_OUTPUT frozen-vector proxy",
+  "diagnostics": [
+    {
+      "environment": "Day",
+      "samples": 40,
+      "direction_samples": 40,
+      "correct_gradient_samples": 40,
+      "correct_gradient_but_harmful_full_step": 3,
+      "beneficial_samples": 37,
+      "harmful_samples": 3,
+      "median_proposed_scale": 0.8000000000045517,
+      "median_vector_optimum": 0.7450767061499561,
+      "vector_optimum_IQR": 0.12291475202670799,
+      "initial_bias_diagnostic_holdout": 39,
+      "calibrated_diagnostic_at_bound_fraction": 0.0
+    },
+    {
+      "environment": "Night",
+      "samples": 16,
+      "direction_samples": 15,
+      "correct_gradient_samples": 3,
+      "correct_gradient_but_harmful_full_step": 1,
+      "beneficial_samples": 2,
+      "harmful_samples": 14,
+      "median_proposed_scale": 0.8000000000000025,
+      "median_vector_optimum": 1.165626027121451,
+      "vector_optimum_IQR": 0.2147789732203904,
+      "initial_bias_diagnostic_holdout": 15,
+      "calibrated_diagnostic_at_bound_fraction": 1.0
+    },
+    {
+      "environment": "Rain",
+      "samples": 23,
+      "direction_samples": 23,
+      "correct_gradient_samples": 16,
+      "correct_gradient_but_harmful_full_step": 7,
+      "beneficial_samples": 9,
+      "harmful_samples": 14,
+      "median_proposed_scale": 0.8000000000000247,
+      "median_vector_optimum": 0.9396688509055464,
+      "vector_optimum_IQR": 0.2720265234751973,
+      "initial_bias_diagnostic_holdout": 22,
+      "calibrated_diagnostic_at_bound_fraction": 1.0
+    },
+    {
+      "environment": "Snow",
+      "samples": 8,
+      "direction_samples": 8,
+      "correct_gradient_samples": 6,
+      "correct_gradient_but_harmful_full_step": 0,
+      "beneficial_samples": 6,
+      "harmful_samples": 2,
+      "median_proposed_scale": 1.0770216633749639,
+      "median_vector_optimum": 1.2274926339034897,
+      "vector_optimum_IQR": 0.01550461208396503,
+      "initial_bias_diagnostic_holdout": 7,
+      "calibrated_diagnostic_at_bound_fraction": 0.8571428571428571
+    }
+  ],
+  "operational_method_changed": false,
+  "selected_eta": null,
+  "new_GPU_or_SLAM_runs": 0
+}

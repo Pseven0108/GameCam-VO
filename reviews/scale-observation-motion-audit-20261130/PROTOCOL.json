@@ -1,0 +1,22 @@
+{
+  "study": "SEALED_SCALE_OBSERVATION_MOTION_GUIDANCE_AUDIT_V1",
+  "date": "2026-11-30",
+  "authorization": "User requested prioritizing whether scale observations correctly guide motion corrections.",
+  "scope": "Local CPU-only audit of the existing BASE seed43 prefix snapshots from four64-frame VIPER windows. No new tracking, inference, training, CUDA calls, model or frozen-result edits.",
+  "sources": "The immutable R3 protocol, BASE observations and native post-frontend pose prefixes. Hashes verified against the original published review manifest and retained-dense-evidence manifest before use. Original Metric3D cached depths provide a secondary same-source comparison.",
+  "primary_cohorts": {
+    "LATEST_SETTLED": "Latest two settled KFs in the pre-BA observation snapshot; select the earliest record for each source/destination pair. One pair is counted once, including hold/unsupported cases.",
+    "NEXT_RETAINED_OUTPUT": "Use ONLY past settled observations to form the proposal. Score the latest actual retained pair in the native BASE post-frontend snapshot of the current input, requiring current input retained and its predecessor equal to the last settled KF. This tests predictive relevance for the next vanilla frontend residual, not an actual counterfactual BA response."
+  },
+  "observation_sources": ["UNIDEPTH", "METRIC3D"],
+  "policies": ["HOLD", "UNI_WINDOW_MEDIAN", "UNI_SHARED", "UNI_TEMP_SOURCE", "UNI_FRAME_RATIO", "METRIC_SHARED", "INITIAL_ORACLE_CONSTANT_DIAGNOSTIC", "UNI_INITIAL_ORACLE_BIAS_DIAGNOSTIC", "GT_NORM_ORACLE_DIAGNOSTIC", "GT_VECTOR_ORACLE_DIAGNOSTIC"],
+  "reused_parameters": "Frozen R3 geometric support, KF admission, Huber state solve, temporal smoothing and correction bounds [0.8,1.25]. Do not tune using this audit.",
+  "vector_target": "v=R_est_i^T(C_est_j-C_est_i), g=R_gt_i^T(C_gt_j-C_gt_i). E(s)=||s*v-g||^2=A*s^2-2*B*s+C, A=v.v,B=v.g,C=g.g. The unconstrained best scalar is B/A; the best allowed scalar is clip(B/A,0.8,1.25). A negative B/A denotes opposed motion that no positive scale can fully correct.",
+  "old_diagnostic_review": "The GT distance ratio ||g||/||v|| ignores direction. Compare it with B/A; do not interpret distance-sign agreement as vector-error improvement.",
+  "identifiability": "A frozen-depth uniform-scale motion proxy can assess information quality and direction. It is not the real UBA response, which changes multiple depths, poses, U and recurrent targets. R3 snapshots lack full BA match targets/Jacobians for exact same-state counterfactual UBA replay.",
+  "unit_offset_diagnostic": "At the first baseline observation window only, compute the GT vector-LS window scalar s0. Fix b=log(s0)-raw_window_log_observation0. Score exp(z_t+b) and constant s0, both bounded, only on later pairs whose source timestamp is after that initial window. This uses initial GT and is explicitly nondeployable; it removes a scene-specific constant bias, not an independently certified physical unit conversion.",
+  "strata": {"angle_degrees": [10,30], "relative_optimum_deadband": 0.02, "motion_norm_epsilon": 0.000001, "small_motion": "Bottom quartile of GT displacement norm within each window/cohort, reported as descriptive sensitivity; never used for online admission.", "low_quality": "Existing mean pixel log-MAD and geometric-support fraction; descriptive quartiles only, no fitted gate."},
+  "statistics": "Per-window sample counts, held/active counts, gradient-direction agreement, full-step benefit fraction, RMSE change, bounded-oracle regret, scale-only repairable SSE fraction, Spearman association. No independence/significance claim from overlapping snapshots; no p-values or confidence intervals.",
+  "GT_policy": "GT is used only for this offline audit. Learned proposals and original state fitting never receive GT. All GT-dependent oracle/calibration policies are labelled DIAGNOSTIC and excluded from claims of an operational method.",
+  "reporting": "Publish all four windows, both cohorts, all policies, angle/low-motion and quality strata, original control results and limitations. Retain original files. Public replay contains only derived A/B/C sufficient statistics and scalar observations, not raw RGB or GT camera files."
+}

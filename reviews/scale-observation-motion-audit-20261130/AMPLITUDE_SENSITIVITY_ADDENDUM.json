@@ -1,0 +1,8 @@
+{
+  "trigger": "The sealed primary vector audit found that a correct gradient direction can still yield a harmful full bounded step, especially in Rain.",
+  "scope": "Additional CPU-only sensitivity of the already exported frozen scalar-action sufficient statistics. No changes to the original policy or native SLAM.",
+  "eta_grid": [0, 0.1, 0.25, 0.5, 1],
+  "formula": "s_eta=exp(eta*log(s_proposed)); evaluate E(s_eta) on exactly the same NEXT_RETAINED_OUTPUT cases.",
+  "policies": ["UNI_SHARED", "UNI_TEMP_SOURCE", "METRIC_SHARED"],
+  "reporting": "Report every eta and every window. Do not select a deployment parameter or claim a new tracking result from this post-hoc diagnostic."
+}

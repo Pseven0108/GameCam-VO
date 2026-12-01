@@ -1,0 +1,23 @@
+{
+  "name": "train_004_01658-01721__M3D_FocalFix__s43_a01",
+  "sequence": "train_004_01658-01721",
+  "arm": "M3D_FocalFix",
+  "seed": 43,
+  "status": "PREFLIGHT_FAILED",
+  "config_sha256": "9c312f6885bd843cd25f8e20e9080b0744bc5553108635456ce9c819f9b96499",
+  "command": [
+    "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py",
+    "--sequence",
+    "train_004_01658-01721",
+    "--arm",
+    "M3D_FocalFix",
+    "--config",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a01/config.yaml",
+    "--telemetry",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a01/telemetry"
+  ],
+  "start": 1796145549.794513,
+  "GT_pose_read": false,
+  "reason": "Data floor sampled runtime scratch filesystem instead of data mount; no GPU process was started"
+}

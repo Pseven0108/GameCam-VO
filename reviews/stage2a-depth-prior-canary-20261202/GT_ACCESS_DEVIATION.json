@@ -1,0 +1,10 @@
+{
+  "status": "DOCUMENTED_NONINFLUENTIAL_METADATA_INSPECTION",
+  "description": "Before all 16 predicted outputs were sealed, a local CPU diagnostic opened the four preexisting VIPER offline_gt.npz files and decompressed arrays to inspect member names, shapes, and dtypes.",
+  "GT_values_printed_or_interpreted": false,
+  "metrics_computed": false,
+  "GT_feedback_to_tracking_or_BA": false,
+  "parameters_or_run_selection_changed": false,
+  "independence_implication": "Prediction runs were not causally influenced by GT, but the strict claim that no GT arrays were read before the complete prediction seal does not hold.",
+  "mitigation": "Retain the preregistration unchanged; disclose this deviation. Run the formal scorer only after all 16 outputs are sealed and verify the exact seal before its first metric computation."
+}

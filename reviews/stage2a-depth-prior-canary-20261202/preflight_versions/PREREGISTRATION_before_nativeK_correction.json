@@ -1,0 +1,213 @@
+{
+  "stage": "2A",
+  "seed": 43,
+  "approved_runs": 16,
+  "active_arms": [
+    "M3D_FocalFix",
+    "DA3_Direct"
+  ],
+  "paused_arms": [
+    "DA3_ConflictGate"
+  ],
+  "pause_reason": "User selected pause after historical fixed gate suppressed Snow and missed Night; no GPU gate runs",
+  "sequences": [
+    {
+      "sequence": "downtown1",
+      "domain": "real",
+      "frames": 1427,
+      "hw": [
+        360,
+        480
+      ],
+      "K_out": [
+        276.9362487792969,
+        280.3280029296875,
+        233.43426513671875,
+        176.53977966308594
+      ],
+      "buffer": 560
+    },
+    {
+      "sequence": "downtown3",
+      "domain": "real",
+      "frames": 1438,
+      "hw": [
+        360,
+        480
+      ],
+      "K_out": [
+        276.9362487792969,
+        280.3280029296875,
+        233.43426513671875,
+        176.53977966308594
+      ],
+      "buffer": 560
+    },
+    {
+      "sequence": "bonn_crowd",
+      "domain": "real",
+      "frames": 928,
+      "hw": [
+        384,
+        512
+      ],
+      "K_out": [
+        434.2582702636719,
+        434.0614929199219,
+        252.4748077392578,
+        190.2048797607422
+      ],
+      "buffer": 560
+    },
+    {
+      "sequence": "walking_xyz",
+      "domain": "real",
+      "frames": 858,
+      "hw": [
+        384,
+        512
+      ],
+      "K_out": [
+        441.70501708984375,
+        449.3333435058594,
+        256.0824890136719,
+        198.3333282470703
+      ],
+      "buffer": 560
+    },
+    {
+      "sequence": "train_004_01658-01721",
+      "domain": "viper",
+      "frames": 64,
+      "hw": [
+        360,
+        640
+      ],
+      "K_out": [
+        386.01123046875,
+        386.0112609863281,
+        319.5,
+        179.5
+      ],
+      "buffer": 96
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "domain": "viper",
+      "frames": 64,
+      "hw": [
+        360,
+        640
+      ],
+      "K_out": [
+        386.01123046875,
+        386.01123046875,
+        319.5,
+        179.5
+      ],
+      "buffer": 96
+    },
+    {
+      "sequence": "train_031_00042-00105",
+      "domain": "viper",
+      "frames": 64,
+      "hw": [
+        360,
+        640
+      ],
+      "K_out": [
+        386.01123046875,
+        386.01123046875,
+        319.5,
+        179.5
+      ],
+      "buffer": 96
+    },
+    {
+      "sequence": "train_034_00956-01019",
+      "domain": "viper",
+      "frames": 64,
+      "hw": [
+        360,
+        640
+      ],
+      "K_out": [
+        386.01123046875,
+        386.0112609863281,
+        319.5,
+        179.5
+      ],
+      "buffer": 96
+    }
+  ],
+  "native_E1": "Historical reference only; no reruns",
+  "M3D_FocalFix": "Only conversion uses K_out.fx * min(616/H_out,1064/W_out) /1000 before native clamp; original model, transforms, interpolation unchanged",
+  "DA3_Direct": {
+    "model": "DA3METRIC-LARGE",
+    "weight_sha256": "bbea5b0b3ee389849cffa7ddae89de064a90abd2b055fc5aa99aac68db324776",
+    "process_res": 504,
+    "method": "upper_bound_resize",
+    "dtype": "Official BF16 autocast",
+    "conversion": "mean(processed_fx,processed_fy)/300",
+    "output": "float32 H_out,W_out on same device; positive finite; clip[0.001,300]"
+  },
+  "gamma_correction": "CUDA source: gamma_depth weights sensor-depth residual; gamma_prior regularizes native U. Both unchanged in these two arms.",
+  "invariants": [
+    "Frozen wild torch2.1.0+cu118 and CUDA extension",
+    "W=1 U=1; original per-phase initialization switches",
+    "Final Global BA depth prior off; native Filler",
+    "No GT access in GPU process",
+    "Exact frozen RGB/K; all 4907 input PNG roundtrips bitwise verified; 1365 Stage1 pixel hash matches",
+    "Single-process tracking; seed43; no loop or online global BA"
+  ],
+  "storage": {
+    "scratch": "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch",
+    "root_floor_GiB": 2,
+    "data_floor_GiB": 10,
+    "serialized": true,
+    "retain": [
+      "video core fields",
+      "frontend_state",
+      "causal first releases",
+      "causal event updates",
+      "Filler full trajectory",
+      "telemetry and hashes"
+    ],
+    "omit": [
+      "redundant images",
+      "droid_disps_up"
+    ],
+    "delivery": "After each run seal SHA256, download, verify every file, then remove only task-private transferred large files; retain remote receipts and hashes"
+  },
+  "smoke": "Full Day64 M3D and DA3, then full walking858 DA3. If all contracts pass these count in the 16; failures retained as separate attempts.",
+  "online_definition": "First release after initialized frontend BA, pose immutable in emission stream; latest-state event stream additionally retained. No terminal pose backfill.",
+  "scoring": {
+    "where": "Independent local CPU after outputs sealed",
+    "streams": [
+      "online_keyframes",
+      "final_keyframes",
+      "final_full"
+    ],
+    "metrics": [
+      "SE3 ATE RMSE",
+      "Sim3 ATE RMSE",
+      "Sim3 alignment_scale",
+      "path_ratio",
+      "raw RPE at frame-index lag1 and lag15",
+      "keyframes",
+      "wall FPS including loading and telemetry",
+      "GPU peak"
+    ],
+    "units": {
+      "real": "meters",
+      "VIPER": "game coordinate units"
+    },
+    "reference": "Reuse Stage1 frozen GT association and metric functions. Native real online N/A. Shared sampled timestamps for pairwise checks when KF sets differ."
+  },
+  "limits": [
+    "Single seed canary, not multi-seed statistical evidence",
+    "VIPER units do not establish meters",
+    "No gate conclusion without its experiment"
+  ],
+  "stop": "Stop after Stage2A report; no Stage2B or expanded runs"
+}

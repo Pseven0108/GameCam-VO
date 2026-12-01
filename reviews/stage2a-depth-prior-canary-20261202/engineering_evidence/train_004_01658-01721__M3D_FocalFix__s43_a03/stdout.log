@@ -1,0 +1,57 @@
+------------------------------[33m
+Start WildGS-SLAM at 2026-12-01 17:22:29,
+[0m   scene: youtube-native,
+   output: /root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a03/outputs/native
+------------------------------
+/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/mmcv/__init__.py:20: UserWarning: On January 1, 2023, MMCV will release v2.0.0, in which it will remove components related to the training process and add a data transformation module. In addition, it will rename the package names mmcv to mmcv-lite and mmcv-full to mmcv. See https://github.com/open-mmlab/mmcv/blob/master/docs/en/compatibility.md for more details.
+  warnings.warn(
+[33m[INFO] [0mLoad droid pretrained checkpoint from /root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth![0m
+[OFFLINE-FIT3D] Full audited FiT3D state dict is loaded strictly after architecture creation.
+[34m[TRACKER] [0mTracking Triggered![0m
+
+  0%|          | 0/64 [00:00<?, ?it/s]/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torchvision/transforms/functional.py:1603: UserWarning: The default value of the antialias parameter of all the resizing transforms (Resize(), RandomResizedCrop(), etc.) will change from None to True in v0.17, in order to be consistent across the PIL and Tensor backends. To suppress this warning, directly pass antialias=True (recommended, future default), antialias=None (current default, which means False for Tensors and True for PIL), or antialias=False (only works on Tensors - PIL will still use antialiasing). This also applies if you are using the inference transforms from the models weights: update the call to weights.transforms(antialias=True).
+  warnings.warn(
+
+  0%|          | 0/64 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py", line 77, in <module>
+    if __name__=='__main__':main()
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py", line 73, in main
+    runpy.run_path(str(HIST/'source/run.py'),run_name='__main__')
+  File "/opt/conda/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/opt/conda/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/opt/conda/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/run.py", line 63, in <module>
+    slam.run()
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/slam.py", line 294, in run
+    self.tracking(t_pipe)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/slam.py", line 106, in tracking
+    self.tracker.run(self.stream)
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/observer.py", line 148, in run
+    r=native_run(self,stream)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/tracker.py", line 68, in run
+    force_to_add_keyframe = self.motion_filter.track(timestamp, image, intrinsic)   # only pre-compute dino features, ...
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/observer.py", line 78, in track
+    return native_track(self,tstamp,image,intrinsics)
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 16, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/motion_filter.py", line 72, in track
+    mono_depth = predict_metric_depth(self.metric_depth_estimator,tstamp,image,self.cfg,self.device,save_depth=(self.cfg['mono_prior']['save_depth'] or self.cfg['mapping']["enable"]))
+  File "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+    return func(*args, **kwargs)
+  File "/opt/conda/lib/python3.10/contextlib.py", line 79, in inner
+    return func(*args, **kwds)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/utils/mono_priors/metric_depth_estimators.py", line 108, in predict_metric_depth
+    output = _predict_metric3d_depth(model, input_tensor, cfg, device)
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/prior_adapter.py", line 44, in fixed
+    if not torch.isfinite(result).all() or (result<=0).any():raise RuntimeError('Invalid native focal-fixed depth')
+RuntimeError: Invalid native focal-fixed depth
+/opt/conda/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

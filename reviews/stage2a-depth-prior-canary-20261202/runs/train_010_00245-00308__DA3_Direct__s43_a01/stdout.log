@@ -1,0 +1,152 @@
+------------------------------[33m
+Start WildGS-SLAM at 2026-12-01 18:20:34,
+[0m   scene: youtube-native,
+   output: /root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_010_00245-00308__DA3_Direct__s43_a01/outputs/native
+------------------------------
+/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/lib/python3.10/site-packages/torch/_utils.py:831: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  return self.fget.__get__(instance, owner)()
+[97m[INFO ] using MLP layer as FFN[0m
+[33m[INFO] [0mLoad droid pretrained checkpoint from /root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth![0m
+[OFFLINE-FIT3D] Full audited FiT3D state dict is loaded strictly after architecture creation.
+[34m[TRACKER] [0mTracking Triggered![0m
+  0%|          | 0/64 [00:00<?, ?it/s][97m[INFO ] Processed Images Done taking 0.022248268127441406 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.3020596504211426 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0006592273712158203 seconds[0m
+[34m[TRACKER] [0m:   0%|          | 0/64 [00:00<?, ?it/s][34m[TRACKER] [0m:   2%|▏         | 1/64 [00:00<00:41,  1.53it/s][97m[INFO ] Processed Images Done taking 0.020456314086914062 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03513956069946289 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002803802490234375 seconds[0m
+[34m[TRACKER] [0m:   2%|▏         | 1/64 [00:00<00:51,  1.22it/s][34m[TRACKER] [0m:   3%|▎         | 2/64 [00:00<00:25,  2.44it/s][34m[TRACKER] [0m:   3%|▎         | 2/64 [00:00<00:25,  2.39it/s][34m[TRACKER] [0m:   5%|▍         | 3/64 [00:00<00:16,  3.59it/s][97m[INFO ] Processed Images Done taking 0.01984572410583496 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03493976593017578 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002779960632324219 seconds[0m
+[34m[TRACKER] [0m:   5%|▍         | 3/64 [00:00<00:19,  3.19it/s][34m[TRACKER] [0m:   6%|▋         | 4/64 [00:00<00:14,  4.25it/s][97m[INFO ] Processed Images Done taking 0.019453048706054688 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.034924983978271484 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002875328063964844 seconds[0m
+[34m[TRACKER] [0m:   6%|▋         | 4/64 [00:01<00:15,  3.84it/s][34m[TRACKER] [0m:   8%|▊         | 5/64 [00:01<00:12,  4.79it/s][34m[TRACKER] [0m:   8%|▊         | 5/64 [00:01<00:12,  4.72it/s][34m[TRACKER] [0m:   9%|▉         | 6/64 [00:01<00:10,  5.66it/s][97m[INFO ] Processed Images Done taking 0.01891613006591797 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03240609169006348 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002701282501220703 seconds[0m
+[34m[TRACKER] [0m:   9%|▉         | 6/64 [00:01<00:11,  5.18it/s][34m[TRACKER] [0m:  11%|█         | 7/64 [00:01<00:09,  6.04it/s][34m[TRACKER] [0m:  11%|█         | 7/64 [00:01<00:09,  5.96it/s][34m[TRACKER] [0m:  12%|█▎        | 8/64 [00:01<00:08,  6.81it/s][97m[INFO ] Processed Images Done taking 0.02014613151550293 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.032134056091308594 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002837181091308594 seconds[0m
+[34m[TRACKER] [0m:  12%|█▎        | 8/64 [00:01<00:08,  6.24it/s][34m[TRACKER] [0m:  14%|█▍        | 9/64 [00:01<00:07,  7.02it/s][97m[INFO ] Processed Images Done taking 0.020012617111206055 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.032428741455078125 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002760887145996094 seconds[0m
+[34m[TRACKER] [0m:  14%|█▍        | 9/64 [00:01<00:08,  6.50it/s][34m[TRACKER] [0m:  16%|█▌        | 10/64 [00:01<00:07,  7.22it/s][34m[TRACKER] [0m:  16%|█▌        | 10/64 [00:01<00:07,  7.13it/s][34m[TRACKER] [0m:  17%|█▋        | 11/64 [00:01<00:06,  7.85it/s][97m[INFO ] Processed Images Done taking 0.01952505111694336 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.0326533317565918 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002751350402832031 seconds[0m
+[34m[TRACKER] [0m:  17%|█▋        | 11/64 [00:01<00:07,  7.32it/s][34m[TRACKER] [0m:  19%|█▉        | 12/64 [00:01<00:06,  7.99it/s][34m[TRACKER] [0m:  19%|█▉        | 12/64 [00:01<00:06,  7.90it/s][34m[TRACKER] [0m:  20%|██        | 13/64 [00:01<00:05,  8.56it/s][97m[INFO ] Processed Images Done taking 0.01644754409790039 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03244972229003906 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027179718017578125 seconds[0m
+[34m[TRACKER] [0m:  20%|██        | 13/64 [00:01<00:06,  8.05it/s][34m[TRACKER] [0m:  22%|██▏       | 14/64 [00:01<00:05,  8.67it/s][34m[TRACKER] [0m:  22%|██▏       | 14/64 [00:01<00:05,  8.58it/s][34m[TRACKER] [0m:  23%|██▎       | 15/64 [00:01<00:05,  9.19it/s][97m[INFO ] Processed Images Done taking 0.015047311782836914 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03193020820617676 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002880096435546875 seconds[0m
+[34m[TRACKER] [0m:  23%|██▎       | 15/64 [00:01<00:05,  8.68it/s][34m[TRACKER] [0m:  25%|██▌       | 16/64 [00:01<00:05,  9.26it/s][34m[TRACKER] [0m:  25%|██▌       | 16/64 [00:01<00:05,  9.17it/s][34m[TRACKER] [0m:  27%|██▋       | 17/64 [00:01<00:04,  9.75it/s][97m[INFO ] Processed Images Done taking 0.015597343444824219 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03193378448486328 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027251243591308594 seconds[0m
+[34m[TRACKER] [0m:  27%|██▋       | 17/64 [00:01<00:05,  9.24it/s][34m[TRACKER] [0m:  28%|██▊       | 18/64 [00:01<00:04,  9.78it/s][34m[TRACKER] [0m:  28%|██▊       | 18/64 [00:01<00:04,  9.70it/s][34m[TRACKER] [0m:  30%|██▉       | 19/64 [00:01<00:04, 10.24it/s][97m[INFO ] Processed Images Done taking 0.0191805362701416 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030500173568725586 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027489662170410156 seconds[0m
+[34m[TRACKER] [0m:  30%|██▉       | 19/64 [00:03<00:07,  6.06it/s][34m[TRACKER] [0m:  31%|███▏      | 20/64 [00:03<00:06,  6.38it/s][34m[TRACKER] [0m:  31%|███▏      | 20/64 [00:03<00:06,  6.34it/s][34m[TRACKER] [0m:  33%|███▎      | 21/64 [00:03<00:06,  6.66it/s][97m[INFO ] Processed Images Done taking 0.016142606735229492 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.0303952693939209 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002849102020263672 seconds[0m
+[34m[TRACKER] [0m:  33%|███▎      | 21/64 [00:03<00:07,  5.94it/s][34m[TRACKER] [0m:  34%|███▍      | 22/64 [00:03<00:06,  6.22it/s][34m[TRACKER] [0m:  34%|███▍      | 22/64 [00:03<00:06,  6.18it/s][34m[TRACKER] [0m:  36%|███▌      | 23/64 [00:03<00:06,  6.46it/s][97m[INFO ] Processed Images Done taking 0.015210866928100586 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030315637588500977 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0003018379211425781 seconds[0m
+[34m[TRACKER] [0m:  36%|███▌      | 23/64 [00:03<00:07,  5.79it/s][34m[TRACKER] [0m:  38%|███▊      | 24/64 [00:03<00:06,  6.04it/s][34m[TRACKER] [0m:  38%|███▊      | 24/64 [00:03<00:06,  6.01it/s][34m[TRACKER] [0m:  39%|███▉      | 25/64 [00:03<00:06,  6.26it/s][97m[INFO ] Processed Images Done taking 0.015411615371704102 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030347347259521484 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00029277801513671875 seconds[0m
+[34m[TRACKER] [0m:  39%|███▉      | 25/64 [00:04<00:06,  5.59it/s][34m[TRACKER] [0m:  41%|████      | 26/64 [00:04<00:06,  5.81it/s][97m[INFO ] Processed Images Done taking 0.015309333801269531 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03038477897644043 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002741813659667969 seconds[0m
+[34m[TRACKER] [0m:  41%|████      | 26/64 [00:04<00:07,  5.25it/s][34m[TRACKER] [0m:  42%|████▏     | 27/64 [00:04<00:06,  5.45it/s][97m[INFO ] Processed Images Done taking 0.01616644859313965 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.033431291580200195 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002760887145996094 seconds[0m
+[34m[TRACKER] [0m:  42%|████▏     | 27/64 [00:05<00:07,  4.97it/s][34m[TRACKER] [0m:  44%|████▍     | 28/64 [00:05<00:06,  5.16it/s][34m[TRACKER] [0m:  44%|████▍     | 28/64 [00:05<00:07,  5.14it/s][34m[TRACKER] [0m:  45%|████▌     | 29/64 [00:05<00:06,  5.32it/s][97m[INFO ] Processed Images Done taking 0.015293121337890625 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03034067153930664 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002720355987548828 seconds[0m
+[34m[TRACKER] [0m:  45%|████▌     | 29/64 [00:05<00:07,  4.89it/s][34m[TRACKER] [0m:  47%|████▋     | 30/64 [00:05<00:06,  5.06it/s][97m[INFO ] Processed Images Done taking 0.020562410354614258 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030607938766479492 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027751922607421875 seconds[0m
+[34m[TRACKER] [0m:  47%|████▋     | 30/64 [00:06<00:07,  4.67it/s][34m[TRACKER] [0m:  48%|████▊     | 31/64 [00:06<00:06,  4.82it/s][97m[INFO ] Processed Images Done taking 0.01498866081237793 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030353307723999023 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002760887145996094 seconds[0m
+[34m[TRACKER] [0m:  48%|████▊     | 31/64 [00:06<00:07,  4.49it/s][34m[TRACKER] [0m:  50%|█████     | 32/64 [00:06<00:06,  4.63it/s][97m[INFO ] Processed Images Done taking 0.016652584075927734 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03130912780761719 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027108192443847656 seconds[0m
+[34m[TRACKER] [0m:  50%|█████     | 32/64 [00:07<00:07,  4.32it/s][34m[TRACKER] [0m:  52%|█████▏    | 33/64 [00:07<00:06,  4.46it/s][97m[INFO ] Processed Images Done taking 0.015117168426513672 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030351638793945312 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002887248992919922 seconds[0m
+[34m[TRACKER] [0m:  52%|█████▏    | 33/64 [00:07<00:07,  4.17it/s][34m[TRACKER] [0m:  53%|█████▎    | 34/64 [00:07<00:06,  4.30it/s][34m[TRACKER] [0m:  53%|█████▎    | 34/64 [00:07<00:06,  4.29it/s][34m[TRACKER] [0m:  55%|█████▍    | 35/64 [00:07<00:06,  4.41it/s][97m[INFO ] Processed Images Done taking 0.014997720718383789 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03030562400817871 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00028777122497558594 seconds[0m
+[34m[TRACKER] [0m:  55%|█████▍    | 35/64 [00:08<00:07,  4.14it/s][34m[TRACKER] [0m:  56%|█████▋    | 36/64 [00:08<00:06,  4.25it/s][34m[TRACKER] [0m:  56%|█████▋    | 36/64 [00:08<00:06,  4.24it/s][34m[TRACKER] [0m:  58%|█████▊    | 37/64 [00:08<00:06,  4.36it/s][97m[INFO ] Processed Images Done taking 0.02018427848815918 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030903100967407227 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027298927307128906 seconds[0m
+[34m[TRACKER] [0m:  58%|█████▊    | 37/64 [00:09<00:06,  4.10it/s][34m[TRACKER] [0m:  59%|█████▉    | 38/64 [00:09<00:06,  4.21it/s][34m[TRACKER] [0m:  59%|█████▉    | 38/64 [00:09<00:06,  4.20it/s][34m[TRACKER] [0m:  61%|██████    | 39/64 [00:09<00:05,  4.31it/s][97m[INFO ] Processed Images Done taking 0.019886255264282227 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030309438705444336 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002694129943847656 seconds[0m
+[34m[TRACKER] [0m:  61%|██████    | 39/64 [00:09<00:06,  4.07it/s][34m[TRACKER] [0m:  62%|██████▎   | 40/64 [00:09<00:05,  4.17it/s][97m[INFO ] Processed Images Done taking 0.01604914665222168 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03027653694152832 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027179718017578125 seconds[0m
+[34m[TRACKER] [0m:  62%|██████▎   | 40/64 [00:10<00:06,  3.94it/s][34m[TRACKER] [0m:  64%|██████▍   | 41/64 [00:10<00:05,  4.03it/s][97m[INFO ] Processed Images Done taking 0.016263484954833984 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03228402137756348 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027441978454589844 seconds[0m
+[34m[TRACKER] [0m:  64%|██████▍   | 41/64 [00:10<00:05,  3.87it/s][34m[TRACKER] [0m:  66%|██████▌   | 42/64 [00:10<00:05,  3.96it/s][97m[INFO ] Processed Images Done taking 0.018911361694335938 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03030705451965332 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027179718017578125 seconds[0m
+[34m[TRACKER] [0m:  66%|██████▌   | 42/64 [00:11<00:05,  3.81it/s][34m[TRACKER] [0m:  67%|██████▋   | 43/64 [00:11<00:05,  3.90it/s][97m[INFO ] Processed Images Done taking 0.01810431480407715 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030290842056274414 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027680397033691406 seconds[0m
+[34m[TRACKER] [0m:  67%|██████▋   | 43/64 [00:11<00:05,  3.76it/s][34m[TRACKER] [0m:  69%|██████▉   | 44/64 [00:11<00:05,  3.84it/s][34m[TRACKER] [0m:  69%|██████▉   | 44/64 [00:11<00:05,  3.84it/s][34m[TRACKER] [0m:  70%|███████   | 45/64 [00:11<00:04,  3.92it/s][97m[INFO ] Processed Images Done taking 0.01911020278930664 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.0307772159576416 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00028014183044433594 seconds[0m
+[34m[TRACKER] [0m:  70%|███████   | 45/64 [00:11<00:05,  3.79it/s][34m[TRACKER] [0m:  72%|███████▏  | 46/64 [00:11<00:04,  3.87it/s][97m[INFO ] Processed Images Done taking 0.01653122901916504 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.032509803771972656 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0003185272216796875 seconds[0m
+[34m[TRACKER] [0m:  72%|███████▏  | 46/64 [00:12<00:04,  3.74it/s][34m[TRACKER] [0m:  73%|███████▎  | 47/64 [00:12<00:04,  3.82it/s][34m[TRACKER] [0m:  73%|███████▎  | 47/64 [00:12<00:04,  3.81it/s][34m[TRACKER] [0m:  75%|███████▌  | 48/64 [00:12<00:04,  3.90it/s][97m[INFO ] Processed Images Done taking 0.015639781951904297 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03084421157836914 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002722740173339844 seconds[0m
+[34m[TRACKER] [0m:  75%|███████▌  | 48/64 [00:12<00:04,  3.72it/s][34m[TRACKER] [0m:  77%|███████▋  | 49/64 [00:12<00:03,  3.80it/s][34m[TRACKER] [0m:  77%|███████▋  | 49/64 [00:12<00:03,  3.79it/s][34m[TRACKER] [0m:  78%|███████▊  | 50/64 [00:12<00:03,  3.87it/s][97m[INFO ] Processed Images Done taking 0.01637887954711914 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03197121620178223 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.000274658203125 seconds[0m
+[34m[TRACKER] [0m:  78%|███████▊  | 50/64 [00:13<00:03,  3.74it/s][34m[TRACKER] [0m:  80%|███████▉  | 51/64 [00:13<00:03,  3.82it/s][97m[INFO ] Processed Images Done taking 0.01716470718383789 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030797719955444336 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002720355987548828 seconds[0m
+[34m[TRACKER] [0m:  80%|███████▉  | 51/64 [00:13<00:03,  3.70it/s][34m[TRACKER] [0m:  81%|████████▏ | 52/64 [00:13<00:03,  3.77it/s][97m[INFO ] Processed Images Done taking 0.01873612403869629 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03241562843322754 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027823448181152344 seconds[0m
+[34m[TRACKER] [0m:  81%|████████▏ | 52/64 [00:14<00:03,  3.66it/s][34m[TRACKER] [0m:  83%|████████▎ | 53/64 [00:14<00:02,  3.73it/s][34m[TRACKER] [0m:  83%|████████▎ | 53/64 [00:14<00:02,  3.73it/s][34m[TRACKER] [0m:  84%|████████▍ | 54/64 [00:14<00:02,  3.80it/s][97m[INFO ] Processed Images Done taking 0.016065597534179688 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.030807971954345703 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00027370452880859375 seconds[0m
+[34m[TRACKER] [0m:  84%|████████▍ | 54/64 [00:14<00:02,  3.65it/s][34m[TRACKER] [0m:  86%|████████▌ | 55/64 [00:14<00:02,  3.72it/s][34m[TRACKER] [0m:  86%|████████▌ | 55/64 [00:14<00:02,  3.71it/s][34m[TRACKER] [0m:  88%|████████▊ | 56/64 [00:14<00:02,  3.78it/s][97m[INFO ] Processed Images Done taking 0.015612125396728516 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.031246423721313477 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002930164337158203 seconds[0m
+[34m[TRACKER] [0m:  88%|████████▊ | 56/64 [00:15<00:02,  3.67it/s][34m[TRACKER] [0m:  89%|████████▉ | 57/64 [00:15<00:01,  3.74it/s][34m[TRACKER] [0m:  89%|████████▉ | 57/64 [00:15<00:01,  3.74it/s][34m[TRACKER] [0m:  91%|█████████ | 58/64 [00:15<00:01,  3.80it/s][97m[INFO ] Processed Images Done taking 0.016453027725219727 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.0310060977935791 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.0002732276916503906 seconds[0m
+[34m[TRACKER] [0m:  91%|█████████ | 58/64 [00:15<00:01,  3.70it/s][34m[TRACKER] [0m:  92%|█████████▏| 59/64 [00:15<00:01,  3.77it/s][34m[TRACKER] [0m:  92%|█████████▏| 59/64 [00:15<00:01,  3.76it/s][34m[TRACKER] [0m:  94%|█████████▍| 60/64 [00:15<00:01,  3.82it/s][97m[INFO ] Processed Images Done taking 0.016063213348388672 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03248715400695801 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00028324127197265625 seconds[0m
+[34m[TRACKER] [0m:  94%|█████████▍| 60/64 [00:16<00:01,  3.73it/s][34m[TRACKER] [0m:  95%|█████████▌| 61/64 [00:16<00:00,  3.79it/s][97m[INFO ] Processed Images Done taking 0.015308380126953125 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.03097367286682129 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.00028204917907714844 seconds[0m
+[34m[TRACKER] [0m:  95%|█████████▌| 61/64 [00:16<00:00,  3.69it/s][34m[TRACKER] [0m:  97%|█████████▋| 62/64 [00:16<00:00,  3.75it/s][34m[TRACKER] [0m:  97%|█████████▋| 62/64 [00:16<00:00,  3.75it/s][34m[TRACKER] [0m:  98%|█████████▊| 63/64 [00:16<00:00,  3.81it/s][97m[INFO ] Processed Images Done taking 0.01767706871032715 seconds. Shape:  torch.Size([1, 3, 280, 504])[0m
+[97m[INFO ] Model Forward Pass Done. Time: 0.031226634979248047 seconds[0m
+[97m[INFO ] Conversion to Prediction Done. Time: 0.000274658203125 seconds[0m
+[34m[TRACKER] [0m:  98%|█████████▊| 63/64 [00:16<00:00,  3.72it/s][34m[TRACKER] [0m: 100%|██████████| 64/64 [00:16<00:00,  3.78it/s][34m[TRACKER] [0m: 100%|██████████| 64/64 [00:16<00:00,  3.78it/s]
+[34m[TRACKER] [0mTracking Done![0m
+[34m[TRACKER] [0mFinal Global BA Triggered![0m
+[34m[TRACKER] [0mFinal Global BA Done![0m
+[OFFLINE-FIT3D] Full audited FiT3D state dict is loaded strictly after architecture creation.
+[33m[INFO] [0mFilling full trajectory ...[0m
+  0%|          | 0/64 [00:00<?, ?it/s] 17%|█▋        | 11/64 [00:00<00:00, 107.73it/s] 34%|███▍      | 22/64 [00:00<00:01, 36.47it/s]  50%|█████     | 32/64 [00:00<00:01, 31.55it/s] 69%|██████▉   | 44/64 [00:01<00:00, 45.89it/s] 81%|████████▏ | 52/64 [00:01<00:00, 35.10it/s]100%|██████████| 64/64 [00:01<00:00, 35.43it/s]100%|██████████| 64/64 [00:01<00:00, 37.39it/s]
+[Timer] Summary (auto) – per decorated function:
+  - Tracking: count=64, total=16.096766s, avg=0.251512s, min=0.006852s, max=0.995861s, fps=3.98
+  - Final Global BA: count=1, total=4.239571s, avg=4.239571s, min=4.239571s, max=4.239571s, fps=0.24
+  - Full Trajectory Filling: count=1, total=2.155486s, avg=2.155486s, min=2.155486s, max=2.155486s, fps=0.46
+  - DINO Feature Extraction: count=41, total=0.436522s, avg=0.010647s, min=0.008734s, max=0.022948s, fps=93.92
+[Timer] Overall: count=64, total=22.928346s, avg=0.358255s, fps=2.79
+[35m[EVALUATION] [0mMetrics Evaluation Done![0m
+------------------------------[91m
+WildGS-SLAM finishes!
+[0m2026-12-01 18:21:06
+------------------------------

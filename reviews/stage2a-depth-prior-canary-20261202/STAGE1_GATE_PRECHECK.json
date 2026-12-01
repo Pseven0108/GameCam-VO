@@ -1,0 +1,260 @@
+{
+  "GT_read": false,
+  "new_GPU_runs": 0,
+  "formula": "0.05+0.95/(1+(relu(j-.03)/.03*relu(w-.06)/.06)^2)",
+  "note": "Historical D0/D1 states are not DA3-in-BA states; this is a precheck, not deployed-gate evidence.",
+  "summaries": [
+    {
+      "map_id": "downtown1__native",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 391,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "downtown1__e1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 388,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "downtown1__e1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 1366,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "downtown3__native",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 370,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9918339902091283,
+      "fraction_alpha_ge_090": 0.9432432432432433,
+      "fraction_alpha_le_050": 0.032432432432432434
+    },
+    {
+      "map_id": "downtown3__e1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 402,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9540967562396468,
+      "fraction_alpha_ge_090": 0.9203980099502488,
+      "fraction_alpha_le_050": 0.04477611940298507
+    },
+    {
+      "map_id": "downtown3__e1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 1362,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9937070342514631,
+      "fraction_alpha_ge_090": 0.9581497797356828,
+      "fraction_alpha_le_050": 0.005139500734214391
+    },
+    {
+      "map_id": "bonn_crowd__native",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 112,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "bonn_crowd__e1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 110,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "bonn_crowd__e1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 860,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "walking_xyz__native",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 100,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "walking_xyz__e1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 100,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "walking_xyz__e1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 766,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_004_01658-01721__D1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 52,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.952411264666239,
+      "fraction_alpha_ge_090": 0.9230769230769231,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_004_01658-01721__D1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 40,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9999846401085961,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_004_01658-01721__D0",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 52,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9564044298189106,
+      "fraction_alpha_ge_090": 0.9615384615384616,
+      "fraction_alpha_le_050": 0.038461538461538464
+    },
+    {
+      "map_id": "train_004_01658-01721__D0",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 40,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.6522325913816724,
+      "fraction_alpha_ge_090": 0.8,
+      "fraction_alpha_le_050": 0.025
+    },
+    {
+      "map_id": "train_010_00245-00308__D1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 28,
+      "alpha_median": 0.0746318788230331,
+      "alpha_p10": 0.05928501798272903,
+      "fraction_alpha_ge_090": 0.35714285714285715,
+      "fraction_alpha_le_050": 0.6071428571428571
+    },
+    {
+      "map_id": "train_010_00245-00308__D1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 29,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9294448685379091,
+      "fraction_alpha_ge_090": 0.9310344827586207,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_010_00245-00308__D0",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 23,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.9893062678345249,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_010_00245-00308__D0",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 29,
+      "alpha_median": 0.9877860334765958,
+      "alpha_p10": 0.84587279128331,
+      "fraction_alpha_ge_090": 0.896551724137931,
+      "fraction_alpha_le_050": 0.10344827586206896
+    },
+    {
+      "map_id": "train_031_00042-00105__D1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 35,
+      "alpha_median": 0.9149706097172344,
+      "alpha_p10": 0.05435423538867137,
+      "fraction_alpha_ge_090": 0.5142857142857142,
+      "fraction_alpha_le_050": 0.4
+    },
+    {
+      "map_id": "train_031_00042-00105__D1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 25,
+      "alpha_median": 0.9776104240661238,
+      "alpha_p10": 0.7426281479196221,
+      "fraction_alpha_ge_090": 0.76,
+      "fraction_alpha_le_050": 0.08
+    },
+    {
+      "map_id": "train_031_00042-00105__D0",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 34,
+      "alpha_median": 0.9268527906739886,
+      "alpha_p10": 0.15336739567838586,
+      "fraction_alpha_ge_090": 0.5588235294117647,
+      "fraction_alpha_le_050": 0.3235294117647059
+    },
+    {
+      "map_id": "train_031_00042-00105__D0",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 25,
+      "alpha_median": 0.7466244849709326,
+      "alpha_p10": 0.1418440879378436,
+      "fraction_alpha_ge_090": 0.16,
+      "fraction_alpha_le_050": 0.32
+    },
+    {
+      "map_id": "train_034_00956-01019__D1",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 20,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_034_00956-01019__D1",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 8,
+      "alpha_median": 0.7067897379772496,
+      "alpha_p10": 0.10317499751822279,
+      "fraction_alpha_ge_090": 0.125,
+      "fraction_alpha_le_050": 0.375
+    },
+    {
+      "map_id": "train_034_00956-01019__D0",
+      "source": "M3D_FINAL_MAP_ROLLING_DIAGNOSTIC",
+      "events": 20,
+      "alpha_median": 1.0,
+      "alpha_p10": 1.0,
+      "fraction_alpha_ge_090": 1.0,
+      "fraction_alpha_le_050": 0.0
+    },
+    {
+      "map_id": "train_034_00956-01019__D0",
+      "source": "DA3_CAUSAL_ON_HISTORICAL_STATE",
+      "events": 8,
+      "alpha_median": 1.0,
+      "alpha_p10": 0.937301762312157,
+      "fraction_alpha_ge_090": 0.875,
+      "fraction_alpha_le_050": 0.0
+    }
+  ]
+}

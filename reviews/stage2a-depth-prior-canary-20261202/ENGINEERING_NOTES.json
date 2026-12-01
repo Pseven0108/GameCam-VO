@@ -1,0 +1,31 @@
+{
+  "time": 1796146292.080805,
+  "preflight_attempts": [
+    {
+      "attempt": "Day M3D a01",
+      "issue": "Disk guard sampled scratch volume twice; admission correctly stopped before CUDA workload",
+      "fix": "Read data mount separately; preserve 10GiB floor"
+    },
+    {
+      "attempt": "Day M3D a02",
+      "issue": "Cached NumPy K versus native torch K differed one float32 ULP in fy for Day and Snow",
+      "fix": "Before SLAM inference correct frozen K to exact BaseDataset result; preserve original manifests and corrigendum"
+    },
+    {
+      "attempt": "Day M3D a03",
+      "issue": "Adapter initially rejected a single native zero depth pixel from bicubic/clamp[0,300]",
+      "fix": "Preserve native zero observation handling; finite nonnegative assertion. No depth values modified"
+    }
+  ],
+  "first_valid_formal_attempt": "Day M3D a04",
+  "failed_attempts_scored": false,
+  "DA3_environment": "Strict load in unmodified Wild torch2.1cu118; isolated pure Python dependencies only",
+  "evidence_files": 24,
+  "pre_scoring_GT_asset_metadata_check": {
+    "context": "While matrix was running, independent local diagnostic listed VIPER offline_gt.npz member names, shapes and dtypes to confirm scorer input schema",
+    "GT_array_values_printed": false,
+    "metrics_computed": false,
+    "tracking_or_parameters_received_GT": false,
+    "corrected_claim": "GPU processes never read GT; all scoring and metric computation begins only after complete output seal. This metadata-only asset check is not included in that first-scoring-read claim"
+  }
+}

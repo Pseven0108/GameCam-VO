@@ -1,0 +1,51 @@
+{
+  "name": "train_004_01658-01721__M3D_FocalFix__s43_a02",
+  "sequence": "train_004_01658-01721",
+  "arm": "M3D_FocalFix",
+  "seed": 43,
+  "status": "FAILED",
+  "config_sha256": "56d413e2c494815f61671c50df88c6273ec8f3764615867450c2489c2f1f3fb6",
+  "runtime_sha256": {
+    "scale_math.py": "40f0243916b35b2cc606e4a0f5cfca1dd68a9837284a3f7a61e29585f0243dfc",
+    "prior_adapter.py": "7b7c9f4847e6f167d704d69adb2f73367d15f53da178045b2f107ead0730bdcb",
+    "frozen_launcher.py": "befcceb41004ae9062fba46cf20816b73a284308efd59d6f3e47606348cc0e48",
+    "gate_math.py": "80c6acd5a67d4fe37304bed1b94c7882b6a104771025db45e60ff4beeb87c92e",
+    "observer.py": "40a255e33747fd3367a9b8d9ea3dd9a80153a3db35a758e97934c7b807f66ca2",
+    "launch.py": "85ee574ce7c55c92e861a20d32560f6d2e856e9e75fcdc0fa962b956576acd7a",
+    "run_one_remote.py": "ba7a8e10106a2186de63fc3850d8d92bd6fcad3454a21b838effb7950335f5eb"
+  },
+  "command": [
+    "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py",
+    "--sequence",
+    "train_004_01658-01721",
+    "--arm",
+    "M3D_FocalFix",
+    "--config",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a02/config.yaml",
+    "--telemetry",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a02/telemetry"
+  ],
+  "start": 1796145620.564259,
+  "GT_pose_read": false,
+  "resources_before": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4803088384,
+    "data_free": 11896037376
+  },
+  "pid": 2115,
+  "exit_code": 1,
+  "elapsed_seconds": 8.419614475000344,
+  "peak_gpu_used_mib": 4,
+  "min_root_free_bytes": 4803084288,
+  "resources_after": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4803063808,
+    "data_free": 11896037376
+  },
+  "end": 1796145629.2244477
+}

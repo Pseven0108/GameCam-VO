@@ -1,0 +1,23 @@
+------------------------------[33m
+Start WildGS-SLAM at 2026-12-01 17:20:27,
+[0m   scene: youtube-native,
+   output: /root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_004_01658-01721__M3D_FocalFix__s43_a02/outputs/native
+------------------------------
+Traceback (most recent call last):
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py", line 77, in <module>
+    if __name__=='__main__':main()
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py", line 73, in main
+    runpy.run_path(str(HIST/'source/run.py'),run_name='__main__')
+  File "/opt/conda/lib/python3.10/runpy.py", line 289, in run_path
+    return _run_module_code(code, init_globals, run_name,
+  File "/opt/conda/lib/python3.10/runpy.py", line 96, in _run_module_code
+    _run_code(code, mod_globals, init_globals,
+  File "/opt/conda/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/run.py", line 60, in <module>
+    dataset = get_dataset(cfg)
+  File "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/utils/datasets.py", line 66, in get_dataset
+    return dataset_dict[cfg['dataset']](cfg, device=device)
+  File "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py", line 49, in __init__
+    assert np.array_equal(self.get_intrinsic().numpy(),np.asarray(meta['K_out'],np.float32))
+AssertionError

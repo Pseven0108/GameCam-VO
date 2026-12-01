@@ -1,0 +1,122 @@
+{
+  "attempt": "native_downtown1_b560_server_a01",
+  "files": [
+    {
+      "relative_path": "attempt.json",
+      "bytes": 3054,
+      "sha256": "ec53ba396786a18dcf5c28984894f34b04d937b3514ba2b688cbc23d2df04a82",
+      "mtime_ns": 1796099737656502295,
+      "inode": 1180744
+    },
+    {
+      "relative_path": "config.yaml",
+      "bytes": 1003,
+      "sha256": "67dd69baa4440c08e4f8241747b26793097d1d6e3e1271af695186bbd291b9be",
+      "mtime_ns": 1796099736436510403,
+      "inode": 1180743
+    },
+    {
+      "relative_path": "logs/gpu_samples.jsonl",
+      "bytes": 138,
+      "sha256": "633113488517e31cb8b98461e5fe453c445c37f4e49fa3c290f89d620e87cf96",
+      "mtime_ns": 1796099736580509446,
+      "inode": 1180746
+    },
+    {
+      "relative_path": "logs/stdout.log",
+      "bytes": 520,
+      "sha256": "4de83b7a7970e7098eb55bd5a1a206524b8351eba4398cd595fc14c8b6b0be9d",
+      "mtime_ns": 1796099736588509393,
+      "inode": 1180745
+    }
+  ],
+  "file_count": 4,
+  "archive_path": "D:\\aaa\\GameCam-VO\\operations\\REALWORLD_7SEQ_SERVER_20261201\\native_downtown1_b560_server_a01.transfer.1796100419373803300.tar.gz",
+  "archive_sha256": "38be9c713e860c218df4a0ad00145f5b45b1a3bc858a5360e112bf753dc400b0",
+  "archive_bytes": 2292,
+  "total_bytes": 4715,
+  "all_sha256_pass": true,
+  "record": {
+    "attempt_id": "native_downtown1_b560_server_a01",
+    "sequence": "downtown1",
+    "scene": "downtown1",
+    "group": "native",
+    "buffer": 560,
+    "seed": 43,
+    "expected_input_frames": 1427,
+    "command": [
+      "/opt/conda/bin/python3.10",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/scripts/launch_droidw.py",
+      "--mode",
+      "native",
+      "--config",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a01/config.yaml"
+    ],
+    "cwd": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source",
+    "config_path": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a01/config.yaml",
+    "config_sha256": "67dd69baa4440c08e4f8241747b26793097d1d6e3e1271af695186bbd291b9be",
+    "source_commit": "43c1425b7ea02633f87d70ed0d5fdf420b89a59e",
+    "source_semantic_diff_relevant": "CRLF/whitespace-only for the audited source/config set; preserved pre-existing worktree state",
+    "resolved_config": {
+      "scene": "downtown1",
+      "dataset": "droidw",
+      "stride": 1,
+      "buffer": 560,
+      "input_folder": "/root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown1",
+      "output": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a01/outputs",
+      "metric_depth_reg": true,
+      "uncertainty_activate": true,
+      "enable_opt_dyn_mask": true,
+      "uncertainty_visualize": false,
+      "mapping_enable": false,
+      "final_ba": true,
+      "save_gt_poses": true
+    },
+    "config_contract_assertions": {
+      "scene": true,
+      "dataset": true,
+      "stride": true,
+      "buffer": true,
+      "metric_depth_reg": true,
+      "uncertainty_plumbing_active": true,
+      "uba_switch": true,
+      "visualization_disabled": true,
+      "mapping_disabled": true,
+      "final_ba_preserved": true,
+      "save_gt_enabled": true
+    },
+    "droid_checkpoint_sha256_before": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "start_time_local": "2026-12-01T12:35:36.488294+08:00",
+    "disk_free_before_bytes": 11935944704,
+    "remote_connections_attempted": true,
+    "downloads_allowed": false,
+    "single_process_tracking_compatibility_mode": true,
+    "single_process_mode_source_comment": "Same isolated single-worker execution mode as the local canary; no CUDA IPC transfer.",
+    "status": "FAILED",
+    "gpu_before": {
+      "timestamp": "2026/12/01 12:35:36.539",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 0
+    },
+    "pid": 1352,
+    "exit_code": 1,
+    "elapsed_seconds": 1.035,
+    "gpu_after": {
+      "timestamp": "2026/12/01 12:35:37.626",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 0
+    },
+    "gpu_peak_used_mib": 0,
+    "gpu_min_free_mib": 24125,
+    "gpu_sample_count": 1,
+    "disk_free_after_bytes": 11935928320,
+    "droid_checkpoint_sha256_after": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "end_time_local": "2026-12-01T12:35:37.659870+08:00",
+    "preflight_memory_near_limit": false
+  },
+  "received_unix": 1796100420.5427275
+}

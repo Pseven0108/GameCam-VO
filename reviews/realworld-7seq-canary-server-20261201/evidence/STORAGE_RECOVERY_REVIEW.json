@@ -1,0 +1,31 @@
+{
+  "reviewed_unix": 1796101881.1824915,
+  "failed_attempt": "native_downtown1_b560_server_a02",
+  "tracking_complete": true,
+  "final_ba_complete": true,
+  "filler_complete": false,
+  "recoverable_video_or_full_poses": false,
+  "failure": "ISOLATED_OUTPUT_WRITER_USED_UNCOMPRESSED_BUDGET",
+  "original_failure_preserved_and_locally_hash_verified": true,
+  "fix": "Exact lossless compressed size in CPU RAM, floor checks before and during disk write, full array hash round-trip",
+  "math_changed": false,
+  "buffer": 560,
+  "seed": 43,
+  "resolution_or_parameters_changed": false,
+  "remote_tests": {
+    "status": "PASS",
+    "tests": [
+      "real_disk_lossless_roundtrip",
+      "exact_compressed_budget",
+      "insufficient_compressed_budget_stops",
+      "previous_result_not_overwritten"
+    ],
+    "test_count": 4,
+    "pytorch_imported": false,
+    "gpu_used": false,
+    "numpy": "1.26.4",
+    "disk_free": 11935330304
+  },
+  "reviewed_replacement_attempt": "native_downtown1_b560_server_a03",
+  "automatic_retry_on_future_failure": false
+}

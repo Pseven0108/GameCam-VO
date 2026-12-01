@@ -1,0 +1,23 @@
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 15776}], "logical_bytes": 16000000, "compressed_bytes": 15776, "free_before_bytes": 100000, "floor_bytes": 100, "margin_bytes": 10, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 15776, "free_after_bytes": 100000, "roundtrip_pass": true}
+test_exact_compressed_size_not_logical_size (__main__.StorageTests.test_exact_compressed_size_not_logical_size) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 1852}], "logical_bytes": 24872, "compressed_bytes": 1852, "free_before_bytes": 52425609216, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 1852, "free_after_bytes": 52425605120, "roundtrip_pass": true}
+test_lossless_arrays_and_metadata (__main__.StorageTests.test_lossless_arrays_and_metadata) ... ok
+test_low_disk_blocks_before_output (__main__.StorageTests.test_low_disk_blocks_before_output) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 247}], "logical_bytes": 128, "compressed_bytes": 247, "free_before_bytes": 52425609216, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 247, "free_after_bytes": 52425609216, "roundtrip_pass": true}
+test_metadata_append_rejects_changed_pose_array (__main__.StorageTests.test_metadata_append_rejects_changed_pose_array) ... ok
+[LOSSLESS-VIDEO] {"codec": "standard_npz_zip_lzma", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 288461}, {"codec": "standard_npz_zip_lzma", "bytes": 189597}], "logical_bytes": 400000, "compressed_bytes": 189597, "free_before_bytes": 190731, "floor_bytes": 100, "margin_bytes": 10, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 189597, "free_after_bytes": 190731, "roundtrip_pass": true}
+[LOSSLESS-VIDEO] Official scale appended without rewriting image/depth/pose arrays.
+test_mixed_codec_native_scale_append_preserves_data (__main__.StorageTests.test_mixed_codec_native_scale_append_preserves_data) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 446}], "logical_bytes": 512, "compressed_bytes": 446, "free_before_bytes": 52425605120, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 446, "free_after_bytes": 52425605120, "roundtrip_pass": true}
+[LOSSLESS-VIDEO] Official scale appended without rewriting image/depth/pose arrays.
+test_native_scale_metadata_append_preserves_existing_members (__main__.StorageTests.test_native_scale_metadata_append_preserves_existing_members) ... ok
+test_no_object_pickle (__main__.StorageTests.test_no_object_pickle) ... ok
+test_no_overwrite (__main__.StorageTests.test_no_overwrite) ... ok
+[LOSSLESS-VIDEO] {"codec": "standard_npz_zip_lzma", "attempted_compressions": [{"codec": "numpy.savez_compressed", "bytes": 288461}, {"codec": "standard_npz_zip_lzma", "bytes": 189597}], "logical_bytes": 400000, "compressed_bytes": 189597, "free_before_bytes": 190731, "floor_bytes": 100, "margin_bytes": 10, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 189597, "free_after_bytes": 190731, "roundtrip_pass": true}
+test_stronger_standard_codec_only_when_default_would_not_fit (__main__.StorageTests.test_stronger_standard_codec_only_when_default_would_not_fit) ... ok
+test_write_race_stops_without_breaching_floor (__main__.StorageTests.test_write_race_stops_without_breaching_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.532s
+
+OK

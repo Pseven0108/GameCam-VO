@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "numpy": "1.26.4",
+  "python": "3.10.20",
+  "pytorch_imported": false,
+  "gpu_used": false,
+  "source_sha256": "cc70597977a76e85203af5801dfeada9a212946dc490fba706f23cee63b30527",
+  "default_deflate_bytes": 288461,
+  "fallback_lzma_bytes": 189597,
+  "tests": [
+    "actual_server_numpy_reads_lzma_npz",
+    "exact_dtype_shape_value_hash",
+    "capacity_fallback_only_when_default_insufficient",
+    "crc_pass",
+    "native_scale_append_preserves_old_members",
+    "mixed_codec_reads"
+  ],
+  "live_runtime_modified": false,
+  "disk_free": 11299246080
+}

@@ -1,0 +1,18 @@
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "logical_bytes": 16000000, "compressed_bytes": 15776, "free_before_bytes": 100000, "floor_bytes": 100, "margin_bytes": 10, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 15776, "free_after_bytes": 100000, "roundtrip_pass": true}
+test_exact_compressed_size_not_logical_size (__main__.StorageTests.test_exact_compressed_size_not_logical_size) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "logical_bytes": 24872, "compressed_bytes": 1852, "free_before_bytes": 53778558976, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 1852, "free_after_bytes": 53778554880, "roundtrip_pass": true}
+test_lossless_arrays_and_metadata (__main__.StorageTests.test_lossless_arrays_and_metadata) ... ok
+test_low_disk_blocks_before_output (__main__.StorageTests.test_low_disk_blocks_before_output) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "logical_bytes": 128, "compressed_bytes": 247, "free_before_bytes": 53778558976, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 247, "free_after_bytes": 53778558976, "roundtrip_pass": true}
+test_metadata_append_rejects_changed_pose_array (__main__.StorageTests.test_metadata_append_rejects_changed_pose_array) ... ok
+[LOSSLESS-VIDEO] {"codec": "numpy.savez_compressed", "logical_bytes": 512, "compressed_bytes": 446, "free_before_bytes": 53778558976, "floor_bytes": 10737418240, "margin_bytes": 16777216, "uncompressed_disk_temporary": false, "compression_location": "CPU_RAM", "status": "SAVED_AND_ROUNDTRIP_VERIFIED", "file_bytes": 446, "free_after_bytes": 53778558976, "roundtrip_pass": true}
+[LOSSLESS-VIDEO] Official scale appended without rewriting image/depth/pose arrays.
+test_native_scale_metadata_append_preserves_existing_members (__main__.StorageTests.test_native_scale_metadata_append_preserves_existing_members) ... ok
+test_no_object_pickle (__main__.StorageTests.test_no_object_pickle) ... ok
+test_no_overwrite (__main__.StorageTests.test_no_overwrite) ... ok
+test_write_race_stops_without_breaching_floor (__main__.StorageTests.test_write_race_stops_without_breaching_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.204s
+
+OK

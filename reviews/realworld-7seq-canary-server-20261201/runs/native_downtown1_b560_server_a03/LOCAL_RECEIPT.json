@@ -1,0 +1,197 @@
+{
+  "attempt": "native_downtown1_b560_server_a03",
+  "files": [
+    {
+      "relative_path": "attempt.json",
+      "bytes": 3672,
+      "sha256": "2d4b706eaaf5fb6f11185df5c60519c2a4dd1a31426e1ec45eb3ca4eacd8f6f0",
+      "mtime_ns": 1796104817524784046,
+      "inode": 1180784
+    },
+    {
+      "relative_path": "config.yaml",
+      "bytes": 1003,
+      "sha256": "6a6ae824cd597e04e24804d4df1b04d3a5b130db3d05b4e6c87fdcb8ef33ea8f",
+      "mtime_ns": 1796101906942617104,
+      "inode": 1180783
+    },
+    {
+      "relative_path": "logs/gpu_samples.jsonl",
+      "bytes": 333263,
+      "sha256": "b58dfe2615017ab513d625ff02cfb1ed98c4ce87c89545d7fb4df441d291b06e",
+      "mtime_ns": 1796104816260792384,
+      "inode": 1180786
+    },
+    {
+      "relative_path": "logs/stdout.log",
+      "bytes": 329423,
+      "sha256": "1aed2086ba8d3198f3a26785a91161a575e591d722b93d47d855262eff247725",
+      "mtime_ns": 1796104814360804917,
+      "inode": 1180785
+    },
+    {
+      "relative_path": "outputs/downtown1/cfg.yaml",
+      "bytes": 3545,
+      "sha256": "c1b726b60a0f6d9687673c717a9aafae4342cfeae84786fb48cfc1630acf1a70",
+      "mtime_ns": 1796101913610575449,
+      "inode": 1180788
+    },
+    {
+      "relative_path": "outputs/downtown1/events.out.tfevents.1796101915.jupyter-jbrlffe29wd3x49z.6485.0",
+      "bytes": 3761,
+      "sha256": "bf8b0d0befe841ad8c2a6c22c350ba69eb2fe0c9cac5e2e62168f67601f14588",
+      "mtime_ns": 1796101929450476496,
+      "inode": 1180790
+    },
+    {
+      "relative_path": "outputs/downtown1/timer_summary.csv",
+      "bytes": 325,
+      "sha256": "f6758d536c3449898472a767f868c232d872aa89a48f9986e1b65b5fe5b9b9ab",
+      "mtime_ns": 1796104813296811936,
+      "inode": 1180799
+    },
+    {
+      "relative_path": "outputs/downtown1/timestamps.txt",
+      "bytes": 26743,
+      "sha256": "24c8ef2e330fa82676dac08303f6cf6fefc9ca478dc6611f5876f27261e6581e",
+      "mtime_ns": 1796101913626575348,
+      "inode": 1180789
+    },
+    {
+      "relative_path": "outputs/downtown1/traj/est_poses_full.txt",
+      "bytes": 102176,
+      "sha256": "ff0826f850eead59a6ae3092cb1393ffca9af7ac29fae9a3039d2bac5d313a82",
+      "mtime_ns": 1796104813292811962,
+      "inode": 1180798
+    },
+    {
+      "relative_path": "outputs/downtown1/video.npz",
+      "bytes": 667430675,
+      "sha256": "0219a578dc64b0e8348e7b156e019d3e873d8bf42006fe2d1f0071467ed57a32",
+      "mtime_ns": 1796103554412849656,
+      "inode": 1180795
+    },
+    {
+      "relative_path": "outputs/downtown1/video.storage.json",
+      "bytes": 2169,
+      "sha256": "b0583d564ac168c6c3bbc94d5104916b0352bf3dbee76461d613074a3684f79e",
+      "mtime_ns": 1796103561880805434,
+      "inode": 1180796
+    }
+  ],
+  "file_count": 11,
+  "archive_path": "D:\\aaa\\GameCam-VO\\operations\\REALWORLD_7SEQ_SERVER_20261201\\native_downtown1_b560_server_a03.transfer.1796104853057796000.tar.gz",
+  "archive_sha256": "4a7eaf45aa10a41de070dbbf806d8bc9434bb84dd219979ee0301ce4f9f8e85f",
+  "archive_bytes": 665545356,
+  "total_bytes": 668236755,
+  "all_sha256_pass": true,
+  "record": {
+    "attempt_id": "native_downtown1_b560_server_a03",
+    "sequence": "downtown1",
+    "scene": "downtown1",
+    "group": "native",
+    "buffer": 560,
+    "seed": 43,
+    "expected_input_frames": 1427,
+    "command": [
+      "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/scripts/launch_droidw.py",
+      "--mode",
+      "native",
+      "--config",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a03/config.yaml"
+    ],
+    "cwd": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source",
+    "config_path": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a03/config.yaml",
+    "config_sha256": "6a6ae824cd597e04e24804d4df1b04d3a5b130db3d05b4e6c87fdcb8ef33ea8f",
+    "source_commit": "43c1425b7ea02633f87d70ed0d5fdf420b89a59e",
+    "source_semantic_diff_relevant": "CRLF/whitespace-only for the audited source/config set; preserved pre-existing worktree state",
+    "resolved_config": {
+      "scene": "downtown1",
+      "dataset": "droidw",
+      "stride": 1,
+      "buffer": 560,
+      "input_folder": "/root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown1",
+      "output": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_downtown1_b560_server_a03/outputs",
+      "metric_depth_reg": true,
+      "uncertainty_activate": true,
+      "enable_opt_dyn_mask": true,
+      "uncertainty_visualize": false,
+      "mapping_enable": false,
+      "final_ba": true,
+      "save_gt_poses": true
+    },
+    "config_contract_assertions": {
+      "scene": true,
+      "dataset": true,
+      "stride": true,
+      "buffer": true,
+      "metric_depth_reg": true,
+      "uncertainty_plumbing_active": true,
+      "uba_switch": true,
+      "visualization_disabled": true,
+      "mapping_disabled": true,
+      "final_ba_preserved": true,
+      "save_gt_enabled": true
+    },
+    "droid_checkpoint_sha256_before": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "start_time_local": "2026-12-01T13:11:46.994899+08:00",
+    "disk_free_before_bytes": 11935309824,
+    "remote_connections_attempted": true,
+    "downloads_allowed": false,
+    "single_process_tracking_compatibility_mode": true,
+    "single_process_mode_source_comment": "Same isolated single-worker execution mode as the local canary; no CUDA IPC transfer.",
+    "status": "COMPLETE",
+    "gpu_before": {
+      "timestamp": "2026/12/01 13:11:47.081",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 0
+    },
+    "pid": 6485,
+    "exit_code": 0,
+    "elapsed_seconds": 2910.173,
+    "gpu_after": {
+      "timestamp": "2026/12/01 14:00:17.308",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 100
+    },
+    "gpu_peak_used_mib": 11755,
+    "gpu_min_free_mib": 12370,
+    "gpu_sample_count": 2319,
+    "disk_free_after_bytes": 11267018752,
+    "droid_checkpoint_sha256_after": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "end_time_local": "2026-12-01T14:00:17.338802+08:00",
+    "artifacts": {
+      "artifacts_ok": true,
+      "video_npz_keys": [
+        "droid_disps",
+        "droid_disps_up",
+        "images",
+        "intrinsics",
+        "mono_disps",
+        "poses",
+        "timestamps",
+        "tum_poses",
+        "uncertainties"
+      ],
+      "video_npz_keyframes": 391,
+      "video_npz_poses_shape": [
+        391,
+        4,
+        4
+      ],
+      "full_trajectory_rows": 1427,
+      "full_trajectory_finite_rows": 1427,
+      "expected_rgb_count": 1427,
+      "timestamps_monotonic": true,
+      "gt_poses_exists": false,
+      "input_timestamps_exists": true
+    },
+    "preflight_memory_near_limit": false
+  },
+  "received_unix": 1796104929.1881976
+}

@@ -1,0 +1,52 @@
+{
+  "attempt_id": "native_downtown1_b560_server_a03",
+  "native_gt_orientation_convention": "Official evaluator reads xyzw without a body-camera extrinsic and evaluates translation ATE only. This diagnostic does not change it.",
+  "increments_deg": {
+    "1": {
+      "gt": {
+        "min": 0.46555825478342633,
+        "median": 3.645359723960138,
+        "p95": 8.548856082288056,
+        "max": 13.447251972358966
+      },
+      "est": {
+        "min": 0.3898695106236343,
+        "median": 3.46654004050111,
+        "p95": 8.439015839988416,
+        "max": 12.891361521691188
+      },
+      "relative_error": {
+        "min": 0.4273834220742745,
+        "median": 4.736258652478098,
+        "p95": 11.706143551545992,
+        "max": 19.52621640907241
+      }
+    },
+    "15": {
+      "gt": {
+        "min": 1.5420970218627732,
+        "median": 22.937347781974253,
+        "p95": 75.62049726579028,
+        "max": 109.90440585412757
+      },
+      "est": {
+        "min": 0.45259965657554,
+        "median": 22.70698898690688,
+        "p95": 76.86414328282693,
+        "max": 110.58416971931028
+      },
+      "relative_error": {
+        "min": 1.4643357589189707,
+        "median": 33.67910714139204,
+        "p95": 112.53210650104444,
+        "max": 159.16398834321427
+      }
+    }
+  },
+  "post_position_alignment_basis_variation_from_first_deg": {
+    "median": 1.387914774859528,
+    "p95": 3.317342279531386
+  },
+  "no_metric_or_GT_changes": true,
+  "meaning": "Raw rotational RPE reported under released GT orientation; independent camera-frame convention not established by translation-only official scoring."
+}

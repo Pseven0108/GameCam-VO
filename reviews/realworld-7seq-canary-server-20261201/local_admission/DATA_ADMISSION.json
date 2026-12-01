@@ -1,0 +1,386 @@
+{
+  "task": "REALWORLD_7SEQ_CANARY",
+  "local_only": true,
+  "remote_connections": 0,
+  "dataset_downloads": 0,
+  "source_archives_modified": false,
+  "production_source_modified": false,
+  "production_weights_modified": false,
+  "sequences": [
+    {
+      "dataset": "DROID-W",
+      "sequence": "downtown1",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/DROID-W/archives/DROID-W.zip",
+      "archive_bytes": 8485995201,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/DROIDW/downtown1.yaml",
+      "source_resolution_wh": [
+        1600,
+        1200
+      ],
+      "intrinsics_original": {
+        "fx": 893.342715,
+        "fy": 894.663808,
+        "cx": 778.820175,
+        "cy": 588.956733
+      },
+      "intrinsics_output_resolution_wh": [
+        480,
+        360
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 8,
+        "W_edge": 8
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/DROID-W/downtown1",
+      "selected_uncompressed_bytes": 869030327,
+      "source_file_count": 1428,
+      "decoded_image_files": 1427,
+      "image_resolution_histogram": {
+        "1600x1200": 1427
+      },
+      "image_mode_histogram": {
+        "RGB": 1427
+      },
+      "rgb_resolution_expected_wh": [
+        1600,
+        1200
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 1427,
+      "groundtruth_records": 689,
+      "gt_pose_records_valid": 689,
+      "evaluator_sync_max_diff_s": 0.1,
+      "evaluator_matched_pose_image_pairs": 689,
+      "evaluator_gt_coverage": 1.0,
+      "evaluator_unique_rgb_records_matched": 689,
+      "evaluator_rgb_coverage": 0.48283111422564823,
+      "exact_timestamp_matches_lt_1us": 0,
+      "matches_within_5ms": 133,
+      "matches_within_20ms": 537,
+      "nearest_dt_mean_s": 0.03724603579440314,
+      "nearest_dt_p95_s": 0.049062490463256836,
+      "nearest_dt_max_s": 1.297067642211914
+    },
+    {
+      "dataset": "DROID-W",
+      "sequence": "downtown3",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/DROID-W/archives/DROID-W.zip",
+      "archive_bytes": 8485995201,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/DROIDW/downtown3.yaml",
+      "source_resolution_wh": [
+        1600,
+        1200
+      ],
+      "intrinsics_original": {
+        "fx": 893.342715,
+        "fy": 894.663808,
+        "cx": 778.820175,
+        "cy": 588.956733
+      },
+      "intrinsics_output_resolution_wh": [
+        480,
+        360
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 8,
+        "W_edge": 8
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/DROID-W/downtown3",
+      "selected_uncompressed_bytes": 806668197,
+      "source_file_count": 1439,
+      "decoded_image_files": 1438,
+      "image_resolution_histogram": {
+        "1600x1200": 1438
+      },
+      "image_mode_histogram": {
+        "RGB": 1438
+      },
+      "rgb_resolution_expected_wh": [
+        1600,
+        1200
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 1438,
+      "groundtruth_records": 682,
+      "gt_pose_records_valid": 682,
+      "evaluator_sync_max_diff_s": 0.1,
+      "evaluator_matched_pose_image_pairs": 682,
+      "evaluator_gt_coverage": 1.0,
+      "evaluator_unique_rgb_records_matched": 682,
+      "evaluator_rgb_coverage": 0.47426981919332406,
+      "exact_timestamp_matches_lt_1us": 0,
+      "matches_within_5ms": 0,
+      "matches_within_20ms": 0,
+      "nearest_dt_mean_s": 0.0478853962185983,
+      "nearest_dt_p95_s": 0.07751965522766113,
+      "nearest_dt_max_s": 1.077540397644043
+    },
+    {
+      "dataset": "TUM_RGBD",
+      "sequence": "rgbd_dataset_freiburg3_walking_xyz",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/TUM_RGBD/archives/rgbd_dataset_freiburg3_walking_xyz.tgz",
+      "archive_bytes": 527550055,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/TUM_RGBD/freiburg3_walking_xyz.yaml",
+      "source_resolution_wh": [
+        640,
+        480
+      ],
+      "intrinsics_original": {
+        "fx": 535.4,
+        "fy": 539.2,
+        "cx": 320.1,
+        "cy": 247.6
+      },
+      "intrinsics_output_resolution_wh": [
+        512,
+        384
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 8,
+        "W_edge": 8
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/TUM_RGBD/rgbd_dataset_freiburg3_walking_xyz",
+      "selected_uncompressed_bytes": 572286621,
+      "source_file_count": 1696,
+      "decoded_image_files": 1692,
+      "image_resolution_histogram": {
+        "640x480": 1692
+      },
+      "image_mode_histogram": {
+        "I;16": 833,
+        "RGB": 859
+      },
+      "rgb_resolution_expected_wh": [
+        640,
+        480
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 859,
+      "depth_records": 833,
+      "groundtruth_records": 2884,
+      "pose_file": "groundtruth.txt",
+      "pose_records_valid": 2884,
+      "associated_rgb_depth_pose": 858,
+      "official_loader_input_frames_at_60hz": 858,
+      "rgb_to_depth_dt_max_s": 0.034065961837768555,
+      "rgb_to_pose_dt_max_s": 0.045773983001708984,
+      "max_dt_threshold_s": 0.08,
+      "loader_frame_rate_hz": 60.0,
+      "missing_referenced_files": 0
+    },
+    {
+      "dataset": "TUM_RGBD",
+      "sequence": "rgbd_dataset_freiburg3_walking_halfsphere",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/TUM_RGBD/archives/rgbd_dataset_freiburg3_walking_halfsphere.tgz",
+      "archive_bytes": 639559931,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/TUM_RGBD/freiburg3_walking_halfsphere.yaml",
+      "source_resolution_wh": [
+        640,
+        480
+      ],
+      "intrinsics_original": {
+        "fx": 535.4,
+        "fy": 539.2,
+        "cx": 320.1,
+        "cy": 247.6
+      },
+      "intrinsics_output_resolution_wh": [
+        512,
+        384
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 8,
+        "W_edge": 8
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/TUM_RGBD/rgbd_dataset_freiburg3_walking_halfsphere",
+      "selected_uncompressed_bytes": 692320619,
+      "source_file_count": 2100,
+      "decoded_image_files": 2096,
+      "image_resolution_histogram": {
+        "640x480": 2096
+      },
+      "image_mode_histogram": {
+        "I;16": 1029,
+        "RGB": 1067
+      },
+      "rgb_resolution_expected_wh": [
+        640,
+        480
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 1067,
+      "depth_records": 1029,
+      "groundtruth_records": 3582,
+      "pose_file": "groundtruth.txt",
+      "pose_records_valid": 3582,
+      "associated_rgb_depth_pose": 1065,
+      "official_loader_input_frames_at_60hz": 1065,
+      "rgb_to_depth_dt_max_s": 0.03253316879272461,
+      "rgb_to_pose_dt_max_s": 0.04869699478149414,
+      "max_dt_threshold_s": 0.08,
+      "loader_frame_rate_hz": 60.0,
+      "missing_referenced_files": 0
+    },
+    {
+      "dataset": "Bonn",
+      "sequence": "rgbd_bonn_crowd",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/Bonn/archives/rgbd_bonn_crowd.zip",
+      "archive_bytes": 515941922,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/Bonn/bonn_crowd.yaml",
+      "source_resolution_wh": [
+        640,
+        480
+      ],
+      "intrinsics_original": {
+        "fx": 542.822841,
+        "fy": 542.57687,
+        "cx": 315.59352,
+        "cy": 237.756098
+      },
+      "intrinsics_output_resolution_wh": [
+        512,
+        384
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 0,
+        "W_edge": 0
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/Bonn/rgbd_bonn_crowd",
+      "selected_uncompressed_bytes": 530241361,
+      "source_file_count": 1858,
+      "decoded_image_files": 1855,
+      "image_resolution_histogram": {
+        "640x480": 1855
+      },
+      "image_mode_histogram": {
+        "I;16": 927,
+        "RGB": 928
+      },
+      "rgb_resolution_expected_wh": [
+        640,
+        480
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 928,
+      "depth_records": 933,
+      "groundtruth_records": 933,
+      "pose_file": "groundtruth.txt",
+      "pose_records_valid": 933,
+      "associated_rgb_depth_pose": 928,
+      "official_loader_input_frames_at_60hz": 928,
+      "rgb_to_depth_dt_max_s": 0.0227200984954834,
+      "rgb_to_pose_dt_max_s": 0.025600194931030273,
+      "max_dt_threshold_s": 0.08,
+      "loader_frame_rate_hz": 60.0,
+      "missing_referenced_files": 0
+    },
+    {
+      "dataset": "Bonn",
+      "sequence": "rgbd_bonn_balloon",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/Bonn/archives/rgbd_bonn_balloon.zip",
+      "archive_bytes": 243818512,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/Bonn/bonn_balloon.yaml",
+      "source_resolution_wh": [
+        640,
+        480
+      ],
+      "intrinsics_original": {
+        "fx": 542.822841,
+        "fy": 542.57687,
+        "cx": 315.59352,
+        "cy": 237.756098
+      },
+      "intrinsics_output_resolution_wh": [
+        512,
+        384
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 0,
+        "W_edge": 0
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/datasets/Bonn/rgbd_bonn_balloon",
+      "selected_uncompressed_bytes": 250393617,
+      "source_file_count": 880,
+      "decoded_image_files": 877,
+      "image_resolution_histogram": {
+        "640x480": 877
+      },
+      "image_mode_histogram": {
+        "I;16": 438,
+        "RGB": 439
+      },
+      "rgb_resolution_expected_wh": [
+        640,
+        480
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 439,
+      "depth_records": 440,
+      "groundtruth_records": 441,
+      "pose_file": "groundtruth.txt",
+      "pose_records_valid": 441,
+      "associated_rgb_depth_pose": 439,
+      "official_loader_input_frames_at_60hz": 439,
+      "rgb_to_depth_dt_max_s": 0.029360055923461914,
+      "rgb_to_pose_dt_max_s": 0.04809999465942383,
+      "max_dt_threshold_s": 0.08,
+      "loader_frame_rate_hz": 60.0,
+      "missing_referenced_files": 0
+    },
+    {
+      "dataset": "TUM_RGBD",
+      "sequence": "rgbd_dataset_freiburg3_sitting_static",
+      "source_archive": "/mnt/d/aaa/GameCam-VO/datasets/TUM_RGBD/archives/rgbd_dataset_freiburg3_sitting_static.tgz",
+      "archive_bytes": 443506009,
+      "config_template": "/mnt/d/aaa/GameCam-VO/baselines/droid_w/upstream/configs/Dynamic/TUM_RGBD/freiburg3_sitting_halfsphere_static.yaml",
+      "source_resolution_wh": [
+        640,
+        480
+      ],
+      "intrinsics_original": {
+        "fx": 535.4,
+        "fy": 539.2,
+        "cx": 320.1,
+        "cy": 247.6
+      },
+      "intrinsics_output_resolution_wh": [
+        512,
+        384
+      ],
+      "intrinsics_resize_crop_contract": {
+        "H_edge": 8,
+        "W_edge": 8
+      },
+      "data_root": "/mnt/d/aaa/GameCam-VO/experiments/REALWORLD_7SEQ_CANARY_20261201_R1/data_attempt02/TUM_RGBD/rgbd_dataset_freiburg3_sitting_static",
+      "selected_uncompressed_bytes": 478447608,
+      "source_file_count": 1397,
+      "decoded_image_files": 1393,
+      "image_resolution_histogram": {
+        "640x480": 1393
+      },
+      "image_mode_histogram": {
+        "I;16": 686,
+        "RGB": 707
+      },
+      "rgb_resolution_expected_wh": [
+        640,
+        480
+      ],
+      "decode_status": "PASS",
+      "rgb_records": 707,
+      "depth_records": 686,
+      "groundtruth_records": 2364,
+      "pose_file": "groundtruth.txt",
+      "pose_records_valid": 2364,
+      "associated_rgb_depth_pose": 705,
+      "official_loader_input_frames_at_60hz": 705,
+      "rgb_to_depth_dt_max_s": 0.03482198715209961,
+      "rgb_to_pose_dt_max_s": 0.07241201400756836,
+      "max_dt_threshold_s": 0.08,
+      "loader_frame_rate_hz": 60.0,
+      "missing_referenced_files": 0
+    }
+  ],
+  "extraction_total_uncompressed_bytes": 3948994733,
+  "minimum_free_space_guard_bytes": 10737418240
+}

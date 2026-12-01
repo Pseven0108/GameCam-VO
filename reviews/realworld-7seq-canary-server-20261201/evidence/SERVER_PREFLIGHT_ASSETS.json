@@ -1,0 +1,52 @@
+{
+  "status": "ASSETS_VERIFIED",
+  "remote_root": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912",
+  "weights": [
+    {
+      "name": "droid.pth",
+      "path": "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth",
+      "sha256": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+      "bytes": 16061701
+    },
+    {
+      "name": "metric_depth_vit_large_800k.pth",
+      "path": "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/torch_hub/checkpoints/metric_depth_vit_large_800k.pth",
+      "sha256": "15328ffc42b528b95f188687418f6f03b3f123eb34ccdbd686c112abbea6d972",
+      "bytes": 1647972663
+    },
+    {
+      "name": "dinov2_reg_small_finetuned.pth",
+      "path": "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/torch_hub/checkpoints/dinov2_reg_small_finetuned.pth",
+      "sha256": "09db495b0788df23591de1bc9ccb721b182dfb511136398a2caed3896a39c8e4",
+      "bytes": 88283296
+    }
+  ],
+  "datasets": [
+    {
+      "name": "downtown1",
+      "verified_files": 1428,
+      "reused_existing": true,
+      "path": "/root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown1"
+    },
+    {
+      "name": "downtown3",
+      "verified_files": 1439,
+      "reused_existing": true,
+      "path": "/root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown3"
+    }
+  ],
+  "environment": {
+    "torch": "2.1.0+cu118",
+    "cuda": "11.8",
+    "extension": "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/droid_backends.cpython-310-x86_64-linux-gnu.so",
+    "torch_amp_autocast_available": true
+  },
+  "extension_sha256": "6dcf8de36cadc2174023b649b026f04e61b1231420d98763cc5aa3b294a91c3e",
+  "disk_free_bytes": 11935997952,
+  "storage_floor_bytes": 10737418240,
+  "server_python": "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+  "concurrency": 1,
+  "baseline_source_commit": "43c1425b7ea02633f87d70ed0d5fdf420b89a59e",
+  "cuda_rebuilt": false,
+  "production_sources_modified": false
+}

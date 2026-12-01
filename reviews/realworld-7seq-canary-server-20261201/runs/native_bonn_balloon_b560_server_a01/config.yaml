@@ -1,0 +1,36 @@
+inherit_from: /root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/configs/Dynamic/Bonn/bonn_balloon.yaml
+scene: rgbd_bonn_balloon
+dataset: bonn_dynamic
+stride: 1
+max_frames: -1
+setup_seed: 43
+device: cuda:0
+fast_mode: true
+debug: false
+gui: false
+droidvis: false
+save_gt_poses: true
+data:
+  input_folder: /root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/staging/bonn_balloon
+  output: /root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/native_bonn_balloon_b560_server_a01/outputs
+mono_prior:
+  save_depth: false
+  save_feature: false
+traj_filler:
+  use_dino_features: false
+mapping:
+  enable: false
+  online_plotting: false
+  eval_before_final_ba: false
+tracking:
+  buffer: 560
+  pretrained: /root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth
+  frontend:
+    enable_opt_dyn_mask: true
+  backend:
+    final_ba: true
+    metric_depth_reg: true
+  uncertainty_params:
+    activate: true
+    visualize: false
+run_arm: NATIVE_DROID_W_D1_W1_U1

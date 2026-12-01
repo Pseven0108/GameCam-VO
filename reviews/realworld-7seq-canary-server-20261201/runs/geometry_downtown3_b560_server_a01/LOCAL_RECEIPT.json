@@ -1,0 +1,204 @@
+{
+  "attempt": "geometry_downtown3_b560_server_a01",
+  "files": [
+    {
+      "relative_path": "ARM_CONTROL_RECEIPT.json",
+      "bytes": 227,
+      "sha256": "ab84c46d5d3235efd2cd30427b4ffc5713c89e0da4553325b48f2ea3e6de5130",
+      "mtime_ns": 1796116905713905952,
+      "inode": 1180872
+    },
+    {
+      "relative_path": "attempt.json",
+      "bytes": 3685,
+      "sha256": "806da8e1580cea342c5b609662681f2000c6f44ff3ebecea38a28860a7969485",
+      "mtime_ns": 1796116908145889129,
+      "inode": 1180857
+    },
+    {
+      "relative_path": "config.yaml",
+      "bytes": 1037,
+      "sha256": "b5fbc871ab2a597c28c2d65836cd25ea043479f0fef6411b944f16183d48301b",
+      "mtime_ns": 1796114118820832676,
+      "inode": 1180856
+    },
+    {
+      "relative_path": "logs/gpu_samples.jsonl",
+      "bytes": 314018,
+      "sha256": "e6c58d55c8c52705ab7a99ef67fd50f35672fe612f50299025f2f0ceb8891b6f",
+      "mtime_ns": 1796116906929897541,
+      "inode": 1180859
+    },
+    {
+      "relative_path": "logs/stdout.log",
+      "bytes": 330976,
+      "sha256": "56018922daee4222d136e741f2f51c36380704855c97763610aa02a1aad42a32",
+      "mtime_ns": 1796116905713905952,
+      "inode": 1180858
+    },
+    {
+      "relative_path": "outputs/downtown3/cfg.yaml",
+      "bytes": 3579,
+      "sha256": "37088258b25379271d02a66c1acaf2ff97765059109b8807704aa8427ae97647",
+      "mtime_ns": 1796114125076793043,
+      "inode": 1180861
+    },
+    {
+      "relative_path": "outputs/downtown3/events.out.tfevents.1796114127.jupyter-jbrlffe29wd3x49z.41547.0",
+      "bytes": 3795,
+      "sha256": "1aeee11d6fd07bf4cbc57c3a815d76041c85758565c6a619a0ce2f47a258d28a",
+      "mtime_ns": 1796114127436778092,
+      "inode": 1180863
+    },
+    {
+      "relative_path": "outputs/downtown3/timer_summary.csv",
+      "bytes": 219,
+      "sha256": "49ef0563fcfd80e06b933c9d21e57cd07e973752f517e31b196815e792f7d66c",
+      "mtime_ns": 1796116904473914529,
+      "inode": 1180871
+    },
+    {
+      "relative_path": "outputs/downtown3/timestamps.txt",
+      "bytes": 26966,
+      "sha256": "e8aaaffeb72aa7b699ca5e6434f0945be3af7283d28d195b060162547e40b0c2",
+      "mtime_ns": 1796114125108792840,
+      "inode": 1180862
+    },
+    {
+      "relative_path": "outputs/downtown3/traj/est_poses_full.txt",
+      "bytes": 102845,
+      "sha256": "9fdaf0bcf3f9b6d06700e1e662f9a7afd9ef12090df607cf49277215980dc57d",
+      "mtime_ns": 1796116904473914529,
+      "inode": 1180870
+    },
+    {
+      "relative_path": "outputs/downtown3/video.npz",
+      "bytes": 458450481,
+      "sha256": "17cf2cacefa7fccef1fff2d08cb0af8abf8356bdd79984ad4db571473a741e8f",
+      "mtime_ns": 1796115636646738039,
+      "inode": 1180867
+    },
+    {
+      "relative_path": "outputs/downtown3/video.storage.json",
+      "bytes": 2282,
+      "sha256": "9f1ffdc915a42fd828348014f874933883047db588b4ca2fba38667b4ac698dc",
+      "mtime_ns": 1796115643422691897,
+      "inode": 1180868
+    }
+  ],
+  "file_count": 12,
+  "archive_path": "D:\\aaa\\GameCam-VO\\operations\\REALWORLD_7SEQ_SERVER_20261201\\geometry_downtown3_b560_server_a01.transfer.1796116921947514800.tar.gz",
+  "archive_sha256": "daa88877d7ea600478a6047aaf37dc0f8b12c99842a0fae9926f13e5fcfb21a0",
+  "archive_bytes": 456092528,
+  "total_bytes": 459240110,
+  "all_sha256_pass": true,
+  "record": {
+    "attempt_id": "geometry_downtown3_b560_server_a01",
+    "sequence": "downtown3",
+    "scene": "downtown3",
+    "group": "geometry",
+    "buffer": 560,
+    "seed": 43,
+    "expected_input_frames": 1438,
+    "command": [
+      "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/scripts/launch_droidw.py",
+      "--mode",
+      "geometry",
+      "--config",
+      "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/geometry_downtown3_b560_server_a01/config.yaml"
+    ],
+    "cwd": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source",
+    "config_path": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/geometry_downtown3_b560_server_a01/config.yaml",
+    "config_sha256": "b5fbc871ab2a597c28c2d65836cd25ea043479f0fef6411b944f16183d48301b",
+    "source_commit": "43c1425b7ea02633f87d70ed0d5fdf420b89a59e",
+    "source_semantic_diff_relevant": "CRLF/whitespace-only for the audited source/config set; preserved pre-existing worktree state",
+    "resolved_config": {
+      "scene": "downtown3",
+      "dataset": "droidw",
+      "stride": 1,
+      "buffer": 560,
+      "input_folder": "/root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown3",
+      "output": "/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/runs/geometry_downtown3_b560_server_a01/outputs",
+      "metric_depth_reg": false,
+      "uncertainty_activate": true,
+      "enable_opt_dyn_mask": false,
+      "uncertainty_visualize": false,
+      "mapping_enable": false,
+      "final_ba": true,
+      "save_gt_poses": true
+    },
+    "config_contract_assertions": {
+      "scene": true,
+      "dataset": true,
+      "stride": true,
+      "buffer": true,
+      "metric_depth_reg": true,
+      "uncertainty_plumbing_active": true,
+      "uba_switch": true,
+      "visualization_disabled": true,
+      "mapping_disabled": true,
+      "final_ba_preserved": true,
+      "save_gt_enabled": true
+    },
+    "droid_checkpoint_sha256_before": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "start_time_local": "2026-12-01T16:35:18.869839+08:00",
+    "disk_free_before_bytes": 11929636864,
+    "remote_connections_attempted": true,
+    "downloads_allowed": false,
+    "single_process_tracking_compatibility_mode": true,
+    "single_process_mode_source_comment": "Same isolated single-worker execution mode as the local canary; no CUDA IPC transfer.",
+    "status": "COMPLETE",
+    "gpu_before": {
+      "timestamp": "2026/12/01 16:35:18.985",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 0
+    },
+    "pid": 41547,
+    "exit_code": 0,
+    "elapsed_seconds": 2788.936,
+    "gpu_after": {
+      "timestamp": "2026/12/01 17:21:47.972",
+      "total_mib": 24576,
+      "used_mib": 0,
+      "free_mib": 24125,
+      "gpu_util_percent": 73
+    },
+    "gpu_peak_used_mib": 9857,
+    "gpu_min_free_mib": 14268,
+    "gpu_sample_count": 2187,
+    "disk_free_after_bytes": 11470340096,
+    "droid_checkpoint_sha256_after": "46476ef64cde45a97504910d6f3de2eef7b398ec1c6e4e668815c29076024526",
+    "end_time_local": "2026-12-01T17:21:48.002579+08:00",
+    "artifacts": {
+      "artifacts_ok": true,
+      "video_npz_keys": [
+        "droid_disps",
+        "droid_disps_up",
+        "images",
+        "intrinsics",
+        "mono_disps",
+        "poses",
+        "timestamps",
+        "tum_poses",
+        "uncertainties"
+      ],
+      "video_npz_keyframes": 403,
+      "video_npz_poses_shape": [
+        403,
+        4,
+        4
+      ],
+      "full_trajectory_rows": 1438,
+      "full_trajectory_finite_rows": 1438,
+      "expected_rgb_count": 1438,
+      "timestamps_monotonic": true,
+      "gt_poses_exists": false,
+      "input_timestamps_exists": true
+    },
+    "preflight_memory_near_limit": false
+  },
+  "received_unix": 1796116946.0661633
+}

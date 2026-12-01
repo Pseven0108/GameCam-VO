@@ -1,0 +1,1 @@
+历史Native未捕获前端逐事件状态及首次输出时间，因此本阶段Native在线因果尺度为N/A。最终地图只用于OFFLINE_GLOBAL_SCALE。

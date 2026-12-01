@@ -1,0 +1,64 @@
+{
+  "codec": "numpy.savez_compressed",
+  "attempted_compressions": [
+    {
+      "codec": "numpy.savez_compressed",
+      "bytes": 117571
+    }
+  ],
+  "logical_bytes": 130185,
+  "compressed_bytes": 117571,
+  "free_before_bytes": 11833286656,
+  "floor_bytes": 10737418240,
+  "margin_bytes": 16777216,
+  "arrays": {
+    "timestamps": {
+      "shape": [
+        12
+      ],
+      "dtype": "float32",
+      "sha256": "f03f651dce1227b7a2d17d7999e70825d9a5ddba0e88bff4e20478422710a7bb"
+    },
+    "poses_w2c": {
+      "shape": [
+        12,
+        7
+      ],
+      "dtype": "float32",
+      "sha256": "5933f3d58034172be734216f7609b8d7f1ef223f57aa65132efd7968ecf5cd68"
+    },
+    "disps": {
+      "shape": [
+        12,
+        45,
+        60
+      ],
+      "dtype": "float32",
+      "sha256": "65a4c4c5c1fd7b97db9bb5f177cbcc4492fe5938f600fc1c900ba80e71a673ae"
+    },
+    "K_low": {
+      "shape": [
+        12,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "3722344220270c43a30e8c693df46ea29543357346ad2b7e6d726f6b38a9f791"
+    },
+    "input_timestamp": {
+      "shape": [],
+      "dtype": "int64",
+      "sha256": "12661143f3fc3d4a9524b7e54fa7bd3444f6e0d92cf85499410b74de2d89b6a0"
+    },
+    "excluded_current_candidate": {
+      "shape": [],
+      "dtype": "bool",
+      "sha256": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a"
+    }
+  },
+  "uncompressed_disk_temporary": false,
+  "compression_location": "CPU_RAM",
+  "status": "SAVED_AND_ROUNDTRIP_VERIFIED",
+  "file_bytes": 117571,
+  "free_after_bytes": 11833167872,
+  "roundtrip_pass": true
+}

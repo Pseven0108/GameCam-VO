@@ -1,0 +1,100 @@
+{
+  "codec": "numpy.savez_compressed",
+  "attempted_compressions": [
+    {
+      "codec": "numpy.savez_compressed",
+      "bytes": 689383069
+    }
+  ],
+  "logical_bytes": 1398040224,
+  "compressed_bytes": 689383069,
+  "free_before_bytes": 11746746368,
+  "floor_bytes": 10737418240,
+  "margin_bytes": 16777216,
+  "arrays": {
+    "timestamps": {
+      "shape": [
+        402
+      ],
+      "dtype": "float32",
+      "sha256": "1d071addf489c6cf3329a0d81ffca36f37dbd8dca4a6cc29ef8c162cd39cdb4d"
+    },
+    "images": {
+      "shape": [
+        402,
+        3,
+        360,
+        480
+      ],
+      "dtype": "float32",
+      "sha256": "264d1cdf1c51c05052c650de4789ba294a8dbbd6a023f9c68ccf14059cc94cd5"
+    },
+    "poses": {
+      "shape": [
+        402,
+        4,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "74571855b7b7a20959034dac68de48f273b4fb5a1f5c93a8571d32836f7de054"
+    },
+    "tum_poses": {
+      "shape": [
+        402,
+        7
+      ],
+      "dtype": "float32",
+      "sha256": "f315dc68c5a190ef4f07bbdade10974337d747ea03407b5f3fc52905cd55dec5"
+    },
+    "mono_disps": {
+      "shape": [
+        402,
+        360,
+        480
+      ],
+      "dtype": "float32",
+      "sha256": "1afa1294734d1024bb594e9a1b553734f88219ab45c31e78b237ca3ee0d644c6"
+    },
+    "droid_disps_up": {
+      "shape": [
+        402,
+        360,
+        480
+      ],
+      "dtype": "float32",
+      "sha256": "0500cdbb4616f6db42e7fe46429268d2b3608bab8344a9115c5e9216063c2442"
+    },
+    "droid_disps": {
+      "shape": [
+        402,
+        45,
+        60
+      ],
+      "dtype": "float32",
+      "sha256": "85cdb80f8c004074aa181d77c827b2c75f26f2b043dac5efec898245f80fd91d"
+    },
+    "intrinsics": {
+      "shape": [
+        402,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "d004fca956c40603ce535bfd8645d658dff578eac6444a0dc0dad5d87fb70ecf"
+    },
+    "uncertainties": {
+      "shape": [
+        402,
+        45,
+        60
+      ],
+      "dtype": "float32",
+      "sha256": "dbb89598ee2374ebbd82fd3371714b4fc00a11088d0490b329d80a1916a8680d"
+    }
+  },
+  "uncompressed_disk_temporary": false,
+  "compression_location": "CPU_RAM",
+  "status": "SAVED_AND_ROUNDTRIP_VERIFIED",
+  "file_bytes": 689383069,
+  "free_after_bytes": 11057352704,
+  "roundtrip_pass": true
+}

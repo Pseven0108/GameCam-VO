@@ -1,0 +1,54 @@
+{
+  "codec": "numpy.savez_compressed",
+  "attempted_compressions": [
+    {
+      "codec": "numpy.savez_compressed",
+      "bytes": 3743377
+    }
+  ],
+  "logical_bytes": 4209024,
+  "compressed_bytes": 3743377,
+  "free_before_bytes": 11755651072,
+  "floor_bytes": 10737418240,
+  "margin_bytes": 16777216,
+  "arrays": {
+    "timestamps": {
+      "shape": [
+        388
+      ],
+      "dtype": "float32",
+      "sha256": "700a498fc7fdfbc573121a8e705b6399ba9e3bc0a09901df50cbdac6a4348927"
+    },
+    "poses_w2c": {
+      "shape": [
+        388,
+        7
+      ],
+      "dtype": "float32",
+      "sha256": "1e639b42b7c1d936c95ab336f3075889e577d04727a31bee1ef367a7526748d0"
+    },
+    "disps": {
+      "shape": [
+        388,
+        45,
+        60
+      ],
+      "dtype": "float32",
+      "sha256": "30de02953ea16a04311f3679d50bfcbe2ad55f447a29396f9c06f73e7aa605b2"
+    },
+    "K_low": {
+      "shape": [
+        388,
+        4
+      ],
+      "dtype": "float32",
+      "sha256": "34f7b726baa1465a7d15e9f47a988e0f483b05efb6e28493d99247884d850196"
+    }
+  },
+  "uncompressed_disk_temporary": false,
+  "compression_location": "CPU_RAM",
+  "status": "SAVED_AND_ROUNDTRIP_VERIFIED",
+  "file_bytes": 3743377,
+  "free_after_bytes": 11751907328,
+  "roundtrip_pass": true
+}

@@ -1,0 +1,36 @@
+inherit_from: /root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/configs/Dynamic/DROIDW/downtown3.yaml
+scene: downtown3
+dataset: droidw
+stride: 1
+max_frames: -1
+setup_seed: 43
+device: cuda:0
+fast_mode: true
+debug: false
+gui: false
+droidvis: false
+save_gt_poses: true
+data:
+  input_folder: /root/rivermind-data/DROIDW_ORIGINAL_DOMAIN_REPRODUCTION_R1/datasets/DROID-W/downtown3
+  output: /root/rivermind-data/CLEAN_LATEST_REALWORLD_E1_20261201/runs/e1_downtown3_b560_s43_a01/outputs
+mono_prior:
+  save_depth: false
+  save_feature: false
+traj_filler:
+  use_dino_features: false
+mapping:
+  enable: false
+  online_plotting: false
+  eval_before_final_ba: false
+tracking:
+  buffer: 560
+  pretrained: /root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth
+  frontend:
+    enable_opt_dyn_mask: true
+  backend:
+    final_ba: true
+    metric_depth_reg: true
+  uncertainty_params:
+    activate: true
+    visualize: false
+run_arm: E1_D0_FRONTEND_MAIN_LOOP_W1_U1

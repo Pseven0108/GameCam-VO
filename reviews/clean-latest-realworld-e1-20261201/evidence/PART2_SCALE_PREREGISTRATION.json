@@ -1,0 +1,73 @@
+{
+  "time_unix": 1796123194.0482492,
+  "GT_used_for_fit": false,
+  "GT_used_for_thresholds": false,
+  "threshold": 0.11486409730327682,
+  "minimum_admitted_frames": 5,
+  "observation_window": 12,
+  "clean_history_capacity": 80,
+  "first_event": "SKIP",
+  "history_updates": "LATEST_PER_TIMESTAMP_ONLY_FROM_ADMITTED_CLEAN_WINDOW",
+  "scale_output": "CAUSAL_TRANSLATION_INCREMENTS_AT_TRUE_EMISSION_TIME",
+  "final_uniform_diagnostic": "TERMINAL_CAUSAL_SCALE_OFFLINE_NOT_AN_ONLINE_TRAJECTORY",
+  "native_causal": "UNAVAILABLE_NO_HISTORICAL_ONLINE_STATE",
+  "inference": {
+    "source": "EXISTING_LOCAL_UNIDEPTHV2_CACHE_AND_WEIGHTS",
+    "batch": 1,
+    "precision": "FP32",
+    "resolution_level": 0,
+    "explicit_K_out": true,
+    "new_model_downloads": 0
+  },
+  "K_out": {
+    "downtown1": [
+      276.9362487792969,
+      280.3280029296875,
+      233.43426513671875,
+      176.53977966308594
+    ],
+    "downtown3": [
+      276.9362487792969,
+      280.3280029296875,
+      233.43426513671875,
+      176.53977966308594
+    ],
+    "bonn_crowd": [
+      434.2582702636719,
+      434.0614929199219,
+      252.4748077392578,
+      190.2048797607422
+    ],
+    "walking_xyz": [
+      441.70501708984375,
+      449.3333435058594,
+      256.0824890136719,
+      198.3333282470703
+    ]
+  },
+  "geometry_support": {
+    "keyframe_neighbor_offsets": [
+      -2,
+      -1,
+      1,
+      2
+    ],
+    "minimum_supporting_views": 2,
+    "minimum_parallax_degrees": 0.5,
+    "maximum_relative_z_disagreement": 0.05,
+    "maximum_roundtrip_pixels": 1.0,
+    "minimum_disparity_exclusive": 1e-05,
+    "minimum_pixels_per_keyframe": 100,
+    "minimum_admitted_keyframes": 5,
+    "pixel_convention": "Native DROID geometry uses K/8 and integer low-res grid; priors use native [3::8,3::8] samples, without changing the frozen system",
+    "caveat": "This checks internal map consistency, NOT independently verified static objects or image correspondences"
+  },
+  "half_split": "RGB_TIMESTAMP_MIDPOINT_FULL_SEQUENCE_OR_OBSERVED_WINDOW",
+  "source_hashes": {
+    "scale_math.py": "40f0243916b35b2cc606e4a0f5cfca1dd68a9837284a3f7a61e29585f0243dfc",
+    "PROTOCOL.json": "99ef32edf9c0e6763f3a81ea8f77c4c0b55d5d9c42ad8de64ca9ab7165610579",
+    "clean_latest.py": "4b63a32cba518429cee692519b099b01300abdd46454d8ccdb765d225236bca6",
+    "part2_scale.py": "5c08697a9c8d0be97d9f9751e16a15fd93c901ce7da4b5f8a989c025c7836691",
+    "score_part2.py": "d9f587b37cf25c3c9a220616df11e9131d03a963777886173168528f73cc7e08"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "status": "FROZEN_PRE_GPU",
+  "created_unix": 1796153018.4580188,
+  "seed": 43,
+  "total_runs": 24,
+  "sequences": [
+    "train_034_00956-01019",
+    "bonn_crowd",
+    "walking_xyz",
+    "downtown1",
+    "downtown3",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105"
+  ],
+  "arms": [
+    "R2_M3D_PixelFinal",
+    "R2_DA3_PixelFinal",
+    "R2_DA3_ScaleTether"
+  ],
+  "prior_source": {
+    "R2_M3D_PixelFinal": "M3D_FocalFix",
+    "R2_DA3_PixelFinal": "DA3_Direct",
+    "R2_DA3_ScaleTether": "DA3_Direct"
+  },
+  "reuse_baselines": true,
+  "stage2c_authorized": false,
+  "constants": {
+    "max_mono_disp": 5.0,
+    "min_geometry_disp": 0.0001,
+    "max_geometry_disp": 50.0,
+    "flow_mean_min": 0.05,
+    "settled_BA_calls": 2,
+    "conflict_min_frames": 3,
+    "log_conflict": 0.5,
+    "sky_geometry_max": 0.025,
+    "sky_mono_ratio": 1.5,
+    "static_weight_min": 0.5,
+    "tether_min_frames": 12,
+    "tether_min_inliers": 64,
+    "tether_ratio_min": 0.4,
+    "tether_ratio_max": 2.5,
+    "lambda_metric": 0.2,
+    "tether_exponent": 0.8,
+    "final_gamma_depth_max": 0.002
+  },
+  "interpretations": [
+    "s_ema has no numerical EMA coefficient in the supplied specification: inherit the latest valid causal scale, without introducing smoothing.",
+    "Settled frames with fewer than64 inliers use1.0; warmup frames inherit the latest valid scale or1.0.",
+    "BA steps count completed non-motion-only BA calls, not internal CUDA iterations; timestamp keys round to6 decimal places.",
+    "W and U flags remain exactly stage-specific native settings; Final BA native enable_update_uncer remainsFalse.",
+    "The existing frozen prior adapter is copied byte-for-byte; only the BA prior argument is filtered.",
+    "No GT, predicted pose arrays, trajectory text or independent scoring code is semantically read before the matrix-wide seal. Byte hashing for seals and frozen source identity is permitted.",
+    "Native core imports/output writers are retained; RGB_NoPose plus read audit guard prevents GT evaluation.",
+    "Smoke is the first of24 planned runs, not an extra baseline or an unreported trial."
+  ],
+  "smoke": {
+    "sequence": "train_034_00956-01019",
+    "arm": "R2_M3D_PixelFinal",
+    "no_CUDA_errors": true,
+    "no_NaNs": true,
+    "nontrivial_mask": true,
+    "final_over_pre_median_ratio_range": [
+      0.9,
+      1.15
+    ],
+    "on_failure": "Stop; preserve evidence. Do not tune against GT."
+  },
+  "gates": {
+    "bonn_final_se3_max_m": 0.024,
+    "real_se3_and_sim3_max_regression_fraction": 0.05,
+    "downtown1_final_se3_max_m": 0.45,
+    "downtown3_final_se3_max_m": 0.32,
+    "walking_final_se3_max_m": 0.024,
+    "snow_and_night_final_pre_disp_ratio_range": [
+      0.85,
+      1.15
+    ],
+    "VIPER_qualitative": "Report per-sequence SE3 and abs(log(alignment_scale)) changes; material improvement is an empirical claim, not automatic stage authorization."
+  },
+  "input_manifest_sha256": "a65defafddb32e70ff5d280f02ce9860c0b1ae86cf343a852a8b41a720fe2731",
+  "task_spec_sha256": "dfec0e20ea36733bb1f5cef810c500f284f8dd24eac1cd93bfd405be15e1e5e8",
+  "unchanged_prior_adapter_sha256": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+  "GT_pose_read": false
+}

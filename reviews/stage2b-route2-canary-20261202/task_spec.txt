@@ -1,0 +1,181 @@
+Analyzed backend.py:L1-100
+Analyzed factor_graph.py:L1-100
+Analyzed trajectory_filler.py:L1-100
+Analyzed depth_video.py:L720-790
+Analyzed trajectory_filler.py:L101-142
+Ran locate BA methods in factor_graph and depth_video · Exited with code 1
+Ran locate methods in factor_graph and depth_video
+Analyzed factor_graph.py:L236-335
+Analyzed factor_graph.py:L336-420
+Analyzed depth_video.py:L236-275
+Analyzed depth_video.py:L381-425
+Ran list Stage 2A received artifacts and runs · Exited with code 1
+Ran locate Stage 2A files and numpy Python environment
+Ran check stage2a directory contents and python envs
+Ran inspect local Stage 2A received artifacts
+Analyzed NATIVE_CONFIG_DIFFERENCES.json:L1-50
+Analyzed GEOMETRY_SUPPORT.json:L1-17
+Analyzed config.yaml:L1-100
+Ran check npz schemas in Stage 2A telemetry
+Analyzed config.yaml:L101-150
+Analyzed config.yaml:L101-144
+Ran analyze pre/final BA depth and residual statistics across 16 Stage 2A runs
+Ran inspect path lengths, quantiles, and prior-pinning across 16 Stage 2A runs
+Ran compare DA3 vs M3D mono disparity ratios and signed residual breakdowns
+Ran inspect per-keyframe top vs bottom disparity evolution on Stage 2A
+Analyzed frontend.py:L1-100
+Analyzed depth_video.py:L276-331
+Ran check Stage 1 npz files and read frontend/depth_video setup
+Analyzed depth_video.py:L1-104
+Analyzed backend.py:L101-121
+Ran check Stage 1 E1 geometry outputs
+Ran compare Stage 1 E1 pure-VO disparities with DA3 and M3D priors · Exited with code 1
+Created analyze_stage2a_route2.py
+Ran run Stage 2A per-pixel BA and Stage 1 pure-VO comparison script
+Ran inspect Stage 1 FINAL.npz disparities for D0 vs D1
+Ran inspect keyframe-by-keyframe scale divergence on train_031 DA3 vs M3D · Exited with code 1
+Created inspect_031.py
+Ran run keyframe inspection for train_031 DA3 vs M3D
+Created analyze_stage2a_filters.py
+Ran analyze Final BA step ratios and per-pixel conflict filter statistics
+Ran find all references to mono_disps, metric_depth_reg, and gamma_depth in DROID-W
+Analyzed depth_video.py:L190-235
+Analyzed ba.py:L120-219
+Ran print key BA hyperparameters across all 16 Stage 2A configs · Exited with code 1
+Created route2_cfg_and_masks.py
+Ran read BA config parameters across all 16 Stage 2A runs
+Analyzed depth_video.py:L105-145
+Analyzed depth_video.py:L332-380
+Analyzed frontend.py:L101-226
+Ran inspect upstream BA hooks and test Route 2 filter fractions
+Analyzed ALL_TRAJECTORY_METRICS.csv:L1-93
+Analyzed ALL_TRAJECTORY_METRICS.csv:L82-93
+Analyzed prior_adapter.py:L1-86
+Analyzed factor_graph.py:L160-235
+Ran inspect mono disparity quantile distributions across Stage 2A runs
+Analyzed droid_kernels.cu:L1780-1876
+Ran check how uncertainties weight optical flow in CUDA kernel
+Analyzed droid_kernels.cu:L315-375
+Ran check exact CUDA w_uncer distributions across all 8 Stage 2A runs
+Ran verify static non-sky inlier counts and s_k stability across Stage 2A
+
+已基于 [DROID-W 上游源码](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src) 与 [Stage 2A 遥测实测数据](file:///D:/aaa/GameCam-VO/operations/STAGE2A_BA_PRIOR_CANARY_20261202/scoring/ALL_TRAJECTORY_METRICS.csv) 完成 Route 2 的机理审计与精确算法设计。以下是核心诊断依据与可直接转发给 Codex 在服务器执行 **Stage 2B（Route 2 Canary）** 的完整指令规范。
+
+---
+
+### 一、为什么必须做 Route 2（直接实测发现的 4 个根因）
+
+在检查 [droid_kernels.cu](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/lib/droid_kernels.cu)、[depth_video.py](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/depth_video.py)、[frontend.py](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/frontend.py)、[slam.py](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/slam.py#L127-L144) 与 Stage 2A `pre_final_ba_state.npz` / `video.npz` 后，确认了 4 个仅靠换单目深度模型无法解决的问题：
+
+1. **Final Global BA 强制关闭尺度先验且 `normalize=False`**：
+   - 全部 8 条序列配置均设 `backend.normalize: false`，而 [slam.py](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/slam.py#L131-L143) 在 `backend()` 中强行 `self.video.metric_depth_reg = False`（使 CUDA `m = (disps_sens > 0) = 0`），仅固定 `t0 = 1` 的帧 0 位姿而无全局尺度锚。
+   - **直接后果**：Final Global BA 虽能普遍优化 **Sim3 轨迹形状**（如 `downtown1 DA3: 0.304 → 0.069m`、`train_031 DA3: 2.453 → 0.489m`），但在短/动态/暗光序列上尺度彻底漂移甚至爆炸：
+     - `bonn_crowd`（`gd=0.001`）：`d_fin/d_pre` 中位跌 `-15%`（`0.847`），`M3D_FocalFix` `SE3` 从 `online 0.0236m (s=0.873)` 恶化至 `final_kf 0.0364m (s=0.769)` / `final_full 0.0305m`；`DA3` 的 `d_fin_max` 从 `3.44` 爆到 `64.33`。
+     - `train_034 (Snow034)`：`d_fin/d_pre` 跌 `-32%`（`0.680`），`d_fin_max` 爆至 `11.49–27.65`。
+     - `train_010 (Night010)`：`d_fin/d_pre` 暴涨 **`6.45× / 6.93×`**，`d_fin_max` 爆至 `18.21–123.83`。
+     - `train_031 (Rain031)`：各关键帧步长缩放率 `step_fin/step_pre` 从 `p10=0.50` 撕裂到 `p90=3.38–4.29`，内部尺度严重扭曲。
+2. **天空/地平线 `mono >> vo` 钉死远景压缩平移 + `Metric3D` 飞点噪声**：
+   - 在 `train_004`、`train_031`、`downtown3` 中，`82–98%` 的显著冲突像素（`|log(mono/vo)| > 0.5`）来自上半幅天空/远景（`top = 7–37%`, `bot = 0.05–1.4%`），`mono_disps` 远大于多视图几何 `disps`（尤其 `DA3` 在 `Rain031` 上从未低于 `0.014–0.017`，而纯几何 `E1_D0` 远景可到 `0.0002`）。在 `gamma_depth = 0.01` 下强行钉死远景低视差区会向 Schur 补注入逆向扭矩、把前方驾驶步长压成 `2.655×` 缩放错（`SE3 = 8.03m`，尽管 `Sim3 = 0.515m` 最优）。
+   - 同时 `M3D_FocalFix` 存在双三次插值过冲极值（`q100`: `bonn_crowd = 24.0`、`downtown3 = 518.6`、`walking_xyz = 1294.4`）。
+3. **动态权重 `w_uncer` 与 `0.001` 光流系数精确契合 CUDA 内核**（[droid_kernels.cu](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/lib/droid_kernels.cu#L320-L327)）：
+   - CUDA 中并非直接用 `U` 乘权重，而是 `scale_uncer = max(45*U - 35, 0.1)`、`w_uncer = clip(1/scale_uncer, 0, 1)`，即 **`U <= 0.822` 才是静态高权区（`w_uncer >= 0.5`），`U > 1.0` 是动态抑制区**（`bonn_crowd` 有 `23.1%` 像素 `w_uncer < 0.2`，`walking_xyz` 有 `16.1%`）。
+   - 仅当某个像素既有显著光流耦合（`w_mean > 0.05`）又与 VO 几何强烈冲突时，将该像素 `disps_sens` 设为 `0`（触发 [droid_kernels.cu](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/lib/droid_kernels.cu#L1878-L1882) 原生 `m = (disps_sens > 0) = 0` 分支）才能安全切掉毒素；对低光流/动态区保留 `disps_sens > 0`，反而可利用 `C = Cii + alpha` 阻止 `disps` 数值爆炸（`64–235`）。
+4. **新关键帧初始化陷阱不可踩**：
+   - [frontend.py](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/frontend.py#L114) 把新关键帧初始 `disps[t1]` 设为上一帧的平坦常数 `.mean()`（且 `# init_w_mono_disp` 被注释）。因此每帧前 2 次 BA 更新之前**绝不能**拿 `mono_disps` 去和 Dummy 常数 `disps[t1]` 比对过滤，否则会误杀整帧。
+
+---
+
+### 二、可直接交给 Codex 执行的 Stage 2B（Route 2 Canary）任务书
+
+```markdown
+# Stage 2B: Route-2 BA/Pipeline Canary (8 Sequences × 3 Clean Arms, RTX 3090)
+
+## 1. 硬约束（必须严格遵守）
+1. 禁止修改冻结的 upstream 源码、CUDA 编译扩展 (`droid_backends`)、模型权重或测试基座；所有 Route-2 改动统一封装于任务隔离的 runtime wrapper `ba_adapter.py` 中，通过 `DepthVideo.ba` 与 `SLAM.backend` 运行时挂载，并在 `GAMECAM_SINGLE_PROCESS_TRACKING=1` 下运行。
+2. 完整保留 Stage 2A 的 `M3D_FocalFix` 与 `DA3_Direct` 输入链路（与 `prior_adapter.py` 完全一致）及原生 `W=1, U=1` (`enable_udba=True, enable_update_uncer=True`)。
+3. **GT 隔离协议不变**：在全矩阵 24 次推理完成并生成输入/输出 SHA-256 密封清单 (`PRE_GT_SEAL.json`) 之前，严禁读取任何 GT 文件、轨迹文件或评分脚本。
+4. 禁止重跑 Stage 2A 已有基线（`M3D_FocalFix`, `DA3_Direct`）和 Stage 1（`Native`, `E1`），直接复用 Stage 2A 同源 8 条 Canary 序列与 Seed 43 进行严格对照。
+
+---
+
+## 2. Route-2 核心算法规范 (`ba_adapter.py`)
+
+### 2.1 状态追踪（防关键帧删除错位 + 防新帧 Dummy 误杀）
+- 在 `DepthVideo` wrapper 中维护时间戳映射字典 `_kf_ba_steps: dict[float, int]`（以 `round(float(self.timestamp[k].item()), 6)` 为 key，绝不依赖可变 slot 下标，从根源免疫 `FactorGraph.rm_keyframe` 移位）。
+- 仅当 `not motion_only` 时，每次 `ba()` 结束后对 `kx = torch.unique(torch.cat([torch.arange(t0, t1, device=ii.device), ii]))` 中各帧递增 `_kf_ba_steps[ts_k] += 1`。
+- **绝对不原地篡改 `self.mono_disps` / `self.mono_disps_up`**：在 `DepthVideo.ba()` 内预分配 buffer-sized `[buffer, ht, wd]` 临时张量 `self._r2_mono_buf`，仅填充 `kx` 对应切片并传给 `droid_backends.ba(...)`（注意 CUDA 要求 `disps_sens` 为 `[buffer, ht, wd]` 全长张量）。
+- **放行 `PoseTrajectoryFiller`**：当 `motion_only=True` 时，直接透传原生/零缓冲区并跳过统计与掩码逻辑。
+
+### 2.2 模块 A：`PixelConflictMask`（所有 Route-2 臂启用）
+在 `DepthVideo.ba()` 内部、`self.metric_depth_reg=True` 且 `not motion_only` 时，对 `kx` 逐帧构建 `eff_mono`：
+1. **物理合理性硬过滤（始终生效，含预热期）**：
+   `valid_phys = torch.isfinite(m_kx) & (m_kx > 0.0) & (m_kx <= 5.0)`
+   非满足像素置 `0.0`（消除 Metric3D 双三次过冲飞点如 `20–1294`）。
+2. **多视图几何支持度计算（精确复刻 `droid_kernels.cu#L324-325`）**：
+   - `u_kx = self.uncertainties[kx]`
+   - 若 `enable_udba and self.uncertainty_aware`：
+     `w_uncer_kx = (1.0 / (45.0 * u_kx - 35.0).clamp_min(0.1)).clamp(0.0, 1.0)`
+     `w_uncer_ii = w_uncer_kx[inv_ii]`（其中 `inv_ii` 将 `ii` 映射到 `kx` 下标）
+   - 否则 `w_uncer_ii = 1.0`
+   - 边光流置信度聚合到源关键帧 `kx`：
+     `w_edge = (weight[:, 0] + weight[:, 1]) * w_uncer_ii`
+     计算每帧平均活跃边权重 `w_mean = scatter_sum(w_edge, inv_ii) / deg_kx.clamp_min(1)`
+     定义“存在实际几何-位姿耦合”像素：`active_flow = (deg_kx > 0) & (w_mean > 0.05)`
+3. **冲突剔除（仅对 `ba_steps[ts_k] >= 2` 且 `len(kx) >= 3` 的关键帧启用）**：
+   - 先用当前帧缩放尺度 `s_eff_k` 对齐待比对先验：`m_cmp = s_eff_k * m_kx`（Arm 1/2 固定 `s_eff_k = 1.0`；Arm 3 见 2.4）。
+   - 计算相对对数分歧：`abs_lr = torch.abs(torch.log(m_cmp.clamp_min(1e-6) / d_kx.clamp_min(1e-6)))`
+   - 远景/天空强拉冲突：`sky_clamp = (d_kx < 0.025) & (m_cmp > 1.5 * d_kx)`
+   - **冲突掩码**：`conflict = active_flow & ((abs_lr > 0.50) | sky_clamp)`
+   - 对 `conflict` 置 `eff_mono[kx][conflict] = 0.0`（触发 CUDA `m = (disps_sens > 0) = 0` 自动退化纯多视图几何；注意 `active_flow == False` 的动态遮挡区保留先验以稳住 `C = Cii + alpha` 条件数）。
+
+### 2.3 模块 B：`FinalScaleAnchor`（所有 Route-2 臂启用）
+替换 [slam.py#L131-L143](file:///D:/aaa/GameCam-VO/baselines/droid_w/upstream/src/slam.py#L131-L143) 的 `metric_depth_reg = False` 行为：
+- 在 `SLAM.backend()` 执行 `dense_ba(7)` 与 `dense_ba(12)` 期间，**保持 `self.video.metric_depth_reg = True`**（不再设为 `False`）。
+- 仅在 `Final Global BA` 阶段将有效 `gamma_depth` 柔化为 `gamma_depth_final = min(cfg_gamma_depth, 0.002)`（即 `bonn_crowd / walking_xyz` 保持 `0.001`，`downtown / VIPER` 从 `0.01` 降至 `0.002`），同时继续走 `DepthVideo.ba()` 的 `PixelConflictMask`（与 Arm 3 的尺度对齐）。
+- `droid_backends.ba(...)` 返回后执行保守物理上界裁剪 `self.disps.clamp_(min=1e-4, max=50.0)`（防止无支持角点爆发式数值溢出）。
+- 在 `ROUTE2_FILTER_STATS.jsonl` 记录进入/离开 Final Global BA 的 `pre_final_disp_med`、`final_disp_med`、`gamma_depth_final`、`metric_depth_reg`。
+
+### 2.4 模块 C：`ScaleTetheredAlign`（仅 Arm 3 启用）
+针对已经历 `ba_steps[ts_k] >= 2` 且 `len(kx) >= 12`（热身结束后）的关键帧 `k`：
+- 提取静态高支持非天空内点：
+  `inlier_k = valid_phys[k] & active_flow[k] & (w_uncer_kx[k] >= 0.5) & (d_kx[k] > 0.025)`
+- 若 `inlier_k.sum() >= 64`：
+  `r_k = torch.median(d_kx[k][inlier_k] / m_kx[k][inlier_k]).clamp(0.4, 2.5)`
+  **指数防漂移锚定 (`lambda_metric = 0.20`)**：`s_eff_k = float(r_k.item()) ** 0.80`（既吸收 80% 单帧深度尺偏/尺度抖动，又对长序列保留每帧 20% 向真实度量尺度 `1.0` 的弹性拉力，防止 `E1` 式长程尺度漂移）。
+- 否则回退 `s_eff_k = 1.0`（热身帧与 `ba_steps < 2` 的新关键帧继承最近有效 `s_ema` 或 `1.0`）。
+
+---
+
+## 3. 实验矩阵（3 Arms × 8 Canary Sequences = 24 Runs）
+8 条序列沿用 Stage 2A：`bonn_crowd`, `walking_xyz`, `downtown1`, `downtown3`, `train_004_01658-01721`, `train_010_00245-00308`, `train_031_00042-00105`, `train_034_00956-01019`（Seed 43）。
+
+1. **`R2_M3D_PixelFinal`**: `M3D_FocalFix` + `PixelConflictMask` (`s=1.0`) + `FinalScaleAnchor`
+2. **`R2_DA3_PixelFinal`**: `DA3_Direct` + `PixelConflictMask` (`s=1.0`) + `FinalScaleAnchor`
+3. **`R2_DA3_ScaleTether`**: `DA3_Direct` + `ScaleTetheredAlign(lambda_metric=0.20)` + `PixelConflictMask` + `FinalScaleAnchor`
+
+---
+
+## 4. 上 GPU 前必过检查与遥测要求
+1. **CPU 单元测试（上 GPU 前必须全绿）**：
+   - 验证 `ba_adapter.py` 不改变 `self.mono_disps` 原张量、`motion_only=True` 完全直通；
+   - 构造合成 `disps_kx` 与 `mono`：验证 `ba_steps < 2` 时仅过滤 `<=0 / >5.0 / NaN` 而**不**触发 `abs_lr` 屏蔽；`ba_steps >= 2` 且 `active_flow=True` 时精确置零 `> 0.50` / 天空错位像素，`w_uncer < 0.1` 动态低流区保留先验；
+   - 验证 `ScaleTetheredAlign` 在 `r_k = 2.0` 时输出 `s_eff_k = 2.0 ** 0.80`，且内点 `< 64` 时安全回退；
+   - 验证 `SLAM.backend()` 期间 `metric_depth_reg` 保持 `True` 且 `gamma_depth` 为 `min(cfg_gd, 0.002)`，结束后恢复 `cfg_gd`。
+2. **1 次单序列 Smoke Run（如 `train_034` 或 `bonn_crowd`）**：
+   - 确认无 CUDA illegal memory / NaN / 显存回归（对比 Stage 2A `peak_gpu_used_mib`）；
+   - 抽检 `ROUTE2_FILTER_STATS.jsonl`：`masked_frac` 非全 0 且非全 1（预期实景 0–10%，`VIPER Day/Rain` 10–30%）、`fin/pre` 中位 `disps` 比值稳定在 `0.90–1.15`（消除 `-32%` / `6.4×` 崩溃）。
+3. **GT 评分与对比汇报（全部 24 runs 密封后再评分）**：
+   - 必须沿用 Stage 2A 同款评分器输出 `ALL_TRAJECTORY_METRICS.csv` + `COMMON_SUPPORT_METRICS.csv`（同时报 `online_keyframes`, `final_keyframes`, `final_full` 三阶段的 `SE3`, `Sim3`, `alignment_scale`, `RPE`），并与 Stage 2A `M3D_FocalFix` / `DA3_Direct` 做逐序列对比。
+
+---
+
+## 5. Stage 2B 通过门禁（决定是否进入 Stage 2C 全量 7 Real + 多 Seed VIPER）
+满足以下全部硬指标即判定某一条 Route-2 方案晋级 Stage 2C：
+1. **消除 Final BA 尺度坍塌**：`bonn_crowd` `final_full SE3` 明显优于 Stage 2A（目标 `<= 0.024m`，不再出现 `0.0236 → 0.0305m` 回退），且 `train_034` / `train_010` 不再发生 `>15%` 或多倍级的 `fin/pre` 中位视差塌陷。
+2. **Real-World 零回退**：相对各自 Stage 2A 基线（`M3D_FocalFix` 或 `DA3_Direct`），`downtown1`、`downtown3`、`walking_xyz`、`bonn_crowd` 的 `SE3` 与 `Sim3` 不得出现显著退化（允许噪声容限 `<= 5%` 且核心大场景 `downtown1/3` 维持 `<= 0.45m` / `<= 0.32m`、`walking_xyz <= 0.024m`）。
+3. **VIPER 实质性改善**：在 `train_004`、`train_031`、`train_034` 上，`final_full SE3` 与 `alignment_scale` 明显收敛（尤其检查 `R2_DA3_*` 在保留 `train_031 Sim3 ~ 0.5m` 级别几何形状的同时能否将 `SE3` 从 `8.03m (s=2.655)` 大幅拉低）。
+```
+
+---
+
+你可以直接将上面第 `二` 节代码块中的 **Stage 2B 任务书** 复制给 Codex 在服务器实施并跑通 24 次 Canary（预计 30–40 分钟 GPU 时间）；回传 `STAGE2B_ROUTE2_CANARY` 审查包后，我们立即复盘决定是否锁定唯一胜出方案进入 **Stage 2C 全量 7 条真实世界序列 + 多 Seed VIPER 验证**。

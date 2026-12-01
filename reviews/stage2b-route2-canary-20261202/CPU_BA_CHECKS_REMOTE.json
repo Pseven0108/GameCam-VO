@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    "warmup_only_physical_filter_and_no_prior_mutation",
+    "settled_log_conflict_sky_rule_and_dynamic_lowflow_retention",
+    "fewer_than_three_frames_skips_conflict",
+    "tether_two_to_power_point_eight_with_64_inliers",
+    "settled_tether_under64_falls_back_to_one",
+    "new_keyframes_inherit_latest_valid_scale",
+    "native_cuda_full_buffer_distinct_prior_U_W_gamma_and_clamp",
+    "motion_only_exact_native_dispatch_no_extra_clamp_stats_or_steps",
+    "timestamp_keyed_history_survives_slot_deletion",
+    "final_backend_prior_on_soft_gamma_exact7_12_and_restore",
+    "backend_gamma_restored_even_on_failure"
+  ],
+  "count": 11,
+  "device": "cpu",
+  "torch": "2.1.0+cu118",
+  "GT_access": false
+}

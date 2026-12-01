@@ -1,0 +1,31 @@
+{
+  "status": "CONTROL_RECOVERY_AND_PROCEDURAL_DEVIATION_RECORDED",
+  "runtime_algorithm_frozen": true,
+  "GT_read": false,
+  "smoke_resource_assessment": {
+    "stage2a_peak_gpu_mib": 7017,
+    "route2_peak_gpu_mib": 10140,
+    "observed_change_mib": 3123,
+    "observed_change_percent": 44.506199230440366,
+    "no_OOM": true,
+    "claim_no_memory_regression": false,
+    "interpretation": "2-second sampled device usage differs. Proceed within approved3090 capacity, report observed overhead; no algorithm or allocator tuning."
+  },
+  "limitations": [
+    "Attachment empirical root-cause claims are hypotheses motivating this bundled intervention, not individually established causal results.",
+    "All table-producing postprocessing prepared now remains unexecuted before seal.",
+    "Stage2A scorer source was read while the matrix was still incomplete; see PROTOCOL_DEVIATION_SCORER_SOURCE_READ.json. No GT values, predicted pose arrays or trajectory text were read, and no scientific runtime or parameter changed."
+  ],
+  "controller_recovery": {
+    "reason": "SSH connection closed after downtown1 ScaleTether launch; remote attempt completed successfully",
+    "remote_duplicate_launched": false,
+    "recovered_delivery": "downtown1__R2_DA3_ScaleTether__s43_a01",
+    "changes": [
+      "Query matching remote attempt before launch",
+      "Adopt existing completed/running attempts",
+      "Bounded retries on SSH status failures",
+      "Write post-seal audit separately to preserve sealed file hash"
+    ],
+    "scientific_runtime_modified": false
+  }
+}

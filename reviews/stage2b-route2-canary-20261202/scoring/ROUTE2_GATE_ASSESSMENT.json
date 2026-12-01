@@ -1,0 +1,44 @@
+{
+  "arms": [
+    {
+      "arm": "R2_M3D_PixelFinal",
+      "numeric_gates_pass": false,
+      "failures": [
+        "downtown3:Sim3退化>5%",
+        "bonn_crowd:Sim3退化>5%"
+      ],
+      "qualitative_VIPER_gate": "Inspect SE3 and abs(log(scale)) changes per sequence; no automatic authorization",
+      "Stage2C_started": false
+    },
+    {
+      "arm": "R2_DA3_PixelFinal",
+      "numeric_gates_pass": false,
+      "failures": [
+        "downtown1:SE3退化>5%",
+        "downtown1:Sim3退化>5%",
+        "downtown1:完整SE3未达绝对目标"
+      ],
+      "qualitative_VIPER_gate": "Inspect SE3 and abs(log(scale)) changes per sequence; no automatic authorization",
+      "Stage2C_started": false
+    },
+    {
+      "arm": "R2_DA3_ScaleTether",
+      "numeric_gates_pass": false,
+      "failures": [
+        "downtown1:SE3退化>5%",
+        "downtown1:Sim3退化>5%",
+        "downtown1:完整SE3未达绝对目标",
+        "downtown3:SE3退化>5%",
+        "downtown3:Sim3退化>5%",
+        "downtown3:完整SE3未达绝对目标",
+        "walking_xyz:SE3退化>5%",
+        "walking_xyz:完整SE3未达绝对目标",
+        "train_010_00245-00308:Final/pre视差比超出[0.85,1.15]"
+      ],
+      "qualitative_VIPER_gate": "Inspect SE3 and abs(log(scale)) changes per sequence; no automatic authorization",
+      "Stage2C_started": false
+    }
+  ],
+  "Stage2C_started": false,
+  "comparison_basis": "Own-output complete trajectory; common-support metrics supplied separately"
+}

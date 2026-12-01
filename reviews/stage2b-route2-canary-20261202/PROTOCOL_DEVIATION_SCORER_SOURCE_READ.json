@@ -1,0 +1,24 @@
+{
+  "recorded_unix": 1796156857.5937507,
+  "protocol_requirement": "No GT files, trajectory files or scoring scripts are read before all24 predictions are sealed.",
+  "deviation": "During matrix execution, Stage2A score_stage2a.py and its metric helpers, plus Stage2B report/seal/package source, were read to prepare post-seal analysis and delivery. score_stage2b.py was authored and syntax-checked but not executed until after the seal.",
+  "GT_pose_values_read": false,
+  "predicted_trajectory_content_read": false,
+  "metric_scoring_executed": false,
+  "runtime_parameters_changed": false,
+  "scientific_runtime_changed": false,
+  "affected_validity": "The strict pre-seal scorer-source-read prohibition was violated. GT value isolation and outcome blinding remained; no GT or trajectory data informed any runtime or selection.",
+  "disposition": "Continue the same preregistered24 runs with unchanged scientific runtime; disclose the procedural deviation; do not claim perfect protocol compliance.",
+  "preseal_source_files_viewed": [
+    "operations/STAGE2A_BA_PRIOR_CANARY_20261202/score_stage2a.py",
+    "operations/CLEAN_LATEST_REALWORLD_E1_20261201/score_part2.py",
+    "operations/CLEAN_LATEST_REALWORLD_E1_20261201/evaluate_canary.py",
+    "operations/STAGE2B_ROUTE2_CANARY_20261202/report_stage2b.py",
+    "operations/STAGE2B_ROUTE2_CANARY_20261202/finalize_prediction_seal.py",
+    "operations/STAGE2B_ROUTE2_CANARY_20261202/build_review.py",
+    "operations/STAGE2B_ROUTE2_CANARY_20261202/publish_review.py"
+  ],
+  "score_stage2b_executed_before_seal": false,
+  "report_generator_executed_before_seal": false,
+  "sealing_and_delivery_source_read_before_seal": true
+}

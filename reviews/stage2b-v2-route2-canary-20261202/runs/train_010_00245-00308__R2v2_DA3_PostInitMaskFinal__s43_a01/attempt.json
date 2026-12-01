@@ -1,0 +1,110 @@
+{
+  "name": "train_010_00245-00308__R2v2_DA3_PostInitMaskFinal__s43_a01",
+  "sequence": "train_010_00245-00308",
+  "arm": "R2v2_DA3_PostInitMaskFinal",
+  "seed": 43,
+  "status": "COMPLETE",
+  "config_sha256": "85fce6ed8a2bf56c670fbd504914ec9eef72744310fad2f67961a1849784ab09",
+  "runtime_sha256": {
+    "check_ba_cpu.py": "684fc944ee6de63c9528f1bd16ac4a5806c4845a2eea45d1efac8262b20a4d05",
+    "control.py": "0eb14ecfbe23b1db23b2814745073073a3b419f483f8d1a88f693c3d1663b82c",
+    "prior_adapter.py": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+    "frozen_launcher.py": "befcceb41004ae9062fba46cf20816b73a284308efd59d6f3e47606348cc0e48",
+    "ba_adapter.py": "1800f37a10a93390ed5a6ad21816e0814779c3e726d8495505821f177c421c58",
+    "observer.py": "78c2a0b61f9cfc1d3b6022f640f6977c5be33d65c49327b81f44478127d645d6",
+    "gt_guard.py": "ad467abc80dc02efbf81d9121a391e6b07d1cacf1cd306c4336bd7411b257673",
+    "launch.py": "8eeba138015eab013f132584e1c3ff67cf332e56a868b624b8567dbd40aedc7d",
+    "run_one_remote.py": "e027df8c3af82eab4c26a0d82dfb3fbf13c2e28ac0d0e58f2d5233d17fa219fa"
+  },
+  "command": [
+    "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+    "/root/STAGE2B_V2_ROUTE2_CANARY_20261202_scratch/runtime/launch.py",
+    "--sequence",
+    "train_010_00245-00308",
+    "--arm",
+    "R2v2_DA3_PostInitMaskFinal",
+    "--config",
+    "/root/STAGE2B_V2_ROUTE2_CANARY_20261202_scratch/runs/train_010_00245-00308__R2v2_DA3_PostInitMaskFinal__s43_a01/config.yaml",
+    "--telemetry",
+    "/root/STAGE2B_V2_ROUTE2_CANARY_20261202_scratch/runs/train_010_00245-00308__R2v2_DA3_PostInitMaskFinal__s43_a01/telemetry"
+  ],
+  "start": 1796164152.070393,
+  "GT_pose_read": false,
+  "resources_before": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4221472768,
+    "data_free": 11895410688
+  },
+  "pid": 102400,
+  "exit_code": 0,
+  "elapsed_seconds": 41.77249884900084,
+  "peak_gpu_used_mib": 10497,
+  "min_root_free_bytes": 4198486016,
+  "resources_after": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4198486016,
+    "data_free": 11895410688
+  },
+  "end": 1796164194.0476303,
+  "validation": {
+    "phases": [
+      "FINAL_GLOBAL_BA",
+      "FRONTEND_MAIN_LOOP_LOCAL_BA",
+      "INITIALIZATION_FIRST_STAGE",
+      "INITIALIZATION_SECOND_STAGE",
+      "TRAJECTORY_FILLER"
+    ],
+    "BA_calls": 210,
+    "online_first_releases": 28,
+    "final_keyframes": 28,
+    "expected_full_trajectory_rows": 64,
+    "input_frames": 64,
+    "depth_predictions": 41,
+    "no_GT_files": true,
+    "first_depth": {
+      "wall_time": 1796164164.9441361,
+      "timestamp": 0,
+      "arm": "DA3_Direct",
+      "shape": [
+        360,
+        640
+      ],
+      "K_out": [
+        386.01123046875,
+        386.01123046875,
+        319.5,
+        179.5
+      ],
+      "processed_focal": 302.1073913574219,
+      "conversion": 1.007024637858073,
+      "depth_quantiles": [
+        2.162595272064209,
+        2.874739077091217,
+        10.377010822296143,
+        64.39682044982915,
+        90.9093017578125
+      ],
+      "clipped_fraction": 0.0,
+      "seconds": 0.34181591399828903,
+      "input_rgb_sha256": "ac45d0200396a3440e8adddd2870f7cd218b8ebb822c605793fd1cc9110525b3"
+    },
+    "trajectory_content_validation": "Deferred until all24 input/output seal",
+    "filter_calls": 162,
+    "final_scale_diagnostic": {
+      "wall_time": 1796164186.395249,
+      "event": "FINAL_EXIT",
+      "pre_final_disp_med": 0.09193321317434311,
+      "final_disp_med": 0.1231713593006134,
+      "final_over_pre_median_ratio": 1.1680806875228882,
+      "final_median_over_pre_median": 1.3397917362795744,
+      "gamma_depth_final": 0.0004,
+      "metric_depth_reg": true
+    },
+    "masked_frac_min": 0.0,
+    "masked_frac_max": 0.30266863107681274
+  }
+}

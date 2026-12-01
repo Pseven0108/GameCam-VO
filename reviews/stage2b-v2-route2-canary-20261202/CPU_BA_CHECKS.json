@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "checks": [
+    "both_initialization_phases_steps_0_through_24_zero_conflict_and_physical_only",
+    "frontend_steps_0_1_2_keep_prior_step_3_enables_conflict",
+    "strict_sky_0_020_threshold_and_native_U_lowflow_retention",
+    "unchanged_at_least_three_frames_requirement",
+    "FinalOnly_disables_all_conflict_at_all_phases",
+    "frozen_native_ba_48_initialization_calls_do_not_increment_fe_counter",
+    "frozen_native_dispatch_applies_conflict_only_after_three_completed_frontend_calls",
+    "frozen_prior_tensors_remain_unchanged",
+    "native_motion_only_filler_has_no_filter_extra_clamp_or_counter",
+    "non_motion_geometry_maximum_clamp_retained",
+    "timestamp_counter_survives_keyframe_slot_reassignment",
+    "native_CUDA_argument_position_20_receives_exact_7_then_12_annealed_gammas",
+    "small_base_gamma_clipped_correctly_and_native_final_U_flags_preserved",
+    "finally_restores_original_gamma_metric_and_context_after_either_final_pass_failure"
+  ],
+  "count": 14,
+  "device": "cpu",
+  "torch": "2.15.0+cu132",
+  "CUDA_initialized": false,
+  "GT_access": false,
+  "integration": "AST-extracted frozen upstream DepthVideo.ba; actual argument formatting"
+}

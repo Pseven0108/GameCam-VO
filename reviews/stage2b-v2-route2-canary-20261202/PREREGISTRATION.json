@@ -1,0 +1,93 @@
+{
+  "status": "FROZEN_PRE_GPU",
+  "created_unix": 1796160294.60536,
+  "seed": 43,
+  "total_runs": 24,
+  "sequences": [
+    "train_034_00956-01019",
+    "bonn_crowd",
+    "walking_xyz",
+    "downtown1",
+    "downtown3",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105"
+  ],
+  "arms": [
+    "R2v2_M3D_FinalOnly",
+    "R2v2_M3D_PostInitMaskFinal",
+    "R2v2_DA3_PostInitMaskFinal"
+  ],
+  "prior_source": {
+    "R2v2_M3D_FinalOnly": "M3D_FocalFix",
+    "R2v2_M3D_PostInitMaskFinal": "M3D_FocalFix",
+    "R2v2_DA3_PostInitMaskFinal": "DA3_Direct"
+  },
+  "reuse_baselines": true,
+  "stage2c_authorized": false,
+  "constants": {
+    "max_mono_disp": 5.0,
+    "min_geometry_disp": 0.0001,
+    "max_geometry_disp": 50.0,
+    "flow_mean_min": 0.05,
+    "settled_FE_calls": 3,
+    "conflict_min_frames": 3,
+    "log_conflict": 0.5,
+    "sky_geometry_max": 0.02,
+    "sky_mono_ratio": 1.5,
+    "final_gamma_depth_pass1_max": 0.001,
+    "final_gamma_depth_pass2_max": 0.0004
+  },
+  "interpretations": [
+    "Only completed non-motion-only main frontend/final BA calls increment _kf_fe_steps; initialization never increments it.",
+    "Counts are checked before BA: the first three eligible calls keep the new frame conflict-free.",
+    "Initialization conflict is unconditionally zero even with stale high counts; physical cleaning remains active.",
+    "Timestamp keys round to six decimals, matching the prior canary.",
+    "The FinalOnly arm never applies logarithmic or sky conflict masks.",
+    "Native U/W, prior adapter, solver extension and precision stay unchanged.",
+    "No GT, predicted pose arrays, trajectory text or independent scoring code is semantically read before PRE_GT_SEAL.json. Byte hashes are permitted.",
+    "No scoring logic is added or modified before sealing; existing frozen scorers are adapted only after the matrix-wide seal if arm labels require it.",
+    "Smoke is the first of24 planned runs; a smoke failure stops the matrix without GT feedback or tuning."
+  ],
+  "smoke": {
+    "sequence": "train_034_00956-01019",
+    "arm": "R2v2_M3D_PostInitMaskFinal",
+    "no_CUDA_errors": true,
+    "no_NaNs": true,
+    "nontrivial_mask": true,
+    "initialization_conflict_fraction": 0.0,
+    "warmup_conflict_pixels": 0,
+    "frontend_and_final_each_call_max_masked_fraction_exclusive": 0.1,
+    "final_over_pre_median_ratio_range": [
+      0.9,
+      1.15
+    ],
+    "peak_gpu_max_mib_exclusive": 20000,
+    "on_failure": "Stop; preserve evidence. Do not tune against GT."
+  },
+  "gates": {
+    "bonn_final_se3_max_m": 0.024,
+    "real_se3_and_sim3_max_regression_fraction": 0.05,
+    "downtown1_final_se3_max_m": 0.45,
+    "downtown3_final_se3_max_m": 0.32,
+    "walking_final_se3_max_m": 0.024,
+    "snow_and_night_final_pre_disp_ratio_range": [
+      0.85,
+      1.15
+    ],
+    "VIPER_qualitative": "Report per-sequence SE3 and abs(log(alignment_scale)) changes; material improvement is an empirical claim, not automatic stage authorization."
+  },
+  "attribution": [
+    "R2v2_M3D_PostInitMaskFinal minus R2v2_M3D_FinalOnly"
+  ],
+  "report_supports": [
+    "full individual support",
+    "common support across baseline and all v2 arms"
+  ],
+  "input_manifest_sha256": "a65defafddb32e70ff5d280f02ce9860c0b1ae86cf343a852a8b41a720fe2731",
+  "task_spec_sha256": "df61a8465f4b6b3d6d29a9d164ae0201bb84a24c0eb314ecb6d362c0027b5aab",
+  "unchanged_prior_adapter_sha256": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+  "frozen_scoring_source_hashes": "abd31c6e0086f33160c00589ce2bf5df573fa5340176ee0dc16f155813b7fa7c",
+  "GT_pose_read": false,
+  "shutdown_after_delivery_requested": true
+}

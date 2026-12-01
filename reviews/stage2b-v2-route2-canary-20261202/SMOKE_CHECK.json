@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "name": "train_034_00956-01019__R2v2_M3D_PostInitMaskFinal__s43_a01",
+  "final_over_pre_median_ratio": 0.9885081052780151,
+  "min_masked_fraction": 0.0,
+  "max_masked_fraction": 0.0955277755856514,
+  "peak_gpu_used_mib": 7026,
+  "no_numeric_or_CUDA_errors": true,
+  "GT_pose_read": false,
+  "predicted_trajectory_content_read": false,
+  "phase_masks": {
+    "FINAL_GLOBAL_BA": {
+      "calls": 19,
+      "max_masked_frac": 0.0955277755856514,
+      "max_conflict_frac": 0.0955277755856514
+    },
+    "FRONTEND_MAIN_LOOP_LOCAL_BA": {
+      "calls": 40,
+      "max_masked_frac": 0.04164529964327812,
+      "max_conflict_frac": 0.04164529964327812
+    },
+    "INITIALIZATION_FIRST_STAGE": {
+      "calls": 16,
+      "max_masked_frac": 0.0,
+      "max_conflict_frac": 0.0
+    },
+    "INITIALIZATION_SECOND_STAGE": {
+      "calls": 8,
+      "max_masked_frac": 0.0,
+      "max_conflict_frac": 0.0
+    }
+  },
+  "zero_initialization": true,
+  "warmup_protected": true,
+  "mask_reasonable": true
+}

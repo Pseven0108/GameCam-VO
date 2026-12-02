@@ -1,0 +1,95 @@
+{
+  "status": "FROZEN_PRE_GPU",
+  "created_unix": 1796196437.670707,
+  "seed": 43,
+  "total_runs": 16,
+  "sequences": [
+    "train_034_00956-01019",
+    "bonn_crowd",
+    "walking_xyz",
+    "downtown1",
+    "downtown3",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105"
+  ],
+  "arms": [
+    "R2v3_M3D_CleanPass1_FreePass2Gauge",
+    "R2v3_M3D_CleanMicroTail"
+  ],
+  "prior_source": {
+    "R2v3_M3D_CleanPass1_FreePass2Gauge": "M3D_FocalFix",
+    "R2v3_M3D_CleanMicroTail": "M3D_FocalFix"
+  },
+  "scientific_parent": "M3D_FocalFix",
+  "reference_only": "DA3_Direct",
+  "reuse_baselines": true,
+  "stage2c_authorized": false,
+  "Stage2C_started": false,
+  "online_changes": false,
+  "algorithm_scope": "SLAM.backend final BA only; no DepthVideo.ba/CUDA dispatch patch",
+  "constants": {
+    "pass1_gamma_max": 0.001,
+    "pass2_micro_gamma_max": 8e-05,
+    "mono_range": [
+      0.02,
+      5.0
+    ],
+    "min_geometry": 0.02,
+    "static_weight_min": 0.5,
+    "frame_static_fraction_min": 0.45,
+    "frame_denominator_min": 64,
+    "min_kept_frames": 3,
+    "min_pixels": 64,
+    "pass1_log_agreement_max": 0.5,
+    "pass2_log_agreement_max": 0.4,
+    "gauge_disp_min": 0.0001,
+    "gauge_scale_range": [
+      0.1,
+      10.0
+    ],
+    "pass1_steps": 7,
+    "pass2_steps": 12
+  },
+  "gates": {
+    "bonn_final_se3_max_m": 0.024,
+    "real_se3_and_sim3_max_regression_fraction": 0.05,
+    "downtown1_final_se3_max_m": 0.45,
+    "downtown3_final_se3_max_m": 0.32,
+    "walking_final_se3_max_m": 0.024,
+    "snow_and_night_final_pre_disp_ratio_range": [
+      0.85,
+      1.15
+    ],
+    "VIPER_qualitative": "Report per-sequence SE3 and abs(log(alignment_scale)) changes; material improvement is an empirical claim, not automatic stage authorization."
+  },
+  "smoke": {
+    "sequence": "train_034_00956-01019",
+    "arm": "R2v3_M3D_CleanPass1_FreePass2Gauge",
+    "checks": "Technical only: native online, final dispatch, finite state, restoration and artifact completeness",
+    "peak_gpu_max_mib_exclusive": 20000,
+    "stop_on_failure": true
+  },
+  "task_spec_sha256": "f6816e3935e7531be487c3352f99c2d320773aa751d4e7468870e1bbacc26aa6",
+  "input_manifest_sha256": "a65defafddb32e70ff5d280f02ce9860c0b1ae86cf343a852a8b41a720fe2731",
+  "unchanged_prior_adapter_sha256": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+  "frozen_scoring_hash_manifest": "fb451872f31d06cf48b3e5ca04ec8ad9379a6a49739c218f83ad14f762b129b2",
+  "GT_pose_read": false,
+  "scorer_source_read": false,
+  "shutdown_after_delivery_requested": false,
+  "power_policy": "KEEP_REMOTE_ONLINE",
+  "report_supports": [
+    "full",
+    "common across 2 parents + 2 v3 arms"
+  ],
+  "interpretations": [
+    "The exact native API counterparts are mono_disps and cfg uncertainty_params.gamma_depth.",
+    "CleanStatic is computed once from pre-final mono/VO/U snapshots; fallbacks follow the approved order.",
+    "No added online or final clamp beyond the frozen native solver; an extra post-gauge clamp would break exact invariance.",
+    "Gauge restore is completed inside backend before video save and filler.",
+    "PRE_GPU_CODE_SEAL freezes code/tests before GPU; PRE_GT_SEAL freezes the complete outputs before any scorer adaptation.",
+    "No predicted trajectory content, GT, or scorer source is read before the complete 16-run seal.",
+    "GPU nondeterminism may differ despite identical online code/inputs; only post-seal comparisons may inspect states.",
+    "No Stage2C execution is part of this canary even if numeric gates clear."
+  ]
+}

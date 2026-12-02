@@ -1,0 +1,254 @@
+{
+  "arms": [
+    {
+      "arm": "R2v4_M3D_SafeP1_Free12Gauge",
+      "parent": "M3D_FocalFix",
+      "numeric_gates_pass": true,
+      "checks": [
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.015355469831639462,
+          "threshold": 0.024,
+          "passed": true
+        },
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.5026547800685075,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0060136586471646,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.015607280130477953,
+          "threshold": 0.024,
+          "passed": true
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.7064935298341758,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0002122786128556,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.41970772929807054,
+          "threshold": 0.45,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.8657289627836038,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.756444961044624,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.2761878161069461,
+          "threshold": 0.32,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.8766585149088563,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0167938390399394,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "train_034_00956-01019",
+          "criterion": "FINAL_OVER_PRE_DISPARITY_RANGE",
+          "value": 0.939750611782074,
+          "threshold": [
+            0.85,
+            1.15
+          ],
+          "passed": true
+        },
+        {
+          "sequence": "train_010_00245-00308",
+          "criterion": "FINAL_OVER_PRE_DISPARITY_RANGE",
+          "value": 0.9913301467895508,
+          "threshold": [
+            0.85,
+            1.15
+          ],
+          "passed": true
+        }
+      ],
+      "failures": [],
+      "complete_se3_lower_count": 8,
+      "complete_se3_regression_gt5pct_count": 0,
+      "VIPER_gate": "Per-sequence evidence only; not a new scalar threshold",
+      "Stage2C_started": false
+    },
+    {
+      "arm": "R2v4_M3D_WarmP1_DualFreeGauge",
+      "parent": "M3D_FocalFix",
+      "numeric_gates_pass": false,
+      "checks": [
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.01601773834870154,
+          "threshold": 0.024,
+          "passed": true
+        },
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.5243338585623626,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0704624494795383,
+          "threshold": 1.05,
+          "passed": false
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.01475431938157239,
+          "threshold": 0.024,
+          "passed": true
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.6678826222790848,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "walking_xyz",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0031641564955753,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.42232296284996484,
+          "threshold": 0.45,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.8711233915069081,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown1",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.767446751772252,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "SE3_ABSOLUTE_MAX",
+          "value": 0.2671781627286256,
+          "threshold": 0.32,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "se3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 0.8480606228591087,
+          "threshold": 1.05,
+          "passed": true
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0836423691951877,
+          "threshold": 1.05,
+          "passed": false
+        },
+        {
+          "sequence": "train_034_00956-01019",
+          "criterion": "FINAL_OVER_PRE_DISPARITY_RANGE",
+          "value": 0.9840195775032043,
+          "threshold": [
+            0.85,
+            1.15
+          ],
+          "passed": true
+        },
+        {
+          "sequence": "train_010_00245-00308",
+          "criterion": "FINAL_OVER_PRE_DISPARITY_RANGE",
+          "value": 1.0655980110168457,
+          "threshold": [
+            0.85,
+            1.15
+          ],
+          "passed": true
+        }
+      ],
+      "failures": [
+        {
+          "sequence": "bonn_crowd",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0704624494795383,
+          "threshold": 1.05,
+          "passed": false
+        },
+        {
+          "sequence": "downtown3",
+          "criterion": "sim3_ate_rmse_MAX_REGRESSION_RATIO",
+          "value": 1.0836423691951877,
+          "threshold": 1.05,
+          "passed": false
+        }
+      ],
+      "complete_se3_lower_count": 8,
+      "complete_se3_regression_gt5pct_count": 0,
+      "VIPER_gate": "Per-sequence evidence only; not a new scalar threshold",
+      "Stage2C_started": false
+    }
+  ],
+  "Stage2C_started": false,
+  "comparison_basis": "Final complete own-output support; same full support for all four methods",
+  "decision": "Some arms pass all preregistered numeric gates"
+}

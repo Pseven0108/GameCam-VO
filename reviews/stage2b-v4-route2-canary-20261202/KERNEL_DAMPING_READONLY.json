@@ -1,0 +1,13 @@
+{
+  "status": "READ_ONLY_SOURCE_CONFIRMED",
+  "kernel_source": "/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W/src/lib/droid_kernels.cu",
+  "sha256": "4cbb9132ea7bd8daaa8a0e429762b9265ee31530c5a9d3fa6ca921cb1a34fdd7",
+  "line": 1880,
+  "formula": "C = accum_cuda(Cii, ii, kx) + m * gamma_depth + (1 - m) * eta",
+  "interpretation": "At m=1 increasing gamma changes prior-active damping; the eta term remains excluded by the unchanged kernel. At m=0 native eta is retained.",
+  "kernel_changed": false,
+  "compiled_extension_changed": false,
+  "GT_read": false,
+  "scored_trajectory_read": false,
+  "time": 1796204865.6787682
+}

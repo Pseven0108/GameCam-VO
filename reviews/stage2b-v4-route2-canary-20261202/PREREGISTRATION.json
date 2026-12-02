@@ -1,0 +1,110 @@
+{
+  "status": "FROZEN_PRE_GPU",
+  "created_unix": 1796204501.8930914,
+  "seed": 43,
+  "total_runs": 16,
+  "sequences": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019"
+  ],
+  "arms": [
+    "R2v4_M3D_SafeP1_Free12Gauge",
+    "R2v4_M3D_WarmP1_DualFreeGauge"
+  ],
+  "prior_source": {
+    "R2v4_M3D_SafeP1_Free12Gauge": "M3D_FocalFix",
+    "R2v4_M3D_WarmP1_DualFreeGauge": "M3D_FocalFix"
+  },
+  "scientific_parent": "M3D_FocalFix",
+  "reference_only": "DA3_Direct",
+  "reuse_baselines": true,
+  "stage2c_authorized": false,
+  "Stage2C_started": false,
+  "online_changes": false,
+  "algorithm_scope": "SLAM.backend final BA only; no DepthVideo.ba/CUDA dispatch patch",
+  "constants": {
+    "pass1_gamma_max": 0.005,
+    "pass2_gamma": 0.0,
+    "mono_range": [
+      0.02,
+      5.0
+    ],
+    "min_geometry": 0.02,
+    "static_weight_min": 0.5,
+    "frame_static_fraction_min": 0.45,
+    "frame_denominator_min": 64,
+    "min_kept_frames": 3,
+    "min_pixels": 64,
+    "pass1_log_agreement_max": 1.25,
+    "gauge_disp_min": 0.0001,
+    "gauge_scale_range": [
+      0.05,
+      20.0
+    ],
+    "schedules": {
+      "R2v4_M3D_SafeP1_Free12Gauge": {
+        "pass1_steps": 7,
+        "pass2_calls": [
+          12
+        ]
+      },
+      "R2v4_M3D_WarmP1_DualFreeGauge": {
+        "pass1_steps": 4,
+        "pass2_calls": [
+          7,
+          12
+        ]
+      }
+    }
+  },
+  "gates": {
+    "bonn_final_se3_max_m": 0.024,
+    "real_se3_and_sim3_max_regression_fraction": 0.05,
+    "downtown1_final_se3_max_m": 0.45,
+    "downtown3_final_se3_max_m": 0.32,
+    "walking_final_se3_max_m": 0.024,
+    "snow_and_night_final_pre_disp_ratio_range": [
+      0.85,
+      1.15
+    ],
+    "VIPER_qualitative": "Report per-sequence SE3 and abs(log(alignment_scale)) changes; material improvement is an empirical claim, not automatic stage authorization."
+  },
+  "smoke": {
+    "sequence": "train_034_00956-01019",
+    "arm": "R2v4_M3D_SafeP1_Free12Gauge",
+    "checks": "Technical only: native online, final dispatch, finite state, restoration and artifact completeness",
+    "peak_gpu_max_mib_exclusive": 20000,
+    "stop_on_failure": true
+  },
+  "task_spec_sha256": "e9262af8cb7d433c1cadf323ff93fb220f29be71d28699ef57e60680c58816c3",
+  "input_manifest_sha256": "a65defafddb32e70ff5d280f02ce9860c0b1ae86cf343a852a8b41a720fe2731",
+  "unchanged_prior_adapter_sha256": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+  "frozen_scoring_hash_manifest": "23e3ba1cad4bf675c96e1260394e58810a35920dcd952cd3edc9ef7e7c272cb8",
+  "GT_pose_read": false,
+  "scorer_source_read": false,
+  "shutdown_after_delivery_requested": false,
+  "power_policy": "KEEP_REMOTE_ONLINE",
+  "report_supports": [
+    "full",
+    "common across 2 parents + 2 v4 arms"
+  ],
+  "interpretations": [
+    "The exact native API counterparts are mono_disps and cfg uncertainty_params.gamma_depth.",
+    "CleanStatic is computed once from pre-final mono/VO/U snapshots; fallbacks follow the approved order.",
+    "No added online or final clamp beyond the frozen native solver; an extra post-gauge clamp would break exact invariance.",
+    "Gauge restore is completed inside backend before video save and filler.",
+    "PRE_GPU_CODE_SEAL freezes code/tests before GPU; PRE_GT_SEAL freezes the complete outputs before any scorer adaptation.",
+    "No predicted trajectory content, GT, or scorer source is read before the complete 16-run seal.",
+    "GPU nondeterminism may differ despite identical online code/inputs; only post-seal comparisons may inspect states.",
+    "No online DepthVideo.ba or droid_backends.ba function is replaced, including telemetry.",
+    "Final-only C-call profiling observes the direct frozen cfg-to-native binding; original profiler is restored.",
+    "User-provided root-cause explanations are hypotheses; a higher gamma does not structurally reintroduce eta at prior-active pixels.",
+    "If all14 numeric gates clear, seal and report eligibility first; no unspecified Stage2C is executed."
+  ]
+}

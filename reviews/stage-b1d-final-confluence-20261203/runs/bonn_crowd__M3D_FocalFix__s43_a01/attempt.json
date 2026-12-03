@@ -1,0 +1,82 @@
+{
+  "name": "bonn_crowd__M3D_FocalFix__s43_a01",
+  "sequence": "bonn_crowd",
+  "arm": "M3D_FocalFix",
+  "seed": 43,
+  "status": "COMPLETE",
+  "config_sha256": "68c86684e37243c7e71590a8a899da01f96268c80d54bee20d7bf4ab307bc83e",
+  "runtime_sha256": {
+    "scale_math.py": "40f0243916b35b2cc606e4a0f5cfca1dd68a9837284a3f7a61e29585f0243dfc",
+    "prior_adapter.py": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+    "frozen_launcher.py": "befcceb41004ae9062fba46cf20816b73a284308efd59d6f3e47606348cc0e48",
+    "gate_math.py": "80c6acd5a67d4fe37304bed1b94c7882b6a104771025db45e60ff4beeb87c92e",
+    "observer.py": "40a255e33747fd3367a9b8d9ea3dd9a80153a3db35a758e97934c7b807f66ca2",
+    "launch.py": "85ee574ce7c55c92e861a20d32560f6d2e856e9e75fcdc0fa962b956576acd7a",
+    "run_one_remote.py": "918080f8ca57762206f6672a265af7d17cf7157fc073ff983cd708349bf2946a"
+  },
+  "command": [
+    "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py",
+    "--sequence",
+    "bonn_crowd",
+    "--arm",
+    "M3D_FocalFix",
+    "--config",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/bonn_crowd__M3D_FocalFix__s43_a01/config.yaml",
+    "--telemetry",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/bonn_crowd__M3D_FocalFix__s43_a01/telemetry"
+  ],
+  "start": 1796148808.1578429,
+  "GT_pose_read": false,
+  "resources_before": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4516044800,
+    "data_free": 11895861248
+  },
+  "pid": 28742,
+  "exit_code": 0,
+  "elapsed_seconds": 181.84048518500094,
+  "peak_gpu_used_mib": 13339,
+  "min_root_free_bytes": 4436430848,
+  "resources_after": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4436426752,
+    "data_free": 11895861248
+  },
+  "end": 1796148990.1988528,
+  "validation": {
+    "phases": [
+      "FINAL_GLOBAL_BA",
+      "FRONTEND_MAIN_LOOP_LOCAL_BA",
+      "INITIALIZATION_FIRST_STAGE",
+      "INITIALIZATION_SECOND_STAGE",
+      "TRAJECTORY_FILLER"
+    ],
+    "BA_calls": 1500,
+    "online_first_releases": 112,
+    "final_keyframes": 112,
+    "full_trajectory_rows": 928,
+    "input_frames": 928,
+    "depth_predictions": 199,
+    "no_GT_files": true,
+    "first_depth": {
+      "wall_time": 1796148823.3197818,
+      "timestamp": 0,
+      "arm": "M3D_FocalFix",
+      "shape": [
+        384,
+        512
+      ],
+      "fx_original": 542.822841,
+      "fx_eff": 696.622641881307,
+      "conversion": 0.696622641881307,
+      "positive_finite_fraction": 0.9975687861442566,
+      "zero_fraction": 0.0024312338791787624,
+      "clamp_upper_fraction": 0.0
+    }
+  }
+}

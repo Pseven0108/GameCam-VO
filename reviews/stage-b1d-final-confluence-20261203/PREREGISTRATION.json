@@ -1,0 +1,172 @@
+{
+  "task": "STAGE_B1D_FINAL_CONFLUENCE_20261203",
+  "substage": "B1d",
+  "seed": 43,
+  "sequences": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "walking_halfsphere",
+    "downtown2",
+    "downtown6",
+    "downtown7",
+    "sitting_static",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019"
+  ],
+  "new_arms": [
+    "ArmB1d_Top50_DeadzoneGauge",
+    "ArmB1d_SoftPass1_GentleCap",
+    "ArmB1d_SoftPass1_PureNorm98"
+  ],
+  "new_runs": 39,
+  "parent_runs": 13,
+  "historical_auxiliary_runs": 91,
+  "online_phases": [
+    "FRONTEND_MAIN_LOOP_LOCAL_BA"
+  ],
+  "native_phases": [
+    "INITIALIZATION_FIRST_STAGE",
+    "INITIALIZATION_SECOND_STAGE",
+    "UNMARKED",
+    "FINAL_GLOBAL_BA",
+    "TRAJECTORY_FILLER",
+    "ONLINE_GLOBAL_BA"
+  ],
+  "adaptive_distance": {
+    "quantile": 0.25,
+    "min_z0": 3.0,
+    "q25_multiplier": 1.5,
+    "floor": 0.05,
+    "no_valid_depth": "z0=3; zero weights"
+  },
+  "norm98": {
+    "domain": "full-resolution native-valid depth before native-grid sampling",
+    "min_valid_pixels": 64,
+    "sparse_quantile_fallback": 1.0,
+    "minimum_divisor": 0.001
+  },
+  "gamma_budget": {
+    "target": 0.5,
+    "minimum": 1.0,
+    "maximum": 1.5,
+    "mean_floor": 0.0001,
+    "absolute_cap": 0.01,
+    "pure_norm98_arm": "ArmB1d_SoftPass1_PureNorm98",
+    "pure_multiplier": 1.0,
+    "domain": "positive original prior in current occupied video slots per args[3][:n]"
+  },
+  "final": {
+    "ArmB1d_Top50_DeadzoneGauge": [
+      7,
+      12,
+      0.005
+    ],
+    "ArmB1d_SoftPass1_GentleCap": [
+      7,
+      12,
+      null
+    ],
+    "ArmB1d_SoftPass1_PureNorm98": [
+      7,
+      12,
+      null
+    ]
+  },
+  "final_filter": {
+    "base": "frozen CleanStatic",
+    "min_frame_candidate_pixels": 16,
+    "top25_fallback_min_sequence_pixels": 256,
+    "top50_fallback_min_sequence_pixels": 64,
+    "quantiles": [
+      0.75,
+      0.5
+    ],
+    "inclusive_cutoff": true,
+    "below_16": "omitted until CleanStatic fallback",
+    "top50_pass1": "top50 of CleanStatic, raw CleanStatic if fewer than 64 selected",
+    "soft_pass1": "all CleanStatic with masked online strength, original gamma, frozen CADP",
+    "pass2": "all arms native 12 calls with gamma 0 and metric depth disabled",
+    "gauge_mask": "independent Top25 then Top50 then CleanStatic intersected with finite d_p1 > .020",
+    "gauge_min_valid": 64,
+    "gauge_scale_clamp": [
+      0.05,
+      20.0
+    ],
+    "gauge_log_deadzone": 0.025
+  },
+  "geometry_enable": false,
+  "U_W_changed": false,
+  "CUDA_recompile": false,
+  "support": [
+    "OWN_OUTPUT_SUPPORT",
+    "INTERSECTION_OF_ALL_FOUR_METHODS",
+    "INTERSECTION_OF_ALL_ELEVEN_METHODS"
+  ],
+  "eleven_methods": [
+    "M3D_FocalFix",
+    "ArmB1b_InitNative_zAd_Norm98",
+    "ArmB1b_InitNative_zAd_GammaBudget",
+    "ArmB1b_Confluence_GammaBudget_SafeP1",
+    "R2v4_M3D_SafeP1_Free12Gauge",
+    "ArmB1c_Norm98SafeCap_NativeFinal",
+    "ArmB1c_Confluence_Top25_7p12",
+    "ArmB1c_Confluence_Top25_4p15Lite",
+    "ArmB1d_Top50_DeadzoneGauge",
+    "ArmB1d_SoftPass1_GentleCap",
+    "ArmB1d_SoftPass1_PureNorm98"
+  ],
+  "gates": {
+    "target_sequences": [
+      "downtown6",
+      "downtown7",
+      "downtown2",
+      "walking_halfsphere"
+    ],
+    "target_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "target_scale": "abs(log(alignment_scale_arm)) <= 0.90 * abs(log(alignment_scale_parent))",
+    "target_ATE": "SE3_arm < SE3_parent on every target sequence and both stages",
+    "canary": [
+      "downtown1",
+      "downtown3",
+      "bonn_crowd",
+      "walking_xyz",
+      "sitting_static"
+    ],
+    "canary_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "canary_SE3_ratio_max": 1.05,
+    "canary_Sim3_ratio_max": 1.05,
+    "sitting_scale": "0.5 <= arm/parent alignment_scale <= 2.0",
+    "viper_day_rain_snow_final_SE3_ratio_max": 1.05,
+    "Night": "Report only; no claim of solved geometry",
+    "direct_uniform_comparison": "Report per-sequence A5/Range vs Uniform on same support; no aggregate-only winner",
+    "support": "OWN_OUTPUT_SUPPORT and INTERSECTION_OF_ALL_FOUR_METHODS; three stages; aligned/raw RPE1/15"
+  },
+  "additional_reporting": {
+    "real_in_pilot": 9,
+    "full_Stage2C_real_set": 12,
+    "real_final_full": "Stage2C pair gates, absolute caps, and seed43 proxies for the multiseed mean gates",
+    "historical_viper": "Final-full B1d SE3 <= Stage 2C SafeP1 SE3 for Day004, Rain031, Snow034; also report the exact deficits",
+    "target_diagnostics": "Report both scale and Sim3, and the s_restore and mask diagnostics where applicable.",
+    "B2_recommendation": "Require 41/41, seed43 Stage2C final-full proxies and pair checks, and both stays and improvements in the focus checks. Use exact SafeP1 as the benchmark and report closeness. No gate waiver or automatic B2 launch.",
+    "focus": [
+      "Bonn online SE3 and Sim3 <= 1.05x Parent",
+      "halfsphere final-full SE3 <= Parent",
+      "downtown3 final-full Sim3 <= 1.05x Parent",
+      "downtown1/2/6/7 final-full SE3 <= best of B1c Top25 7+12 and 4+15",
+      "Day/Rain/Snow final-full SE3 <= SafeP1 and lower than Parent"
+    ]
+  },
+  "GT_before_seal": false,
+  "B2_started": false,
+  "time": 1796309811.0948677
+}

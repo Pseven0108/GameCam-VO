@@ -1,0 +1,894 @@
+{
+  "status": "FAIL",
+  "B2_started": false,
+  "recommended_for_B2": [],
+  "scope": {
+    "real_sequences": 9,
+    "viper_windows": 4,
+    "seed": 43,
+    "reference_support": "INTERSECTION_OF_ALL_ELEVEN_METHODS"
+  },
+  "original_gate_counts": [
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 6,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 6,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "support": "INTERSECTION_OF_ALL_ELEVEN_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 6,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "support": "INTERSECTION_OF_ALL_ELEVEN_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "support": "INTERSECTION_OF_ALL_ELEVEN_METHODS",
+      "total": 41,
+      "passed": 35,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 8,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 7,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    }
+  ],
+  "Stage2C_final_full": {
+    "ArmB1d_Top50_DeadzoneGauge": {
+      "passed": 51,
+      "total": 54
+    },
+    "ArmB1d_SoftPass1_GentleCap": {
+      "passed": 53,
+      "total": 54
+    },
+    "ArmB1d_SoftPass1_PureNorm98": {
+      "passed": 53,
+      "total": 54
+    }
+  },
+  "focus_comparisons": [
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.02366715720634526,
+      "reference_value": 0.02357271904677254,
+      "ratio": 1.0040062480439926,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.018080515521382838,
+      "reference_value": 0.01726461573487679,
+      "ratio": 1.047258496744751,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "walking_halfsphere",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.018720082134311162,
+      "reference_value": 0.01979358403154963,
+      "ratio": 0.9457651582690947,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "downtown3",
+      "stage": "final_full",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.14351030571845402,
+      "reference_value": 0.1300852804125061,
+      "ratio": 1.1032017247714467,
+      "maximum": 1.05,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "downtown1",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.343683368402973,
+      "reference_value": 0.31704909791304037,
+      "ratio": 1.0840067695043176,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "downtown2",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.46118486083161464,
+      "reference_value": 0.4711019989136271,
+      "ratio": 0.9789490638866284,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "downtown6",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.5061855302740496,
+      "reference_value": 0.49330741808205736,
+      "ratio": 1.0261056528240775,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "downtown7",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_4p15Lite",
+      "value": 0.5139997170098555,
+      "reference_value": 0.39198675851609666,
+      "ratio": 1.311268061593842,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.978864401947811,
+      "reference_value": 1.6796527461679063,
+      "ratio": 0.5827778415396101,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 0.978864401947811,
+      "reference_value": 0.5001682509128873,
+      "ratio": 1.9570702461846117,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.756046733394575,
+      "reference_value": 4.3693761217520475,
+      "ratio": 0.6307643600820169,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.756046733394575,
+      "reference_value": 2.4095813737356173,
+      "ratio": 1.1437865362985546,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.348072323083543,
+      "reference_value": 2.903172684208986,
+      "ratio": 0.8087952659017634,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_Top50_DeadzoneGauge",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.348072323083543,
+      "reference_value": 2.119490473580103,
+      "ratio": 1.1078475474897205,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.023852813290962487,
+      "reference_value": 0.02357271904677254,
+      "ratio": 1.0118821356006573,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.018074113920956016,
+      "reference_value": 0.01726461573487679,
+      "ratio": 1.0468877036425395,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "walking_halfsphere",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.0193208122755935,
+      "reference_value": 0.01979358403154963,
+      "ratio": 0.9761148988883183,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "downtown3",
+      "stage": "final_full",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.13293185279620687,
+      "reference_value": 0.1300852804125061,
+      "ratio": 1.021882355749045,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "downtown1",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.3373238348394414,
+      "reference_value": 0.31704909791304037,
+      "ratio": 1.063948256152938,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "downtown2",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.46654609969311545,
+      "reference_value": 0.4711019989136271,
+      "ratio": 0.9903292721512164,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "downtown6",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.5238919187951322,
+      "reference_value": 0.49330741808205736,
+      "ratio": 1.061998866410696,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "downtown7",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_4p15Lite",
+      "value": 0.5620318099550391,
+      "reference_value": 0.39198675851609666,
+      "ratio": 1.4338030500894068,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.6538431703105498,
+      "reference_value": 1.6796527461679063,
+      "ratio": 0.3892728254707884,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 0.6538431703105498,
+      "reference_value": 0.5001682509128873,
+      "ratio": 1.3072464498040033,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.580683510722518,
+      "reference_value": 4.3693761217520475,
+      "ratio": 0.5906297464013482,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.580683510722518,
+      "reference_value": 2.4095813737356173,
+      "ratio": 1.0710090718877188,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.452134727899087,
+      "reference_value": 2.903172684208986,
+      "ratio": 0.8446396389842062,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_GentleCap",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.452134727899087,
+      "reference_value": 2.119490473580103,
+      "ratio": 1.1569453878021463,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.022954640233190094,
+      "reference_value": 0.02357271904677254,
+      "ratio": 0.9737799100580605,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "bonn_crowd",
+      "stage": "online_keyframes",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.017615350957863825,
+      "reference_value": 0.01726461573487679,
+      "ratio": 1.020315263795794,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "walking_halfsphere",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.01947104109648049,
+      "reference_value": 0.01979358403154963,
+      "ratio": 0.9837046724557298,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "downtown3",
+      "stage": "final_full",
+      "field": "sim3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.1331467965878988,
+      "reference_value": 0.1300852804125061,
+      "ratio": 1.023534685597667,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "downtown1",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.3376562959241349,
+      "reference_value": 0.31704909791304037,
+      "ratio": 1.0649968668787906,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "downtown2",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.4670249871699074,
+      "reference_value": 0.4711019989136271,
+      "ratio": 0.9913457982493784,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "downtown6",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_7p12",
+      "value": 0.5247023581689257,
+      "reference_value": 0.49330741808205736,
+      "ratio": 1.0636417352265441,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "downtown7",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "ArmB1c_Confluence_Top25_4p15Lite",
+      "value": 0.5550227473306582,
+      "reference_value": 0.39198675851609666,
+      "ratio": 1.4159221842894638,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 0.6585543256331073,
+      "reference_value": 1.6796527461679063,
+      "ratio": 0.39207766434793484,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_004_01658-01721",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 0.6585543256331073,
+      "reference_value": 0.5001682509128873,
+      "ratio": 1.3166655908909453,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.4516125103763904,
+      "reference_value": 4.3693761217520475,
+      "ratio": 0.5610898311480986,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_031_00042-00105",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.4516125103763904,
+      "reference_value": 2.4095813737356173,
+      "ratio": 1.0174433356345263,
+      "maximum": 1.0,
+      "passed": false
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "M3D_FocalFix",
+      "value": 2.4501660056465515,
+      "reference_value": 2.903172684208986,
+      "ratio": 0.8439615111335125,
+      "maximum": 1.0,
+      "passed": true
+    },
+    {
+      "method": "ArmB1d_SoftPass1_PureNorm98",
+      "sequence": "train_034_00956-01019",
+      "stage": "final_full",
+      "field": "se3_ate_rmse",
+      "reference": "R2v4_M3D_SafeP1_Free12Gauge",
+      "value": 2.4501660056465515,
+      "reference_value": 2.119490473580103,
+      "ratio": 1.1560165219841225,
+      "maximum": 1.0,
+      "passed": false
+    }
+  ],
+  "admission_rule": "Original 41 on all supports, seed-43 Stage 2C projection, and recorded focus benchmarks"
+}

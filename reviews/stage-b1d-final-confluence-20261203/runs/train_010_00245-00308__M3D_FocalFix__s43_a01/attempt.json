@@ -1,0 +1,82 @@
+{
+  "name": "train_010_00245-00308__M3D_FocalFix__s43_a01",
+  "sequence": "train_010_00245-00308",
+  "arm": "M3D_FocalFix",
+  "seed": 43,
+  "status": "COMPLETE",
+  "config_sha256": "29702fe589e77d8fab36d89e3a3ecec98b47710be641bc2906bcf072b86bf320",
+  "runtime_sha256": {
+    "scale_math.py": "40f0243916b35b2cc606e4a0f5cfca1dd68a9837284a3f7a61e29585f0243dfc",
+    "prior_adapter.py": "1914273ed9750bf0dc15befc71308ff24cccf20edf539258bbb55d1ac6b68ab4",
+    "frozen_launcher.py": "befcceb41004ae9062fba46cf20816b73a284308efd59d6f3e47606348cc0e48",
+    "gate_math.py": "80c6acd5a67d4fe37304bed1b94c7882b6a104771025db45e60ff4beeb87c92e",
+    "observer.py": "40a255e33747fd3367a9b8d9ea3dd9a80153a3db35a758e97934c7b807f66ca2",
+    "launch.py": "85ee574ce7c55c92e861a20d32560f6d2e856e9e75fcdc0fa962b956576acd7a",
+    "run_one_remote.py": "918080f8ca57762206f6672a265af7d17cf7157fc073ff983cd708349bf2946a"
+  },
+  "command": [
+    "/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runtime/launch.py",
+    "--sequence",
+    "train_010_00245-00308",
+    "--arm",
+    "M3D_FocalFix",
+    "--config",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_010_00245-00308__M3D_FocalFix__s43_a01/config.yaml",
+    "--telemetry",
+    "/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/runs/train_010_00245-00308__M3D_FocalFix__s43_a01/telemetry"
+  ],
+  "start": 1796149172.061101,
+  "GT_pose_read": false,
+  "resources_before": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4763688960,
+    "data_free": 11895844864
+  },
+  "pid": 33013,
+  "exit_code": 0,
+  "elapsed_seconds": 45.72203718000128,
+  "peak_gpu_used_mib": 9820,
+  "min_root_free_bytes": 4740255744,
+  "resources_after": {
+    "used_mib": 1,
+    "free_mib": 24126,
+    "util_percent": 0,
+    "root_free": 4740251648,
+    "data_free": 11895844864
+  },
+  "end": 1796149217.9773095,
+  "validation": {
+    "phases": [
+      "FINAL_GLOBAL_BA",
+      "FRONTEND_MAIN_LOOP_LOCAL_BA",
+      "INITIALIZATION_FIRST_STAGE",
+      "INITIALIZATION_SECOND_STAGE",
+      "TRAJECTORY_FILLER"
+    ],
+    "BA_calls": 210,
+    "online_first_releases": 28,
+    "final_keyframes": 28,
+    "full_trajectory_rows": 64,
+    "input_frames": 64,
+    "depth_predictions": 41,
+    "no_GT_files": true,
+    "first_depth": {
+      "wall_time": 1796149186.5231128,
+      "timestamp": 0,
+      "arm": "M3D_FocalFix",
+      "shape": [
+        360,
+        640
+      ],
+      "fx_original": 1158.0337121072273,
+      "fx_eff": 641.7436706542969,
+      "conversion": 0.6417436706542969,
+      "positive_finite_fraction": 1.0,
+      "zero_fraction": 0.0,
+      "clamp_upper_fraction": 0.0
+    }
+  }
+}

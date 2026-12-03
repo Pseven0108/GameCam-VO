@@ -1,0 +1,2411 @@
+diff --git a/admit_matrix_b1c.py b/admit_matrix_b1c.py
+new file mode 100644
+index 0000000..2904f0a
+--- /dev/null
++++ b/admit_matrix_b1c.py
+@@ -0,0 +1,40 @@
++"""Freeze the scoring plan and both validated GPU traces before any matrix job."""
++import json
++import time
++
++from control import HERE, write
++from io_utils import sha
++from protocol import TOP25_ARMS
++
++
++def main():
++    destination = HERE/'PRE_MATRIX_SEAL.json'
++    assert not destination.exists()
++    pre_gpu = json.loads((HERE/'PRE_GPU_CODE_SEAL.json').read_text(encoding='utf-8'))
++    for name, record in pre_gpu['files'].items():
++        assert sha(HERE/name)==record['sha256'], name
++    probe = json.loads((HERE/'GPU_CONTRACT_PROBES_PASS.json').read_text(encoding='utf-8'))
++    assert probe['status']=='PASS' and not probe['GT_read']
++    records = probe['probes']
++    assert [row['arm'] for row in records] == list(TOP25_ARMS)
++    for row in records:
++        assert row['BA']['status']==row['budget']['status']==row['remote_cleanup']['status']=='PASS'
++        assert row['validation']['BA_calls']==19
++        captured = HERE/'probe_receipts'/row['probe_id']
++        for name, record in row['files'].items():
++            assert sha(captured/name)==record['sha256'], name
++    names = [*pre_gpu['files'], 'PRE_GPU_CODE_SEAL.json', 'GPU_CONTRACT_PROBES_PASS.json',
++             'PROBE_REMOTE_CLEANUP.json','admit_matrix_b1c.py','score_b1c.py','report_b1c.py',
++             'FROZEN_RUNTIME_SHA256.json','SOURCE_REFERENCE_SHA256.json']
++    for name in names:
++        if name.endswith('.py'):
++            compile((HERE/name).read_bytes(),str(HERE/name),'exec')
++    write(destination,dict(status='CPU_GPU_CONTRACTS_VERIFIED_PRE_MATRIX',
++        files={name:sha(HERE/name) for name in names},GT_read=False,
++        probe_schedules=['7+12 Day004, base 0.010','4+15 bonn_crowd, base 0.001'],
++        time=time.time()))
++    print('B1C_PRE_MATRIX_SEALED',len(names),flush=True)
++
++
++if __name__=='__main__':
++    main()
+diff --git a/b1_depth_adapter.py b/b1_depth_adapter.py
+index ac902f6..e107928 100644
+--- a/b1_depth_adapter.py
++++ b/b1_depth_adapter.py
+@@ -68,7 +68,7 @@ def install(arm,context,log,out):
+    mean_strength_valid=float(weight[native_valid].mean()) if native_valid.any() else 0.,
+    strength_low_sha256=__import__('hashlib').sha256(low.tobytes()).hexdigest(),
+    flip_rng_restored=True,native_depth_returned_unchanged=True)
+-  if os.environ.get('B1B_CONTRACT_PROBE')=='1' and not checked[0]:
++  if os.environ.get('B1C_CONTRACT_PROBE')=='1' and not checked[0]:
+    state=rng_snapshot(torch)
+    try:reference=native_predict(model,image,patched,device)
+    finally:rng_restore(torch,state)
+diff --git a/ba_adapter.py b/ba_adapter.py
+index 061a1d8..506ebb9 100644
+--- a/ba_adapter.py
++++ b/ba_adapter.py
+@@ -1,130 +1,187 @@
+-"""V4 final-only adapter; native BA and CUDA entry points are never replaced."""
+-import sys
+-import torch
+-from final_telemetry import FinalKernelObserver
+-
+-ARMS=('R2v4_M3D_SafeP1_Free12Gauge', 'R2v4_M3D_WarmP1_DualFreeGauge')
+-SCHEDULES={ARMS[0]:(7,[12]),ARMS[1]:(4,[7,12])}
+-
+-def clean_static(m_orig, d_pre, uncertainty):
+-    """Compute one fixed Pass-1 mask, including the two specified fallbacks."""
+-    w_uncer = torch.clamp(1.0 / torch.clamp(45.0 * uncertainty - 35.0, min=0.1), 0.0, 1.0)
+-    nonsky = torch.isfinite(m_orig) & (m_orig >= 0.020) & (m_orig <= 5.0)
+-    static_px = nonsky & (w_uncer >= 0.5)
+-    agree_px = static_px & torch.isfinite(d_pre) & (d_pre > 0.020) & (
+-        torch.abs(torch.log(m_orig.clamp_min(1e-6) / d_pre.clamp_min(1e-6))) <= 1.25)
+-    ns_count = nonsky.sum((1, 2))
+-    static_count = static_px.sum((1, 2))
+-    ns_static_frac = torch.where(ns_count >= 64, static_count / ns_count.clamp_min(1), 0.0)
+-    frame_ok_raw = ns_static_frac >= 0.45
+-    frame_fallback = int(frame_ok_raw.sum()) < 3
+-    frame_ok = torch.ones_like(frame_ok_raw) if frame_fallback else frame_ok_raw
+-    mask = agree_px & frame_ok[:, None, None]
+-    sequence_fallback = int(mask.sum()) < 64
+-    if sequence_fallback:
+-        mask = static_px.clone()
+-    return mask, dict(ns_static_frac=ns_static_frac.detach().cpu().tolist(),
+-        frame_ok_raw=frame_ok_raw.detach().cpu().tolist(),
+-        frame_gate_disabled=frame_fallback, sequence_static_fallback=sequence_fallback,
+-        pass1_frame_kept=int(mask.flatten(1).any(1).sum()), pass1_px_kept=int(mask.sum()),
+-        total_pixels=mask.numel(), agree_log_thresh=1.25, nonsky_px=int(nonsky.sum()),
+-        static_px=int(static_px.sum()), agree_px=int(agree_px.sum()))
+-
+-
+-def restore_similarity(video, n, d_p1, gauge_mask):
+-    """A single similarity gauge change preserves every projective residual."""
+-    valid_g = gauge_mask & torch.isfinite(video.disps[:n]) & (video.disps[:n] > 1e-4)
+-    count = int(valid_g.sum())
+-    scale = 1.0
+-    if count >= 64:
+-        scale = float(torch.median(video.disps[:n][valid_g] / d_p1[valid_g]).clamp(0.05, 20.0).item())
+-        with video.get_lock():
+-            video.disps[:n] /= scale
+-            video.disps_up[:n] /= scale
+-            video.poses[:n, :3] *= scale
+-            video.set_dirty(0, n)
+-    return dict(s_restore=scale, gauge_valid_pixels=count, gauge_applied=count >= 64)
+-
+-
+-def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+-                 native_ba, kernel):
+-    assert arm in ARMS
+-    pass1_steps,pass2_calls=SCHEDULES[arm]
+-
+-    @torch.no_grad()
+-    def backend(self):
+-        self.printer.print('Final Global BA Triggered! [Route2 v4]',font_color)
+-        v=self.video;params=v.cfg['tracking']['uncertainty_params']
+-        orig_gamma=params['gamma_depth'];orig_metric=v.metric_depth_reg;orig_prior=v.mono_disps
+-        n=int(v.counter.value);assert n>0
+-        m_orig=orig_prior[:n].clone();d_pre=v.disps[:n].clone()
+-        mask,stats=clean_static(m_orig,d_pre,v.uncertainties[:n].clone())
+-        isolated=orig_prior.clone();isolated[:n]=torch.where(mask,m_orig,torch.zeros_like(m_orig))
+-        keys=('final_pass','final_role','orig_gamma','route2_stats','final_kernel_calls')
+-        before={k:(k in context,context.get(k)) for k in keys}
+-        profile_before=sys.getprofile()
+-        profiler=FinalKernelObserver(native_ba,kernel,v,context,log)
+-        context.update(orig_gamma=orig_gamma,route2_stats=stats,final_kernel_calls=0)
+-        schedule=dict(pass1_steps=pass1_steps,pass2_calls=list(pass2_calls),
+-            gamma_depth_pass1=min(float(orig_gamma),.005))
+-        pre_med=float(d_pre.median())
+-        try:
+-            v.mono_disps=isolated;v.metric_depth_reg=True
+-            params['gamma_depth']=schedule['gamma_depth_pass1']
+-            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_ENTER',arm=arm,n=n,
+-                gamma_depth_config=float(orig_gamma),pre_final_disp_med=pre_med,**schedule,**stats))
+-            self.ba=backend_cls(self.droid_net,v,self.cfg)
+-            empty_cache();sys.setprofile(profiler)
+-            context.update(final_pass=1,final_role='PASS1_ANCHOR')
+-            self.ba.dense_ba(pass1_steps,enable_udba=self.cfg['tracking']['frontend']['enable_opt_dyn_mask'])
+-            d_p1=v.disps[:n].clone()
+-            gauge_mask=mask & torch.isfinite(d_p1) & (d_p1>.020)
+-            v.metric_depth_reg=False;params['gamma_depth']=0.;v.mono_disps=orig_prior
+-            for i,steps in enumerate(pass2_calls):
+-                context.update(final_pass=i+2,final_role='PASS2_FREE' if len(pass2_calls)==1 else ('PASS2A_FREE' if i==0 else 'PASS2B_FREE'))
+-                log('ROUTE2_FILTER_STATS.jsonl',dict(event='FREE_PASS_ENTER',
+-                    final_pass=i+2,final_role=context['final_role'],steps=steps,
+-                    metric_depth_reg=False,gamma_depth_effective=0.,**schedule))
+-                empty_cache()
+-                kwargs=dict(enable_udba=self.cfg['tracking']['frontend']['enable_opt_dyn_mask'])
+-                if i==len(pass2_calls)-1:kwargs['save_edges_weights']=False
+-                self.ba.dense_ba(steps,**kwargs)
+-            assert len(profiler.calls)==pass1_steps+sum(pass2_calls)
+-            gauge=restore_similarity(v,n,d_p1,gauge_mask)
+-            log('BA_CALLS.jsonl',dict(event='GAUGE_RESTORE',phase='FINAL_GLOBAL_BA',
+-                final_pass=len(pass2_calls)+1,**gauge,**schedule,
+-                pass1_frame_kept=stats['pass1_frame_kept'],pass1_px_kept=stats['pass1_px_kept']))
+-            final=v.disps[:n]
+-            assert torch.isfinite(final).all() and torch.isfinite(v.poses[:n]).all()
+-            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_EXIT',arm=arm,
+-                pre_final_disp_med=pre_med,pass1_disp_med=float(d_p1.median()),
+-                final_disp_med=float(final.median()),
+-                final_over_pre_median_ratio=float((final/d_pre.clamp_min(1e-6)).median()),
+-                final_median_over_pre_median=float(final.median())/max(pre_med,1e-6),
+-                actual_kernel_calls=len(profiler.calls),gamma_depth_final=params['gamma_depth'],
+-                metric_depth_reg=bool(v.metric_depth_reg),**schedule,**stats,**gauge))
+-            self.printer.print('Final Global BA Done! [Route2 v4]',font_color)
+-        finally:
+-            sys.setprofile(profile_before)
+-            v.mono_disps=orig_prior;params['gamma_depth']=orig_gamma;v.metric_depth_reg=orig_metric
+-            for key,(existed,value) in before.items():
+-                if existed:context[key]=value
+-                else:context.pop(key,None)
+-            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_RESTORED',
+-                prior_storage_restored=v.mono_disps.data_ptr()==orig_prior.data_ptr(),
+-                prior_values_restored=bool(torch.allclose(v.mono_disps[:n],m_orig,equal_nan=True,rtol=0,atol=0)),
+-                gamma_depth=float(params['gamma_depth']),metric_depth_reg=bool(v.metric_depth_reg),
+-                profiler_restored=sys.getprofile() is profile_before,native_entry_points_replaced=False))
+-    return backend
+-
+-
+-def install(arm,context,log):
+-    import droid_backends
+-    from src.depth_video import DepthVideo
+-    from src.slam import SLAM
+-    from src.backend import Backend
+-    from src.utils.Printer import FontColor
+-    SLAM.backend=make_backend(Backend,torch.cuda.empty_cache,FontColor.TRACKER,
+-                              arm,context,log,DepthVideo.ba,droid_backends.ba)
+-
+-
++"""B1c Final BA adapter using the frozen CleanStatic candidates and online reliability."""
++import sys
++
++import numpy as np
++import torch
++from final_telemetry import FinalKernelObserver
++from online_prior import slot_fields
++from protocol import SCHEDULES, TOP25_ARMS
++
++ARMS = TOP25_ARMS
++
++def clean_static(m_orig, d_pre, uncertainty):
++    """Compute one fixed Pass-1 mask, including the two specified fallbacks."""
++    w_uncer = torch.clamp(1.0 / torch.clamp(45.0 * uncertainty - 35.0, min=0.1), 0.0, 1.0)
++    nonsky = torch.isfinite(m_orig) & (m_orig >= 0.020) & (m_orig <= 5.0)
++    static_px = nonsky & (w_uncer >= 0.5)
++    agree_px = static_px & torch.isfinite(d_pre) & (d_pre > 0.020) & (
++        torch.abs(torch.log(m_orig.clamp_min(1e-6) / d_pre.clamp_min(1e-6))) <= 1.25)
++    ns_count = nonsky.sum((1, 2))
++    static_count = static_px.sum((1, 2))
++    ns_static_frac = torch.where(ns_count >= 64, static_count / ns_count.clamp_min(1), 0.0)
++    frame_ok_raw = ns_static_frac >= 0.45
++    frame_fallback = int(frame_ok_raw.sum()) < 3
++    frame_ok = torch.ones_like(frame_ok_raw) if frame_fallback else frame_ok_raw
++    mask = agree_px & frame_ok[:, None, None]
++    sequence_fallback = int(mask.sum()) < 64
++    if sequence_fallback:
++        mask = static_px.clone()
++    return mask, dict(ns_static_frac=ns_static_frac.detach().cpu().tolist(),
++        frame_ok_raw=frame_ok_raw.detach().cpu().tolist(),
++        frame_gate_disabled=frame_fallback, sequence_static_fallback=sequence_fallback,
++        pass1_frame_kept=int(mask.flatten(1).any(1).sum()), pass1_px_kept=int(mask.sum()),
++        total_pixels=mask.numel(), agree_log_thresh=1.25, nonsky_px=int(nonsky.sum()),
++        static_px=int(static_px.sum()), agree_px=int(agree_px.sum()))
++
++
++def filter_reliable_anchors(mask_cs, strength, mono_disparity):
++    """Select anchors within CleanStatic per frame, preserving ties at the quantile."""
++    if mask_cs.shape != strength.shape or mask_cs.shape != mono_disparity.shape:
++        raise ValueError('Prior weight grid differs from the active Final BA slots')
++    if not torch.isfinite(strength).all() or (strength < 0).any() or (strength > 1).any():
++        raise ValueError('Invalid online reliability supplied to Final BA')
++
++    raw_counts = mask_cs.flatten(1).sum(1)
++    frames = (raw_counts >= 16).nonzero().flatten().cpu().tolist()
++
++    def select(quantile):
++        filtered = torch.zeros_like(mask_cs)
++        for k in frames:
++            candidate = mask_cs[k]
++            cutoff = torch.quantile(strength[k][candidate], quantile)
++            filtered[k] = candidate & (strength[k] >= cutoff)
++        return filtered
++
++    weighted = select(.75)
++    top25_count = int(weighted.sum().item())
++    top50_count = None
++    mode = 'top25'
++    if top25_count < 256:
++        mode = 'top50'
++        weighted = select(.50)
++        top50_count = int(weighted.sum().item())
++        if top50_count < 64:
++            weighted = mask_cs
++            mode = 'cs_raw_fallback'
++
++    def median_depth(mask):
++        disparity = mono_disparity[mask]
++        if not disparity.numel():
++            return None
++        assert torch.isfinite(disparity).all() and (disparity > 0).all()
++        return float(disparity.reciprocal().median().item())
++
++    assert not (weighted & ~mask_cs).any()
++    stats = dict(filter_mode=mode, pass1_px_cs_raw=int(raw_counts.sum().item()),
++                 pass1_px_kept=int(weighted.sum().item()), pass1_px_top25=top25_count,
++                 pass1_px_top50=top50_count, pass1_frame_kept=int(weighted.flatten(1).any(1).sum().item()),
++                 pass1_z_med_cs_raw=median_depth(mask_cs), pass1_z_med_filtered=median_depth(weighted),
++                 eligible_frames=len(frames))
++    return weighted, stats
++
++
++def restore_similarity(video, n, d_p1, gauge_mask):
++    """A single similarity gauge change preserves every projective residual."""
++    valid_g = gauge_mask & torch.isfinite(video.disps[:n]) & (video.disps[:n] > 1e-4)
++    count = int(valid_g.sum())
++    scale = 1.0
++    if count >= 64:
++        scale = float(torch.median(video.disps[:n][valid_g] / d_p1[valid_g]).clamp(0.05, 20.0).item())
++        with video.get_lock():
++            video.disps[:n] /= scale
++            video.disps_up[:n] /= scale
++            video.poses[:n, :3] *= scale
++            video.set_dirty(0, n)
++    return dict(s_restore=scale, gauge_valid_pixels=count, gauge_applied=count >= 64)
++
++
++def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
++                 native_ba, kernel):
++    assert arm in ARMS
++    pass1_steps, free_steps, gamma_limit = SCHEDULES[arm]
++    pass2_calls = [free_steps]
++    assert pass1_steps + free_steps == 19
++
++    @torch.no_grad()
++    def backend(self):
++        self.printer.print('Final Global BA Triggered! [B1c Top25]',font_color)
++        v=self.video;params=v.cfg['tracking']['uncertainty_params']
++        orig_gamma=params['gamma_depth'];orig_metric=v.metric_depth_reg;orig_prior=v.mono_disps
++        n=int(v.counter.value);assert n>0
++        m_orig=orig_prior[:n].clone();d_pre=v.disps[:n].clone()
++        mask_cs,stats=clean_static(m_orig,d_pre,v.uncertainties[:n].clone())
++        timestamps=v.timestamp[:n].detach().cpu().tolist()
++        fields=slot_fields(timestamps,context['strength_by_timestamp'],m_orig.shape[-2:])
++        strength=torch.as_tensor(np.stack(fields), device=m_orig.device)
++        mask,selection=filter_reliable_anchors(mask_cs,strength,m_orig)
++        stats.update(selection)
++        isolated=orig_prior.clone();isolated[:n]=torch.where(mask,m_orig,torch.zeros_like(m_orig))
++        keys=('final_pass','final_role','orig_gamma','route2_stats','final_kernel_calls')
++        before={k:(k in context,context.get(k)) for k in keys}
++        profile_before=sys.getprofile()
++        profiler=FinalKernelObserver(native_ba,kernel,v,context,log)
++        context.update(orig_gamma=orig_gamma,route2_stats=stats,final_kernel_calls=0)
++        schedule=dict(pass1_steps=pass1_steps,pass2_calls=list(pass2_calls),
++            gamma_depth_pass1=min(float(orig_gamma),gamma_limit))
++        pre_med=float(d_pre.median())
++        try:
++            v.mono_disps=isolated;v.metric_depth_reg=True
++            params['gamma_depth']=schedule['gamma_depth_pass1']
++            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_ENTER',arm=arm,n=n,
++                gamma_depth_config=float(orig_gamma),pre_final_disp_med=pre_med,**schedule,**stats))
++            self.ba=backend_cls(self.droid_net,v,self.cfg)
++            empty_cache();sys.setprofile(profiler)
++            context.update(final_pass=1,final_role='PASS1_ANCHOR')
++            self.ba.dense_ba(pass1_steps,enable_udba=self.cfg['tracking']['frontend']['enable_opt_dyn_mask'])
++            d_p1=v.disps[:n].clone()
++            gauge_mask=mask & torch.isfinite(d_p1) & (d_p1>.020)
++            v.metric_depth_reg=False;params['gamma_depth']=0.;v.mono_disps=orig_prior
++            for i,steps in enumerate(pass2_calls):
++                context.update(final_pass=i+2,final_role='PASS2_FREE' if len(pass2_calls)==1 else ('PASS2A_FREE' if i==0 else 'PASS2B_FREE'))
++                log('ROUTE2_FILTER_STATS.jsonl',dict(event='FREE_PASS_ENTER',
++                    final_pass=i+2,final_role=context['final_role'],steps=steps,
++                    metric_depth_reg=False,gamma_depth_effective=0.,**schedule))
++                empty_cache()
++                kwargs=dict(enable_udba=self.cfg['tracking']['frontend']['enable_opt_dyn_mask'])
++                if i==len(pass2_calls)-1:kwargs['save_edges_weights']=False
++                self.ba.dense_ba(steps,**kwargs)
++            assert len(profiler.calls)==pass1_steps+sum(pass2_calls)
++            gauge=restore_similarity(v,n,d_p1,gauge_mask)
++            log('BA_CALLS.jsonl',dict(event='GAUGE_RESTORE',phase='FINAL_GLOBAL_BA',
++                final_pass=len(pass2_calls)+1,**gauge,**schedule,
++                pass1_frame_kept=stats['pass1_frame_kept'],pass1_px_kept=stats['pass1_px_kept'],
++                gauge_anchor_mask='FILTERED_PASS1_MASK',filter_mode=stats['filter_mode']))
++            final=v.disps[:n]
++            assert torch.isfinite(final).all() and torch.isfinite(v.poses[:n]).all()
++            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_EXIT',arm=arm,
++                pre_final_disp_med=pre_med,pass1_disp_med=float(d_p1.median()),
++                final_disp_med=float(final.median()),
++                final_over_pre_median_ratio=float((final/d_pre.clamp_min(1e-6)).median()),
++                final_median_over_pre_median=float(final.median())/max(pre_med,1e-6),
++                actual_kernel_calls=len(profiler.calls),gamma_depth_final=params['gamma_depth'],
++                metric_depth_reg=bool(v.metric_depth_reg),**schedule,**stats,**gauge))
++            self.printer.print('Final Global BA Done! [B1c Top25]',font_color)
++        finally:
++            sys.setprofile(profile_before)
++            v.mono_disps=orig_prior;params['gamma_depth']=orig_gamma;v.metric_depth_reg=orig_metric
++            for key,(existed,value) in before.items():
++                if existed:context[key]=value
++                else:context.pop(key,None)
++            log('ROUTE2_FILTER_STATS.jsonl',dict(event='FINAL_RESTORED',
++                prior_storage_restored=v.mono_disps.data_ptr()==orig_prior.data_ptr(),
++                prior_values_restored=bool(torch.allclose(v.mono_disps[:n],m_orig,equal_nan=True,rtol=0,atol=0)),
++                gamma_depth=float(params['gamma_depth']),metric_depth_reg=bool(v.metric_depth_reg),
++                profiler_restored=sys.getprofile() is profile_before,native_entry_points_replaced=False))
++    return backend
++
++
++def install(arm,context,log):
++    import droid_backends
++    from src.depth_video import DepthVideo
++    from src.slam import SLAM
++    from src.backend import Backend
++    from src.utils.Printer import FontColor
++    SLAM.backend=make_backend(Backend,torch.cuda.empty_cache,FontColor.TRACKER,
++                              arm,context,log,DepthVideo.ba,droid_backends.ba)
++
++
+diff --git a/check_b1_cpu.py b/check_b1_cpu.py
+index d79d04e..85c0735 100644
+--- a/check_b1_cpu.py
++++ b/check_b1_cpu.py
+@@ -37,37 +37,35 @@ class Contracts(unittest.TestCase):
+   c=np.array([[.9,.8,.7],[.6,.5,.4]])
+   valid=np.isfinite(b)&(b>0)&(a>0)
+   expected,_=coefficient_map(a,b,c,valid,arm_config('A5'))
+-  result,trace=op.coefficient(a,b,c,valid,BUDGET)
+-  factor=np.clip(1/(1+(a/trace['range_z0'])**2),.05,1.)
++  result,trace=op.coefficient(a,b,c,valid,NATIVE_FINAL)
++  factor=np.clip(1/(1+(a/trace['range_z0'])**2),.12,1.)
+   np.testing.assert_allclose(result,expected*factor,rtol=1e-7,atol=1e-8)
+   self.assertEqual(result[0,2],0)
+-  self.assertGreater(result[1,1],0) # invalid flip uses native confidence
+- def test_03_adaptive_normalization(self):
++  self.assertGreater(result[1,1],0)
++ def test_03_same_norm98_for_all_arms(self):
+   for z,expected in [(1.5,3.),(2.,3.),(4.,6.)]:
+-   depth=np.full((10,10),z)
+-   depth.flat[:4]=[0.,np.nan,np.inf,-2.]
++   depth=np.full((10,10),z);depth.flat[:4]=[0.,np.nan,np.inf,-2.]
+    a5=np.linspace(.05,.99,100).reshape(10,10)
+-   raw,trace=op.adaptive_strength(depth,a5,False)
+-   normalized,ntrace=op.adaptive_strength(depth,a5,True)
++   normalized,trace=op.adaptive_strength(depth,a5)
+    self.assertEqual(trace['range_z0'],expected)
+    self.assertEqual(trace['z_q25'],z)
+-   factor=1/(1+(z/expected)**2)
+-   np.testing.assert_allclose(raw.flat[4:],a5.flat[4:]*factor,rtol=1e-7)
+-   q98=np.quantile(a5.flat[4:]*factor,.98)
+-   self.assertAlmostEqual(ntrace['norm98'],q98)
+-   np.testing.assert_allclose(normalized,np.minimum(raw/q98,1),rtol=1e-6)
+-   for weights in (raw,normalized):
+-    self.assertTrue(np.isfinite(weights).all() and ((weights>=0)&(weights<=1)).all())
+-    np.testing.assert_array_equal(weights.flat[:4],0)
++   raw=a5.flat[4:]/(1+(z/expected)**2)
++   q98=np.quantile(raw,.98)
++   self.assertAlmostEqual(trace['norm98'],q98)
++   np.testing.assert_allclose(normalized.flat[4:],np.minimum(raw/q98,1),rtol=1e-6)
++   self.assertTrue(np.isfinite(normalized).all() and ((normalized>=0)&(normalized<=1)).all())
++   np.testing.assert_array_equal(normalized.flat[:4],0)
++   valid=np.isfinite(depth)&(depth>0)
++   endpoint=[op.coefficient(depth,depth,a5,valid,arm)[0] for arm in NEW_ARMS]
++   for value in endpoint[1:]:np.testing.assert_array_equal(value,endpoint[0])
+  def test_03b_range_floor_and_sparse_fallback(self):
+   depth=np.array([[np.nan,1.,1.,1.,300.]])
+-  raw,_=op.adaptive_strength(depth,np.ones_like(depth),False)
+-  norm,trace=op.adaptive_strength(depth,np.ones_like(depth),True)
++  raw,trace=op.adaptive_strength(depth,np.ones_like(depth))
+   self.assertEqual(trace['range_z0'],3.)
+   self.assertEqual(trace['norm98'],1.)
+-  self.assertAlmostEqual(raw[0,-1],.05)
+-  np.testing.assert_array_equal(raw,norm)
+-  empty,trace=op.adaptive_strength(np.zeros((2,2)),np.ones((2,2)),True)
++  self.assertEqual(trace['range_factor_floor'],.12)
++  self.assertAlmostEqual(raw[0,-1],.12)
++  empty,trace=op.adaptive_strength(np.zeros((2,2)),np.ones((2,2)))
+   self.assertIsNone(trace['z_q25']);np.testing.assert_array_equal(empty,0)
+  def test_04_slots_survive_deletion(self):
+   f={2:np.ones((2,3))*2,7:np.ones((2,3))*7,9:np.ones((2,3))*9}
+@@ -109,13 +107,14 @@ class Contracts(unittest.TestCase):
+   v,cls,native,candidate,calls,context,mod,args=self.fixture()
+   old=cls.ba
+   with patch.dict(sys.modules,{'src':types.ModuleType('src'),'src.depth_video':mod}),patch.object(op,'load_candidate',return_value=candidate):
+-   op.install(NORM,context,lambda *x:None)
++   op.install(NATIVE_FINAL,context,lambda *x:None)
+    for phase in ONLINE_PHASES+PASSTHROUGH:
+     context['phase']=phase;v.metric_depth_reg=True
+     v.ba(*args,enable_update_uncer=True,enable_udba=True)
+     kind,a=calls[-1]
+     self.assertEqual(kind,'candidate' if phase in ONLINE_PHASES else 'native')
+-    self.assertIs(a[6],v.uncertainties);self.assertEqual(a[18:21],(.1,.1,.001))
++    self.assertIs(a[6],v.uncertainties);self.assertEqual(a[18:20],(.1,.1))
++    self.assertAlmostEqual(a[20],.001*(.60/.45) if kind=='candidate' else .001)
+     self.assertTrue(a[25]);self.assertTrue(a[26]);self.assertIs(a[3],v.mono_disps)
+     self.assertIs(old.__globals__['droid_backends'],native)
+     if kind=='candidate':
+@@ -131,24 +130,28 @@ class Contracts(unittest.TestCase):
+   v.ba(*args,enable_update_uncer=True,enable_udba=True)
+   reference=calls[-1][1]
+   with patch.dict(sys.modules,{'src':types.ModuleType('src'),'src.depth_video':mod}),patch.object(op,'load_candidate',return_value=candidate):
+-   op.install(BUDGET,context,lambda *x:None)
++   op.install(TOP25,context,lambda *x:None)
+    v.ba(*args,enable_update_uncer=True,enable_udba=True)
+    kind, actual=calls[-1]
+    self.assertEqual(kind,'candidate')
+    mean=(5*.7+6*.2)/11
+-   self.assertAlmostEqual(actual[20],.001*.8/mean)
++   self.assertAlmostEqual(actual[20],.001*.60/mean)
+    self.assertEqual(reference[20],.001)
+    self.assertEqual(v.cfg['tracking']['uncertainty_params']['gamma_depth'],.001)
+    for i in (0,1,3,6,7,8,9,10,11,12):self.assertIs(actual[i],reference[i])
+    for i in (4,5):torch.testing.assert_close(actual[i],reference[i],rtol=0,atol=0)
+    self.assertEqual(actual[13:20],reference[13:20])
+    self.assertEqual(actual[21:30],reference[21:30])
+-   for mean,k in [(0.,4.),(.05,4.),(.4,2.),(.8,1.),(1.,1.)]:
+-    adjusted,multiplier=op.budget_args(reference,mean,BUDGET)
+-    other,m2=op.budget_args(reference,mean,CONFLUENCE)
+-    self.assertEqual(multiplier,k);self.assertEqual(m2,k)
+-    self.assertEqual(adjusted[20],other[20])
+-    self.assertTrue(all(adjusted[i] is reference[i] for i in range(30) if i!=20))
++   for arm in NEW_ARMS:
++    for mean,k in [(0.,2.),(.05,2.),(.37,.6/.37),(.6,1.),(1.,1.)]:
++     adjusted,multiplier=op.budget_args(reference,mean,arm)
++     self.assertAlmostEqual(multiplier,k)
++     self.assertAlmostEqual(adjusted[20],.001*k)
++     self.assertTrue(all(adjusted[i] is reference[i] for i in range(30) if i!=20))
++     high_base=list(reference);high_base[20]=.01
++     adjusted,multiplier=op.budget_args(tuple(high_base),mean,arm)
++     self.assertEqual(multiplier,1.)
++     self.assertEqual(adjusted[20],.01)
+    for phase in INIT_PHASES+('FINAL_GLOBAL_BA','TRAJECTORY_FILLER'):
+     context['phase']=phase
+     v.ba(*args)
+@@ -157,7 +160,7 @@ class Contracts(unittest.TestCase):
+  def test_07_exception_restores_dispatch(self):
+   v,cls,native,candidate,calls,context,mod,args=self.fixture();old=cls.ba
+   with patch.dict(sys.modules,{'src':types.ModuleType('src'),'src.depth_video':mod}),patch.object(op,'load_candidate',return_value=candidate):
+-   op.install(NORM,context,lambda *x:None);native.fail=True
++   op.install(NATIVE_FINAL,context,lambda *x:None);native.fail=True
+    with self.assertRaises(RuntimeError):v.ba(*args)
+    self.assertIs(old.__globals__['droid_backends'],native);self.assertNotIn('active_video',context)
+  def test_08_configs_matrix(self):
+diff --git a/check_ba_cpu.py b/check_ba_cpu.py
+index 0c724ed..1eab26a 100644
+--- a/check_ba_cpu.py
++++ b/check_ba_cpu.py
+@@ -1,294 +1,335 @@
+-"""Synthetic tests of masks, gauge geometry, restoration and real native dispatch."""
+-import ast
+-import copy
+-import json
+-import sys
+-import types
+-import math
+-import os
+-from contextlib import nullcontext
+-from pathlib import Path
+-from types import SimpleNamespace
+-import torch
+-from ba_adapter import ARMS, SCHEDULES, clean_static, restore_similarity, make_backend, install
+-from final_telemetry import FinalKernelObserver
+-
+-HERE = Path(__file__).resolve().parent
+-CHECKS = []
+-torch.set_num_threads(2)
+-
+-
+-def check_masks():
+-    m=torch.ones(4,16,16);d=m.clone();u=torch.full_like(m,.7)
+-    u[3].fill_(.9);u[3].flatten()[:100]=.7
+-    u[0,0,0]=.83;m[0,0,1]=.019;m[0,0,2]=4.
+-    m[0,0,3]=float('nan');m[0,0,4]=float('inf');m[0,0,5]=5.01
+-    d[0,0,6]=float('nan');d[0,0,7]=.020
+-    original=m.clone()
+-    mask,s=clean_static(m,d,u)
+-    assert not mask[0,0,:8].any() and not mask[3].any()
+-    assert mask[1:].sum()==512 and s['frame_ok_raw']==[True,True,True,False]
+-    assert not s['frame_gate_disabled'] and not s['sequence_static_fallback']
+-    torch.testing.assert_close(m,original,equal_nan=True)
+-    CHECKS.append('CleanStatic_excludes_dynamic_sky_invalid_log_conflict_and_occluded_frames')
+-    m=torch.ones(2,8,8);mask,s=clean_static(m,m,torch.full_like(m,.7))
+-    assert mask.all() and s['frame_gate_disabled'] and not s['sequence_static_fallback']
+-    CHECKS.append('fewer_than_three_frames_disables_only_frame_gate')
+-    m=torch.ones(4,8,8);mask,s=clean_static(m,m*10,torch.full_like(m,.7))
+-    assert mask.all() and s['sequence_static_fallback']
+-    CHECKS.append('fewer_than_64_total_agree_pixels_uses_static_nonsky_fallback')
+-    m=torch.ones(4,4,4);mask,s=clean_static(m,m,torch.full_like(m,.7))
+-    assert mask.all() and s['frame_gate_disabled'] and s['ns_static_frac']==[0.]*4
+-    CHECKS.append('nonsky_denominator_below_64_is_zero')
+-    m=torch.ones(3,8,16);u=torch.full_like(m,.7)
+-    m[0,0,:4]=torch.tensor([.019999,.020,5.,5.0001]);d=m.clone()
+-    mask,s=clean_static(m,d,u)
+-    assert not mask[0,0,0] and not mask[0,0,1] and mask[0,0,2] and not mask[0,0,3]
+-    # m=.020 qualifies as nonsky; d=.020 fails the strictly greater geometric threshold.
+-    CHECKS.append('exact_mono_and_geometry_boundaries_are_not_interchanged')
+-    m=torch.ones(4,8,16);d=m.clone();u=torch.full_like(m,.7)
+-    d[0,0,:4]=torch.exp(torch.tensor([.60,1.24,1.25,1.26]))
+-    mask,stats=clean_static(m,d,u)
+-    assert mask[0,0,0] and mask[0,0,1] and not mask[0,0,3]
+-    assert stats['agree_log_thresh']==1.25
+-    CHECKS.append('v4_agree_threshold_1_25_recovers_0_60_and_1_24_rejects_1_26')
+-
+-
+-
+-def video():
+-    v=SimpleNamespace(mono_disps=torch.ones(6,8,16),disps=torch.ones(6,8,16),
+-        disps_up=torch.ones(6,16,32),uncertainties=torch.full((6,8,16),.7),
+-        counter=SimpleNamespace(value=4),poses=torch.zeros(6,7),metric_depth_reg=True,
+-        get_lock=nullcontext,cfg={'tracking':{'uncertainty_params':{
+-            'gamma_data':.01,'gamma_depth':.01,'gamma_prior':.03},
+-            'frontend':{'enable_opt_dyn_mask':True}}})
+-    v.dirty_calls=[];v.set_dirty=lambda start,end:v.dirty_calls.append((start,end))
+-    return v
+-
+-
+-def check_gauge():
+-    v=video();n=4;v.poses[:n,6]=1.
+-    v.poses[:n,:3]=torch.tensor([[0.,0.,0.],[.1,.2,-.1],[-.2,0.,.3],[.4,.1,.2]])
+-    p1=v.disps[:n].clone();v.disps[:n]*=2.;v.disps_up[:n]*=2.
+-    before_d=v.disps.clone();before_up=v.disps_up.clone();before_t=v.poses[:n,:3].clone()
+-    # Project one world point into multiple world-to-camera transforms before
+-    # and after the simultaneous map-depth / camera-translation scale change.
+-    point=torch.tensor([.2,-.3,2.],dtype=torch.float)
+-    angles=torch.tensor([0.,.3,-.5,.7]);R=torch.zeros(n,3,3)
+-    R[:,0,0]=angles.cos();R[:,0,2]=angles.sin();R[:,1,1]=1
+-    R[:,2,0]=-angles.sin();R[:,2,2]=angles.cos()
+-    projected=(R@point)+before_t
+-    ray_before=projected[:,:2]/projected[:,2:]
+-    out=restore_similarity(v,n,p1,torch.ones_like(p1,dtype=torch.bool))
+-    assert out['s_restore']==2. and out['gauge_applied']
+-    torch.testing.assert_close(v.disps[:n],before_d[:n]/2)
+-    torch.testing.assert_close(v.disps_up[:n],before_up[:n]/2)
+-    torch.testing.assert_close(v.poses[:n,:3],before_t*2)
+-    torch.testing.assert_close(v.disps[n:],before_d[n:])
+-    projected_after=(R@(point*2))+v.poses[:n,:3]
+-    torch.testing.assert_close(projected_after[:,:2]/projected_after[:,2:],ray_before)
+-    assert v.dirty_calls==[(0,n)] and torch.equal(v.poses[:n,6],torch.ones(n))
+-    CHECKS.append('gauge_updates_low_high_disparities_and_w2c_translation_with_projective_invariance')
+-    for ratio,expected in [(.01,.05),(30.,20.)]:
+-        v=video();p1=v.disps[:4].clone();v.disps[:4]*=ratio
+-        out=restore_similarity(v,4,p1,torch.ones_like(p1,dtype=torch.bool))
+-        assert abs(out['s_restore']-expected)<1e-7
+-    v=video();before=v.disps.clone()
+-    out=restore_similarity(v,4,v.disps[:4].clone(),torch.zeros_like(v.disps[:4],dtype=torch.bool))
+-    assert not out['gauge_applied'] and torch.equal(v.disps,before) and not v.dirty_calls
+-    CHECKS.append('gauge_scale_clamp_and_sparse_support_skip')
+-
+-
+-def native_ba():
+-    path=HERE/'source_reference/src/depth_video.py'
+-    if not path.exists():
+-        path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/depth_video.py')
+-    tree=ast.parse(path.read_text(encoding='utf-8'))
+-    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DepthVideo')
+-    method=copy.deepcopy(next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='ba'))
+-    method.decorator_list=[]
+-    captures=[]
+-    def cuda(*args,**kwargs):
+-        captures.append(dict(gamma=args[20],gamma_prior=args[19],prior=args[3].clone(),
+-            prior_ptr=args[3].data_ptr(),update_u=args[25],use_u=args[26],motion_only=args[23]))
+-    ns=dict(torch=torch,droid_backends=SimpleNamespace(ba=cuda))
+-    exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(path),'exec'),ns)
+-    return ns['ba'],captures,cuda
+-
+-
+-def native_video():
+-    v=video();v.ht=64;v.wd=128;v.down_scale=8
+-    v.uncertainty_aware=True
+-    v.intrinsics=torch.ones(6,4);v.zeros=torch.zeros_like(v.disps)
+-    v.temp_y_cdot=None;v.dino_feats_resize=None;v.affine_weights=torch.zeros(1)
+-    v.enable_affine_transform=True;v.enable_bidirectional_uncer=False;v.debug=False
+-    return v
+-
+-
+-def check_install_and_dispatch():
+-    # Inject only import dependencies. install must leave both the native
+-    # DepthVideo.ba and CUDA entry point identical, not wrap them as v2 did.
+-    native,captures,kernel=native_ba()
+-    module_names=['src','src.slam','src.backend','src.depth_video','src.utils',
+-                  'src.utils.Printer','droid_backends']
+-    old={n:sys.modules.get(n) for n in module_names}
+-    modules={n:types.ModuleType(n) for n in module_names}
+-    class FakeSLAM: backend=object()
+-    class FakeDV: ba=native
+-    modules['src.slam'].SLAM=FakeSLAM;modules['src.backend'].Backend=object
+-    modules['src.depth_video'].DepthVideo=FakeDV
+-    modules['src.utils.Printer'].FontColor=SimpleNamespace(TRACKER=None)
+-    cuda_marker=object();modules['droid_backends'].ba=cuda_marker
+-    sys.modules.update(modules)
+-    try:
+-        for arm in ARMS:
+-            install(arm,{},lambda *a:None)
+-            assert FakeDV.ba is native and modules['droid_backends'].ba is cuda_marker
+-            v=native_video();v.mono_disps[0,0,:3]=torch.tensor([.01,8.,float('nan')])
+-            original=v.mono_disps.clone();ptr=v.mono_disps.data_ptr()
+-            # Every online/initialization/filler call uses the unwrapped
+-            # AST-extracted upstream method, preserving invalid prior entries.
+-            for phase,motion in [('INITIALIZATION_FIRST_STAGE',False),
+-                ('INITIALIZATION_SECOND_STAGE',False),('FRONTEND_MAIN_LOOP_LOCAL_BA',False),
+-                ('TRAJECTORY_FILLER',True)]:
+-                v.disps.fill_(100.)
+-                native(v,torch.zeros(4,8,16,2),torch.ones(4,8,16,2),torch.ones(4,8,16),
+-                       torch.arange(4),torch.arange(4),t1=4,motion_only=motion,
+-                       enable_udba=True,enable_update_uncer=not motion)
+-                c=captures[-1]
+-                assert c['prior_ptr']==ptr and c['gamma']==.01 and c['gamma_prior']==.03
+-                assert c['motion_only']==motion and c['use_u'] and v.disps.max()==100.
+-                torch.testing.assert_close(c['prior'],original,equal_nan=True)
+-            assert not hasattr(v,'_kf_fe_steps')
+-    finally:
+-        for name,value in old.items():
+-            if value is None:sys.modules.pop(name,None)
+-            else:sys.modules[name]=value
+-    CHECKS.append('install_changes_only_SLAM_backend_no_online_initialization_or_filler_solver_changes')
+-    CHECKS.append('actual_upstream_online_dispatch_keeps_prior_pointer_values_gammas_U_and_native_clamp')
+-
+-
+-def check_backend():
+-    native,captures,kernel=native_ba()
+-    for arm in ARMS:
+-        for base in [.01,.001,.0007,.00002]:
+-            for old_metric in [True,False]:
+-                for failure in [None]+list(range(1,2+len(SCHEDULES[arm][1]))):
+-                    v=native_video();v.metric_depth_reg=old_metric
+-                    v.cfg['tracking']['uncertainty_params']['gamma_depth']=base
+-                    original=v.mono_disps.clone();prior_obj=v.mono_disps
+-                    context={'phase':'FINAL_GLOBAL_BA','route2_stats':'previous'};logs=[];dense=[]
+-                    class FakeBackend:
+-                        def __init__(self,*args): pass
+-                        def dense_ba(self,count,**kwargs):
+-                            final_pass=context['final_pass']
+-                            dense.append((count,kwargs,v.metric_depth_reg))
+-                            assert kwargs['enable_udba'] and 'enable_update_uncer' not in kwargs
+-                            if final_pass==1+len(SCHEDULES[arm][1]):assert kwargs['save_edges_weights'] is False
+-                            if failure==final_pass:raise ValueError('injected failure')
+-                            for _ in range(count):
+-                                native(v,torch.zeros(4,8,16,2),torch.ones(4,8,16,2),
+-                                    torch.ones(4,8,16),torch.arange(4),torch.arange(4),
+-                                    t0=1,t1=4,enable_udba=True)
+-                    wrapper=make_backend(FakeBackend,lambda:None,None,arm,context,
+-                                         lambda name,row:logs.append((name,row)),native,kernel)
+-                    slam=SimpleNamespace(video=v,cfg=v.cfg,droid_net=None,
+-                        printer=SimpleNamespace(print=lambda *a:None))
+-                    start=len(captures)
+-                    try:wrapper(slam)
+-                    except ValueError:assert failure is not None
+-                    else:
+-                        assert failure is None
+-                        calls=captures[start:]
+-                        p1,p2=SCHEDULES[arm]
+-                        assert [c['gamma'] for c in calls]==[min(base,.005)]*p1+[0.]*sum(p2)
+-                        assert [x[0] for x in dense]==[p1]+p2
+-                        assert [x[2] for x in dense]==[True]+[False]*len(p2)
+-                        assert all(c['gamma_prior']==.03 and c['use_u'] and not c['update_u'] for c in calls)
+-                        assert all(c['prior_ptr']!=prior_obj.data_ptr() for c in calls[:p1])
+-                        assert all(not c['prior'].any() for c in calls[p1:])
+-                        profiled=[r for name,r in logs if name=='BA_CALLS.jsonl' and 'call' in r]
+-                        assert len(profiled)==p1+sum(p2)
+-                        assert [r['gamma_depth_effective'] for r in profiled]==[c['gamma'] for c in calls]
+-                        assert [r['metric_depth_reg'] for r in profiled]==[True]*p1+[False]*sum(p2)
+-                        assert all(r['native_entry_points_replaced'] is False for r in profiled)
+-                    assert sys.getprofile() is None
+-                    assert v.mono_disps is prior_obj
+-                    torch.testing.assert_close(v.mono_disps,original,equal_nan=True)
+-                    assert v.cfg['tracking']['uncertainty_params']['gamma_depth']==base
+-                    assert v.metric_depth_reg is old_metric
+-                    assert context=={'phase':'FINAL_GLOBAL_BA','route2_stats':'previous'}
+-                    assert logs[-1][1]['event']=='FINAL_RESTORED'
+-    CHECKS.append('frozen_CUDA_dispatch_exact_v4_7_then_12_and_4_then_7_then_12')
+-    CHECKS.append('native_U_and_prior_regularization_unchanged_and_gamma_min_base_0_005_clips_0_001_and_0_01')
+-    CHECKS.append('finally_restores_prior_storage_values_gamma_metric_and_context_after_any_of_two_or_three_pass_failures')
+-
+-
+-def check_final_profile():
+-    v=video();logs=[];context=dict(orig_gamma=.01,final_pass=1,final_role='PASS1_ANCHOR',route2_stats={})
+-    def native(self,enable_udba=True,enable_update_uncer=False,motion_only=False):
+-        return math.fabs(self.cfg['tracking']['uncertainty_params']['gamma_depth'])
+-    watcher=FinalKernelObserver(native,math.fabs,v,context,lambda name,row:logs.append(row))
+-    old=sys.getprofile();sys.setprofile(watcher)
+-    try:assert native(v)==.01
+-    finally:sys.setprofile(old)
+-    assert len(watcher.calls)==1 and watcher.calls[0]['dispatch_evidence']=='frozen_native_AST_and_C_call'
+-    assert watcher.calls[0]['gamma_depth_effective']==.01 and watcher.calls[0]['metric_depth_reg']
+-    CHECKS.append('Final_only_C_call_profiling_observes_builtin_invocation_without_replacing_entry')
+-    path=HERE/'source_reference/src/depth_video.py'
+-    if not path.exists():path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/depth_video.py')
+-    tree=ast.parse(path.read_text(encoding='utf-8'))
+-    method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='ba')
+-    calls=[n for n in ast.walk(method) if isinstance(n,ast.Call) and ast.unparse(n.func)=='droid_backends.ba']
+-    assert len(calls)==2
+-    for call in calls:
+-        assert ast.unparse(call.args[20])=="self.cfg['tracking']['uncertainty_params']['gamma_depth']"
+-        assert ast.unparse(call.args[19])=="self.cfg['tracking']['uncertainty_params']['gamma_prior']"
+-        assert ast.unparse(call.args[25])=='enable_update_uncer'
+-        assert ast.unparse(call.args[26])=='enable_udba'
+-    assert {ast.unparse(c.args[3]) for c in calls}=={'self.zeros','self.mono_disps'}
+-    CHECKS.append('both_frozen_native_branches_bind_actual_CUDA_argument_20_and_prior_buffer_as_profiled')
+-
+-
+-def check_observer_source():
+-    source=(HERE/'observer.py').read_text(encoding='utf-8')
+-    targets=[]
+-    for node in ast.walk(ast.parse(source)):
+-        if isinstance(node,ast.Assign):targets.extend(ast.unparse(t) for t in node.targets)
+-    assert 'DepthVideo.ba' not in targets and 'droid_backends.ba' not in targets
+-    assert 'sys.setprofile' not in source and 'native_ba=DepthVideo.ba' not in source
+-    assert 'will_update=initialized and self.t1 < self.video.counter.value' in source
+-    path=HERE/'source_reference/src/frontend.py'
+-    if not path.exists():path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/frontend.py')
+-    assert 'elif self.is_initialized and self.t1 < self.video.counter.value:' in path.read_text(encoding='utf-8')
+-    CHECKS.append('observer_installs_no_online_BA_or_CUDA_hook_and_uses_exact_native_frontend_update_condition')
+-
+-
+-def probe_compiled_binding_cpu():
+-    if os.name=='nt':return
+-    path=Path('/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W')
+-    if not path.exists():return
+-    sys.path.insert(0,str(path))
+-    import droid_backends
+-    fn=droid_backends.ba;events=[]
+-    def profile(frame,event,arg):
+-        if event in ('c_call','c_exception') and arg is fn:events.append(event)
+-    old=sys.getprofile();sys.setprofile(profile)
+-    try:
+-        try:fn()
+-        except TypeError:pass
+-        else:raise AssertionError('The CPU probe must be rejected before execution')
+-    finally:sys.setprofile(old)
+-    assert events==['c_call','c_exception'] and not torch.cuda.is_initialized()
+-    CHECKS.append('remote_real_pybind_binding_emits_C_profile_events_on_CPU_argument_rejection_no_kernel_execution')
+-
+-
+-if __name__=='__main__':
+-    assert not torch.cuda.is_initialized()
+-    check_masks();check_gauge();check_install_and_dispatch();check_backend();check_final_profile();check_observer_source();probe_compiled_binding_cpu()
+-    assert not torch.cuda.is_initialized()
+-    data=dict(status='PASS',count=len(CHECKS),checks=CHECKS,device='cpu',
+-              torch=torch.__version__,CUDA_initialized=False,GT_access=False,
+-              integration='AST-extracted frozen DepthVideo.ba reaches actual CUDA argument layout')
+-    (HERE/'CPU_BA_CHECKS.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
+-    print('CPU_BA_CHECKS_PASS',len(CHECKS),flush=True)
++"""Synthetic tests of masks, gauge geometry, restoration and real native dispatch."""
++import ast
++import copy
++import json
++import sys
++import types
++import math
++import os
++from contextlib import nullcontext
++from pathlib import Path
++from types import SimpleNamespace
++import numpy as np
++import torch
++from ba_adapter import ARMS, SCHEDULES, clean_static, filter_reliable_anchors, restore_similarity, make_backend, install
++from final_telemetry import FinalKernelObserver
++
++HERE = Path(__file__).resolve().parent
++CHECKS = []
++torch.set_num_threads(2)
++
++
++def check_masks():
++    m=torch.ones(4,16,16);d=m.clone();u=torch.full_like(m,.7)
++    u[3].fill_(.9);u[3].flatten()[:100]=.7
++    u[0,0,0]=.83;m[0,0,1]=.019;m[0,0,2]=4.
++    m[0,0,3]=float('nan');m[0,0,4]=float('inf');m[0,0,5]=5.01
++    d[0,0,6]=float('nan');d[0,0,7]=.020
++    original=m.clone()
++    mask,s=clean_static(m,d,u)
++    assert not mask[0,0,:8].any() and not mask[3].any()
++    assert mask[1:].sum()==512 and s['frame_ok_raw']==[True,True,True,False]
++    assert not s['frame_gate_disabled'] and not s['sequence_static_fallback']
++    torch.testing.assert_close(m,original,equal_nan=True)
++    CHECKS.append('CleanStatic_excludes_dynamic_sky_invalid_log_conflict_and_occluded_frames')
++    m=torch.ones(2,8,8);mask,s=clean_static(m,m,torch.full_like(m,.7))
++    assert mask.all() and s['frame_gate_disabled'] and not s['sequence_static_fallback']
++    CHECKS.append('fewer_than_three_frames_disables_only_frame_gate')
++    m=torch.ones(4,8,8);mask,s=clean_static(m,m*10,torch.full_like(m,.7))
++    assert mask.all() and s['sequence_static_fallback']
++    CHECKS.append('fewer_than_64_total_agree_pixels_uses_static_nonsky_fallback')
++    m=torch.ones(4,4,4);mask,s=clean_static(m,m,torch.full_like(m,.7))
++    assert mask.all() and s['frame_gate_disabled'] and s['ns_static_frac']==[0.]*4
++    CHECKS.append('nonsky_denominator_below_64_is_zero')
++    m=torch.ones(3,8,16);u=torch.full_like(m,.7)
++    m[0,0,:4]=torch.tensor([.019999,.020,5.,5.0001]);d=m.clone()
++    mask,s=clean_static(m,d,u)
++    assert not mask[0,0,0] and not mask[0,0,1] and mask[0,0,2] and not mask[0,0,3]
++    # m=.020 qualifies as nonsky; d=.020 fails the strictly greater geometric threshold.
++    CHECKS.append('exact_mono_and_geometry_boundaries_are_not_interchanged')
++    m=torch.ones(4,8,16);d=m.clone();u=torch.full_like(m,.7)
++    d[0,0,:4]=torch.exp(torch.tensor([.60,1.24,1.25,1.26]))
++    mask,stats=clean_static(m,d,u)
++    assert mask[0,0,0] and mask[0,0,1] and not mask[0,0,3]
++    assert stats['agree_log_thresh']==1.25
++    CHECKS.append('v4_agree_threshold_1_25_recovers_0_60_and_1_24_rejects_1_26')
++
++
++
++def check_weighted_masks():
++    base = torch.ones(8,16,16,dtype=torch.bool)
++    strength = torch.linspace(0.,1.,256).reshape(1,16,16).repeat(8,1,1)
++    depth = torch.linspace(4.,1.,256).reshape(1,16,16).repeat(8,1,1)
++    top, stats = filter_reliable_anchors(base,strength,depth.reciprocal())
++    assert stats['filter_mode']=='top25' and int(top.sum())==8*64
++    assert stats['pass1_z_med_filtered']<stats['pass1_z_med_cs_raw']
++    assert not (top & ~base).any() and not top[:,:12].any()
++    CHECKS.append('Top25_per_frame_selects_exact_25_percent_for_unique_ranks_and_logs_depth')
++
++    fewer=base[:2]
++    mask,stats=filter_reliable_anchors(fewer,strength[:2],depth[:2].reciprocal())
++    assert stats['filter_mode']=='top50' and stats['pass1_px_top25']==128
++    assert stats['pass1_px_top50']==256 and int(mask.sum())==256
++    CHECKS.append('fewer_than_256_top25_anchors_falls_back_to_top50')
++    sparse=torch.zeros_like(base[:2]);sparse[0].flatten()[:20]=True
++    sparse[1].flatten()[:15]=True
++    keep,stats=filter_reliable_anchors(sparse,strength[:2],depth[:2].reciprocal())
++    assert stats['filter_mode']=='cs_raw_fallback' and torch.equal(keep,sparse)
++    assert stats['pass1_px_top25']==5 and stats['pass1_px_top50']==10 and stats['eligible_frames']==1
++    empty,stats=filter_reliable_anchors(torch.zeros_like(fewer),strength[:2],depth[:2].reciprocal())
++    assert not empty.any() and stats['pass1_z_med_filtered'] is None
++    CHECKS.append('top50_below_64_restores_CS_and_frames_below_16_do_not_vote')
++    ties,stats=filter_reliable_anchors(base,torch.ones_like(strength),depth.reciprocal())
++    assert ties.all() and stats['filter_mode']=='top25'
++    for invalid in (float('nan'),float('inf'),-1.,2.):
++        broken=strength.clone();broken[0,0,0]=invalid
++        try:
++            filter_reliable_anchors(base,broken,depth.reciprocal())
++        except ValueError:
++            pass
++        else:
++            raise AssertionError('Invalid confidence must never reach Final BA')
++    CHECKS.append('ties_are_inclusive_and_nonfinite_or_out_of_range_weights_are_rejected')
++
++
++def video():
++    v=SimpleNamespace(mono_disps=torch.ones(6,8,16),disps=torch.ones(6,8,16),
++        disps_up=torch.ones(6,16,32),uncertainties=torch.full((6,8,16),.7),
++        counter=SimpleNamespace(value=4),poses=torch.zeros(6,7),timestamp=torch.tensor([3.,6.,9.,12.,-1.,-1.]),metric_depth_reg=True,
++        get_lock=nullcontext,cfg={'tracking':{'uncertainty_params':{
++            'gamma_data':.01,'gamma_depth':.01,'gamma_prior':.03},
++            'frontend':{'enable_opt_dyn_mask':True}}})
++    v.dirty_calls=[];v.set_dirty=lambda start,end:v.dirty_calls.append((start,end))
++    return v
++
++
++def check_gauge():
++    v=video();n=4;v.poses[:n,6]=1.
++    v.poses[:n,:3]=torch.tensor([[0.,0.,0.],[.1,.2,-.1],[-.2,0.,.3],[.4,.1,.2]])
++    p1=v.disps[:n].clone();v.disps[:n]*=2.;v.disps_up[:n]*=2.
++    before_d=v.disps.clone();before_up=v.disps_up.clone();before_t=v.poses[:n,:3].clone()
++    # Project one world point into multiple world-to-camera transforms before
++    # and after the simultaneous map-depth / camera-translation scale change.
++    point=torch.tensor([.2,-.3,2.],dtype=torch.float)
++    angles=torch.tensor([0.,.3,-.5,.7]);R=torch.zeros(n,3,3)
++    R[:,0,0]=angles.cos();R[:,0,2]=angles.sin();R[:,1,1]=1
++    R[:,2,0]=-angles.sin();R[:,2,2]=angles.cos()
++    projected=(R@point)+before_t
++    ray_before=projected[:,:2]/projected[:,2:]
++    out=restore_similarity(v,n,p1,torch.ones_like(p1,dtype=torch.bool))
++    assert out['s_restore']==2. and out['gauge_applied']
++    torch.testing.assert_close(v.disps[:n],before_d[:n]/2)
++    torch.testing.assert_close(v.disps_up[:n],before_up[:n]/2)
++    torch.testing.assert_close(v.poses[:n,:3],before_t*2)
++    torch.testing.assert_close(v.disps[n:],before_d[n:])
++    projected_after=(R@(point*2))+v.poses[:n,:3]
++    torch.testing.assert_close(projected_after[:,:2]/projected_after[:,2:],ray_before)
++    assert v.dirty_calls==[(0,n)] and torch.equal(v.poses[:n,6],torch.ones(n))
++    CHECKS.append('gauge_updates_low_high_disparities_and_w2c_translation_with_projective_invariance')
++    for ratio,expected in [(.01,.05),(30.,20.)]:
++        v=video();p1=v.disps[:4].clone();v.disps[:4]*=ratio
++        out=restore_similarity(v,4,p1,torch.ones_like(p1,dtype=torch.bool))
++        assert abs(out['s_restore']-expected)<1e-7
++    v=video();before=v.disps.clone()
++    out=restore_similarity(v,4,v.disps[:4].clone(),torch.zeros_like(v.disps[:4],dtype=torch.bool))
++    assert not out['gauge_applied'] and torch.equal(v.disps,before) and not v.dirty_calls
++    CHECKS.append('gauge_scale_clamp_and_sparse_support_skip')
++
++
++def native_ba():
++    path=HERE/'source_reference/src/depth_video.py'
++    if not path.exists():
++        path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/depth_video.py')
++    tree=ast.parse(path.read_text(encoding='utf-8'))
++    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='DepthVideo')
++    method=copy.deepcopy(next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='ba'))
++    method.decorator_list=[]
++    captures=[]
++    def cuda(*args,**kwargs):
++        captures.append(dict(gamma=args[20],gamma_prior=args[19],prior=args[3].clone(),
++            prior_ptr=args[3].data_ptr(),update_u=args[25],use_u=args[26],motion_only=args[23]))
++    ns=dict(torch=torch,droid_backends=SimpleNamespace(ba=cuda))
++    exec(compile(ast.fix_missing_locations(ast.Module(body=[method],type_ignores=[])),str(path),'exec'),ns)
++    return ns['ba'],captures,cuda
++
++
++def native_video():
++    v=video();v.ht=64;v.wd=128;v.down_scale=8
++    v.uncertainty_aware=True
++    v.intrinsics=torch.ones(6,4);v.zeros=torch.zeros_like(v.disps)
++    v.temp_y_cdot=None;v.dino_feats_resize=None;v.affine_weights=torch.zeros(1)
++    v.enable_affine_transform=True;v.enable_bidirectional_uncer=False;v.debug=False
++    return v
++
++
++def check_install_and_dispatch():
++    # Inject only import dependencies. install must leave both the native
++    # DepthVideo.ba and CUDA entry point identical, not wrap them as v2 did.
++    native,captures,kernel=native_ba()
++    module_names=['src','src.slam','src.backend','src.depth_video','src.utils',
++                  'src.utils.Printer','droid_backends']
++    old={n:sys.modules.get(n) for n in module_names}
++    modules={n:types.ModuleType(n) for n in module_names}
++    class FakeSLAM: backend=object()
++    class FakeDV: ba=native
++    modules['src.slam'].SLAM=FakeSLAM;modules['src.backend'].Backend=object
++    modules['src.depth_video'].DepthVideo=FakeDV
++    modules['src.utils.Printer'].FontColor=SimpleNamespace(TRACKER=None)
++    cuda_marker=object();modules['droid_backends'].ba=cuda_marker
++    sys.modules.update(modules)
++    try:
++        for arm in ARMS:
++            install(arm,{},lambda *a:None)
++            assert FakeDV.ba is native and modules['droid_backends'].ba is cuda_marker
++            v=native_video();v.mono_disps[0,0,:3]=torch.tensor([.01,8.,float('nan')])
++            original=v.mono_disps.clone();ptr=v.mono_disps.data_ptr()
++            # Every online/initialization/filler call uses the unwrapped
++            # AST-extracted upstream method, preserving invalid prior entries.
++            for phase,motion in [('INITIALIZATION_FIRST_STAGE',False),
++                ('INITIALIZATION_SECOND_STAGE',False),('FRONTEND_MAIN_LOOP_LOCAL_BA',False),
++                ('TRAJECTORY_FILLER',True)]:
++                v.disps.fill_(100.)
++                native(v,torch.zeros(4,8,16,2),torch.ones(4,8,16,2),torch.ones(4,8,16),
++                       torch.arange(4),torch.arange(4),t1=4,motion_only=motion,
++                       enable_udba=True,enable_update_uncer=not motion)
++                c=captures[-1]
++                assert c['prior_ptr']==ptr and c['gamma']==.01 and c['gamma_prior']==.03
++                assert c['motion_only']==motion and c['use_u'] and v.disps.max()==100.
++                torch.testing.assert_close(c['prior'],original,equal_nan=True)
++            assert not hasattr(v,'_kf_fe_steps')
++    finally:
++        for name,value in old.items():
++            if value is None:sys.modules.pop(name,None)
++            else:sys.modules[name]=value
++    CHECKS.append('install_changes_only_SLAM_backend_no_online_initialization_or_filler_solver_changes')
++    CHECKS.append('actual_upstream_online_dispatch_keeps_prior_pointer_values_gammas_U_and_native_clamp')
++
++
++def check_backend():
++    native,captures,kernel=native_ba()
++    for arm in ARMS:
++        for base in [.01,.001,.0007,.00002]:
++            for old_metric in [True,False]:
++                for failure in (None,1,2):
++                    v=native_video();v.metric_depth_reg=old_metric
++                    v.cfg['tracking']['uncertainty_params']['gamma_depth']=base
++                    original=v.mono_disps.clone();prior_obj=v.mono_disps
++                    cached={ts:np.linspace(0,1,128,dtype=np.float32).reshape(8,16) for ts in (3,6,9,12)}
++                    initial={'phase':'FINAL_GLOBAL_BA','route2_stats':'previous','strength_by_timestamp':cached}
++                    context=dict(initial);logs=[];dense=[]
++                    class FakeBackend:
++                        def __init__(self,*args): pass
++                        def dense_ba(self,count,**kwargs):
++                            final_pass=context['final_pass']
++                            dense.append((count,kwargs,v.metric_depth_reg))
++                            assert kwargs['enable_udba'] and 'enable_update_uncer' not in kwargs
++                            if final_pass==2:assert kwargs['save_edges_weights'] is False
++                            if failure==final_pass:raise ValueError('injected failure')
++                            for _ in range(count):
++                                native(v,torch.zeros(4,8,16,2),torch.ones(4,8,16,2),
++                                    torch.ones(4,8,16),torch.arange(4),torch.arange(4),
++                                    t0=1,t1=4,enable_udba=True)
++                    wrapper=make_backend(FakeBackend,lambda:None,None,arm,context,
++                                         lambda name,row:logs.append((name,row)),native,kernel)
++                    slam=SimpleNamespace(video=v,cfg=v.cfg,droid_net=None,
++                        printer=SimpleNamespace(print=lambda *a:None))
++                    start=len(captures)
++                    try:wrapper(slam)
++                    except ValueError:assert failure is not None
++                    else:
++                        assert failure is None
++                        calls=captures[start:]
++                        p1,p2,cap=SCHEDULES[arm]
++                        assert [c['gamma'] for c in calls]==[min(base,cap)]*p1+[0.]*p2
++                        assert [x[0] for x in dense]==[p1,p2]
++                        assert [x[2] for x in dense]==[True,False]
++                        assert all(c['gamma_prior']==.03 and c['use_u'] and not c['update_u'] for c in calls)
++                        assert all(c['prior_ptr']!=prior_obj.data_ptr() for c in calls[:p1])
++                        assert all(not c['prior'].any() for c in calls[p1:])
++                        profiled=[r for name,r in logs if name=='BA_CALLS.jsonl' and 'call' in r]
++                        assert len(profiled)==p1+p2==19
++                        assert [r['gamma_depth_effective'] for r in profiled]==[c['gamma'] for c in calls]
++                        assert [r['metric_depth_reg'] for r in profiled]==[True]*p1+[False]*p2
++                        assert all(r['native_entry_points_replaced'] is False for r in profiled)
++                    assert sys.getprofile() is None
++                    assert v.mono_disps is prior_obj
++                    torch.testing.assert_close(v.mono_disps,original,equal_nan=True)
++                    assert v.cfg['tracking']['uncertainty_params']['gamma_depth']==base
++                    assert v.metric_depth_reg is old_metric
++                    assert context==initial
++                    assert logs[-1][1]['event']=='FINAL_RESTORED'
++    CHECKS.append('frozen_CUDA_dispatch_exact_B1c_7_then_12_and_4_then_15')
++    CHECKS.append('native_U_unchanged_and_two_final_gamma_caps')
++    CHECKS.append('finally_restores_prior_storage_values_gamma_metric_and_context_after_any_of_two_or_three_pass_failures')
++
++
++def check_final_profile():
++    v=video();logs=[];context=dict(orig_gamma=.01,final_pass=1,final_role='PASS1_ANCHOR',route2_stats={})
++    def native(self,enable_udba=True,enable_update_uncer=False,motion_only=False):
++        return math.fabs(self.cfg['tracking']['uncertainty_params']['gamma_depth'])
++    watcher=FinalKernelObserver(native,math.fabs,v,context,lambda name,row:logs.append(row))
++    old=sys.getprofile();sys.setprofile(watcher)
++    try:assert native(v)==.01
++    finally:sys.setprofile(old)
++    assert len(watcher.calls)==1 and watcher.calls[0]['dispatch_evidence']=='frozen_native_AST_and_C_call'
++    assert watcher.calls[0]['gamma_depth_effective']==.01 and watcher.calls[0]['metric_depth_reg']
++    CHECKS.append('Final_only_C_call_profiling_observes_builtin_invocation_without_replacing_entry')
++    path=HERE/'source_reference/src/depth_video.py'
++    if not path.exists():path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/depth_video.py')
++    tree=ast.parse(path.read_text(encoding='utf-8'))
++    method=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='ba')
++    calls=[n for n in ast.walk(method) if isinstance(n,ast.Call) and ast.unparse(n.func)=='droid_backends.ba']
++    assert len(calls)==2
++    for call in calls:
++        assert ast.unparse(call.args[20])=="self.cfg['tracking']['uncertainty_params']['gamma_depth']"
++        assert ast.unparse(call.args[19])=="self.cfg['tracking']['uncertainty_params']['gamma_prior']"
++        assert ast.unparse(call.args[25])=='enable_update_uncer'
++        assert ast.unparse(call.args[26])=='enable_udba'
++    assert {ast.unparse(c.args[3]) for c in calls}=={'self.zeros','self.mono_disps'}
++    CHECKS.append('both_frozen_native_branches_bind_actual_CUDA_argument_20_and_prior_buffer_as_profiled')
++
++
++def check_observer_source():
++    source=(HERE/'observer.py').read_text(encoding='utf-8')
++    targets=[]
++    for node in ast.walk(ast.parse(source)):
++        if isinstance(node,ast.Assign):targets.extend(ast.unparse(t) for t in node.targets)
++    assert 'DepthVideo.ba' not in targets and 'droid_backends.ba' not in targets
++    assert 'sys.setprofile' not in source and 'native_ba=DepthVideo.ba' not in source
++    assert 'will_update=initialized and self.t1 < self.video.counter.value' in source
++    path=HERE/'source_reference/src/frontend.py'
++    if not path.exists():path=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912/source/src/frontend.py')
++    assert 'elif self.is_initialized and self.t1 < self.video.counter.value:' in path.read_text(encoding='utf-8')
++    CHECKS.append('observer_installs_no_online_BA_or_CUDA_hook_and_uses_exact_native_frontend_update_condition')
++
++
++def probe_compiled_binding_cpu():
++    if os.name=='nt':return
++    path=Path('/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/source/DROID-W')
++    if not path.exists():return
++    sys.path.insert(0,str(path))
++    import droid_backends
++    fn=droid_backends.ba;events=[]
++    def profile(frame,event,arg):
++        if event in ('c_call','c_exception') and arg is fn:events.append(event)
++    old=sys.getprofile();sys.setprofile(profile)
++    try:
++        try:fn()
++        except TypeError:pass
++        else:raise AssertionError('The CPU probe must be rejected before execution')
++    finally:sys.setprofile(old)
++    assert events==['c_call','c_exception'] and not torch.cuda.is_initialized()
++    CHECKS.append('remote_real_pybind_binding_emits_C_profile_events_on_CPU_argument_rejection_no_kernel_execution')
++
++
++if __name__=='__main__':
++    from gt_guard import install as guard_gt
++    guard_gt()
++    assert not torch.cuda.is_initialized()
++    check_masks();check_weighted_masks();check_gauge();check_install_and_dispatch();check_backend();check_final_profile();check_observer_source();probe_compiled_binding_cpu()
++    assert not torch.cuda.is_initialized()
++    data=dict(status='PASS',count=len(CHECKS),checks=CHECKS,device='cpu',
++              torch=torch.__version__,CUDA_initialized=False,GT_access=False,
++              integration='AST-extracted frozen DepthVideo.ba reaches actual CUDA argument layout')
++    (HERE/'CPU_BA_CHECKS.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
++    print('CPU_BA_CHECKS_PASS',len(CHECKS),flush=True)
+diff --git a/launch.py b/launch.py
+index 5268ab3..b4f0976 100644
+--- a/launch.py
++++ b/launch.py
+@@ -8,11 +8,11 @@ import runpy
+ import sys
+ import time
+ from pathlib import Path
+-from protocol import NEW_ARMS, CONFLUENCE, SAFEP1
++from protocol import NEW_ARMS, TOP25_ARMS
+ 
+ HERE = Path(__file__).resolve().parent
+ HIST = Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912')
+-SCRATCH = Path('/root/STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203_scratch')
++SCRATCH = Path('/root/STAGE_B1C_CONFLUENCE_FIX_20261203_scratch')
+ 
+ 
+ def sha(path):
+@@ -78,17 +78,17 @@ def main():
+     import droid_backends
+     original_native_ba=DepthVideo.ba;original_cuda_ba=droid_backends.ba;original_profiler=sys.getprofile()
+     probe=None
+-    if os.environ.get('B1B_CONTRACT_PROBE')=='1':
++    if os.environ.get('B1C_CONTRACT_PROBE')=='1':
+         from probe_contract import Probe
+         probe=Probe(out)
+     installed=online_prior.install(a.arm,context,log,probe)
+-    if a.arm==CONFLUENCE:
++    if a.arm in TOP25_ARMS:
+         from ba_adapter import make_backend
+         from src.slam import SLAM
+         from src.backend import Backend
+         from src.utils.Printer import FontColor
+         SLAM.backend=make_backend(Backend,torch.cuda.empty_cache,FontColor.TRACKER,
+-            SAFEP1,context,log,original_native_ba,original_cuda_ba)
++            a.arm,context,log,original_native_ba,original_cuda_ba)
+     else:
+         import parent_final_audit
+         parent_final_audit.install(context,log)
+diff --git a/online_prior.py b/online_prior.py
+index b8ab39c..49381ff 100644
+--- a/online_prior.py
++++ b/online_prior.py
+@@ -1,168 +1,169 @@
+-"""B1b prior weights and scoped dispatch through the existing CADP extension."""
+-import hashlib
+-import importlib.util
+-import inspect
+-from pathlib import Path
+-
+-import numpy as np
+-
+-from protocol import (
+-    BUDGET_ARMS, BUDGET_MAX, BUDGET_TARGET, CADP_PATH, CADP_SHA256, INIT_PHASES,
+-    NEW_ARMS, NORM, NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_FACTOR_FLOOR, RANGE_Z0,
+-)
+-
+-
+-def should_intervene(phase, motion_only, metric):
+-    if phase not in ONLINE_PHASES + PASSTHROUGH:
+-        raise RuntimeError(f'Unregistered BA phase {phase}')
+-    return phase in ONLINE_PHASES and not motion_only and bool(metric)
+-
+-
+-def adaptive_strength(depth, a5, normalize):
+-    depth = np.asarray(depth, dtype=np.float64)
+-    valid = np.isfinite(depth) & (depth > 1e-6)
+-    valid_count = int(valid.sum())
+-    q25 = float(np.quantile(depth[valid], .25)) if valid_count else None
+-    z0 = max(RANGE_Z0, 1.5 * q25) if q25 is not None else RANGE_Z0
+-    weight = np.zeros_like(depth)
+-    distance_factor = np.clip(1. / (1. + (depth[valid] / z0)**2), RANGE_FACTOR_FLOOR, 1.)
+-    weight[valid] = a5[valid] * distance_factor
+-    norm98 = None
+-    if normalize:
+-        norm98 = float(np.quantile(weight[valid], .98)) if valid_count >= NORM_MIN_PIXELS else 1.
+-        weight = np.clip(weight / max(norm98, 1e-3), 0., 1.)
+-    assert np.isfinite(weight).all() and ((weight >= 0) & (weight <= 1)).all()
+-    assert (weight[~valid] == 0).all()
+-    return weight.astype(np.float32), dict(z_q25=q25, range_z0=z0, native_valid_pixels=valid_count,
+-                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm98=norm98)
+-
+-
+-def coefficient(native, flip, confidence, tta_valid, arm):
+-    from task011b_controller import coefficient_map, arm_config
+-    assert arm in NEW_ARMS
+-    a5, stats = coefficient_map(native, flip, confidence, tta_valid, arm_config('A5'))
+-    weight, range_trace = adaptive_strength(native, a5, normalize=arm == NORM)
+-    return weight, {**stats, **range_trace}
+-
+-
+-def budget_args(args, mean_strength, arm):
+-    base = float(args[20])
+-    multiplier = min(max(BUDGET_TARGET / max(mean_strength, 1e-4), 1.), BUDGET_MAX) if arm in BUDGET_ARMS else 1.
+-    changed = list(args)
+-    changed[20] = base * multiplier
+-    return tuple(changed), multiplier
+-
+-
+-def slot_fields(timestamps, fields, shape):
+-    out = []
+-    for timestamp in timestamps:
+-        ts = float(timestamp)
+-        if not ts.is_integer() or int(ts) not in fields:
+-            raise RuntimeError('No exact timestamp prior identity')
+-        value = fields[int(ts)]
+-        if tuple(value.shape) != tuple(shape):
+-            raise RuntimeError('Native sampling-grid mismatch')
+-        out.append(value)
+-    return out
+-
+-
+-def load_candidate():
+-    path = Path(CADP_PATH)
+-    assert hashlib.sha256(path.read_bytes()).hexdigest() == CADP_SHA256
+-    spec = importlib.util.spec_from_file_location('task011b_cadp_dr_c3414af6', str(path))
+-    module = importlib.util.module_from_spec(spec)
+-    spec.loader.exec_module(module)
+-    return module
+-
+-
+-def install(arm, context, log, probe=None):
+-    import torch
+-    from src.depth_video import DepthVideo
+-
+-    native = DepthVideo.ba
+-    signature = inspect.signature(native)
+-    namespace = native.__globals__
+-    backend = namespace['droid_backends']
+-    candidate = load_candidate()
+-    fields = context.setdefault('strength_by_timestamp', {})
+-    context['native_video_ba'] = native
+-    active_video = None
+-    parity_done = budget_probe_done = False
+-    last_timestamps = None
+-    strength = None
+-    calls = 0
+-
+-    class Proxy:
+-        def __getattr__(self, name):
+-            return getattr(backend, name)
+-
+-        def ba(self, *args):
+-            nonlocal parity_done, budget_probe_done, last_timestamps, strength, calls
+-            assert len(args) == 30, 'Frozen binding signature drift'
+-            video = active_video
+-            phase = context['phase']
+-            if phase in INIT_PHASES:
+-                assert probe is not None and not parity_done
+-                probe.verify(args, backend.ba, candidate)
+-                parity_done = True
+-                # This call still commits the exact native kernel. The clone
+-                # check above is limited to the isolated probe process.
+-                return backend.ba(*args)
+-
+-            assert should_intervene(phase, args[23], video.metric_depth_reg)
+-            n = int(video.counter.value)
+-            timestamps = tuple(video.timestamp[:n].detach().cpu().tolist())
+-            if timestamps != last_timestamps:
+-                aligned = slot_fields(timestamps, fields, video.disps.shape[-2:])
+-                strength = torch.zeros_like(video.disps)
+-                strength[:n].copy_(torch.as_tensor(np.stack(aligned), device=video.device))
+-                last_timestamps = timestamps
+-            eligible = args[3][:n] > 0
+-            sample = strength[:n][eligible]
+-            mean = float(sample.mean().item()) if sample.numel() else 0.
+-            modified, multiplier = budget_args(args, mean, arm)
+-            if probe is not None and arm in BUDGET_ARMS and not budget_probe_done:
+-                probe.verify_budget(args, modified, strength, multiplier, candidate)
+-                budget_probe_done = True
+-            result = candidate.ba(*modified, strength, True, False)
+-            log('ONLINE_BA_CALLS.jsonl', dict(call=calls, phase=phase, intervention=True, arm=arm,
+-                iterations=int(args[15]), motion_only=bool(args[23]), metric_depth_reg=bool(video.metric_depth_reg),
+-                gamma_data=float(args[18]), gamma_prior=float(args[19]), gamma_depth=float(args[20]),
+-                gamma_depth_base=float(args[20]), gamma_depth_effective=float(modified[20]), k_budget=multiplier,
+-                enable_update_uncer=bool(args[25]), enable_udba=bool(args[26]), geometry_enable=False,
+-                keyframe_input_indices=[int(x) for x in timestamps], original_U_and_geometric_weights_forwarded=True,
+-                dispatch='CADP_DR', mean_strength_valid=mean,
+-                min_strength_valid=float(sample.min().item()) if sample.numel() else 0.,
+-                max_strength_valid=float(sample.max().item()) if sample.numel() else 0.,
+-                eligible_pixels=int(sample.numel()), strength_pixels=int(sample.numel())))
+-            calls += 1
+-            return result
+-
+-    proxy = Proxy()
+-
+-    def wrap(video, *args, **kwargs):
+-        nonlocal active_video
+-        assert namespace['droid_backends'] is backend, 'Competing BA dispatcher'
+-        bound = signature.bind(video, *args, **kwargs)
+-        bound.apply_defaults()
+-        phase = context['phase']
+-        motion_only = bool(bound.arguments['motion_only'])
+-        active = should_intervene(phase, motion_only, video.metric_depth_reg)
+-        parity_here = probe is not None and phase == INIT_PHASES[0] and not motion_only and not parity_done
+-        if not active:
+-            log('ONLINE_PASSTHROUGH.jsonl', dict(phase=phase, motion_only=motion_only,
+-                metric_depth_reg=bool(video.metric_depth_reg), dispatch='FROZEN_NATIVE'))
+-            if not parity_here:
+-                return native(video, *args, **kwargs)
+-        active_video = video
+-        namespace['droid_backends'] = proxy
+-        try:
+-            return native(video, *args, **kwargs)
+-        finally:
+-            namespace['droid_backends'] = backend
+-            active_video = None
+-
+-    DepthVideo.ba = wrap
+-    context.update(native_backend=backend, installed_video_ba=wrap, online_arm=arm)
+-    return wrap
++"""Norm98SafeCap and scoped dispatch through the frozen CADP extension."""
++import hashlib
++import importlib.util
++import inspect
++from pathlib import Path
++
++import numpy as np
++
++from protocol import (
++    BUDGET_MAX, BUDGET_TARGET, CADP_PATH, CADP_SHA256, GAMMA_ABSOLUTE_CAP, INIT_PHASES,
++    NEW_ARMS, NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_FACTOR_FLOOR, RANGE_Z0,
++)
++
++
++def should_intervene(phase, motion_only, metric):
++    if phase not in ONLINE_PHASES + PASSTHROUGH:
++        raise RuntimeError(f'Unregistered BA phase {phase}')
++    return phase in ONLINE_PHASES and not motion_only and bool(metric)
++
++
++def adaptive_strength(depth, a5):
++    depth = np.asarray(depth, dtype=np.float64)
++    valid = np.isfinite(depth) & (depth > 1e-6)
++    valid_count = int(valid.sum())
++    q25 = float(np.quantile(depth[valid], .25)) if valid_count else None
++    z0 = max(RANGE_Z0, 1.5 * q25) if q25 is not None else RANGE_Z0
++    weight = np.zeros_like(depth)
++    distance_factor = np.clip(1. / (1. + (depth[valid] / z0)**2), RANGE_FACTOR_FLOOR, 1.)
++    weight[valid] = a5[valid] * distance_factor
++    norm98 = float(np.quantile(weight[valid], .98)) if valid_count >= NORM_MIN_PIXELS else 1.
++    weight = np.clip(weight / max(norm98, 1e-3), 0., 1.)
++    assert np.isfinite(weight).all() and ((weight >= 0) & (weight <= 1)).all()
++    assert (weight[~valid] == 0).all()
++    return weight.astype(np.float32), dict(z_q25=q25, range_z0=z0, native_valid_pixels=valid_count,
++                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm98=norm98)
++
++
++def coefficient(native, flip, confidence, tta_valid, arm):
++    from task011b_controller import coefficient_map, arm_config
++    assert arm in NEW_ARMS
++    a5, stats = coefficient_map(native, flip, confidence, tta_valid, arm_config('A5'))
++    weight, range_trace = adaptive_strength(native, a5)
++    return weight, {**stats, **range_trace}
++
++
++def budget_args(args, mean_strength, arm):
++    assert arm in NEW_ARMS
++    base = float(args[20])
++    assert np.isfinite(base) and base > 0.
++    raw_multiplier = min(max(BUDGET_TARGET / max(mean_strength, 1e-4), 1.), BUDGET_MAX)
++    effective = min(base * raw_multiplier, max(base, GAMMA_ABSOLUTE_CAP))
++    changed = list(args)
++    changed[20] = effective
++    return tuple(changed), effective / base
++
++
++def slot_fields(timestamps, fields, shape):
++    out = []
++    for timestamp in timestamps:
++        ts = float(timestamp)
++        if not ts.is_integer() or int(ts) not in fields:
++            raise RuntimeError('No exact timestamp prior identity')
++        value = fields[int(ts)]
++        if tuple(value.shape) != tuple(shape):
++            raise RuntimeError('Native sampling-grid mismatch')
++        out.append(value)
++    return out
++
++
++def load_candidate():
++    path = Path(CADP_PATH)
++    assert hashlib.sha256(path.read_bytes()).hexdigest() == CADP_SHA256
++    spec = importlib.util.spec_from_file_location('task011b_cadp_dr_c3414af6', str(path))
++    module = importlib.util.module_from_spec(spec)
++    spec.loader.exec_module(module)
++    return module
++
++
++def install(arm, context, log, probe=None):
++    import torch
++    from src.depth_video import DepthVideo
++
++    native = DepthVideo.ba
++    signature = inspect.signature(native)
++    namespace = native.__globals__
++    backend = namespace['droid_backends']
++    candidate = load_candidate()
++    fields = context.setdefault('strength_by_timestamp', {})
++    context['native_video_ba'] = native
++    active_video = None
++    parity_done = budget_probe_done = False
++    last_timestamps = None
++    strength = None
++    calls = 0
++
++    class Proxy:
++        def __getattr__(self, name):
++            return getattr(backend, name)
++
++        def ba(self, *args):
++            nonlocal parity_done, budget_probe_done, last_timestamps, strength, calls
++            assert len(args) == 30, 'Frozen binding signature drift'
++            video = active_video
++            phase = context['phase']
++            if phase in INIT_PHASES:
++                assert probe is not None and not parity_done
++                probe.verify(args, backend.ba, candidate)
++                parity_done = True
++                # This call still commits the exact native kernel. The clone
++                # check above is limited to the isolated probe process.
++                return backend.ba(*args)
++
++            assert should_intervene(phase, args[23], video.metric_depth_reg)
++            n = int(video.counter.value)
++            timestamps = tuple(video.timestamp[:n].detach().cpu().tolist())
++            if timestamps != last_timestamps:
++                aligned = slot_fields(timestamps, fields, video.disps.shape[-2:])
++                strength = torch.zeros_like(video.disps)
++                strength[:n].copy_(torch.as_tensor(np.stack(aligned), device=video.device))
++                last_timestamps = timestamps
++            eligible = args[3][:n] > 0
++            sample = strength[:n][eligible]
++            mean = float(sample.mean().item()) if sample.numel() else 0.
++            modified, multiplier = budget_args(args, mean, arm)
++            if probe is not None and not budget_probe_done:
++                probe.verify_budget(args, modified, strength, multiplier, candidate)
++                budget_probe_done = True
++            result = candidate.ba(*modified, strength, True, False)
++            log('ONLINE_BA_CALLS.jsonl', dict(call=calls, phase=phase, intervention=True, arm=arm,
++                iterations=int(args[15]), motion_only=bool(args[23]), metric_depth_reg=bool(video.metric_depth_reg),
++                gamma_data=float(args[18]), gamma_prior=float(args[19]), gamma_depth=float(args[20]),
++                gamma_depth_base=float(args[20]), gamma_depth_effective=float(modified[20]), k_budget=multiplier,
++                enable_update_uncer=bool(args[25]), enable_udba=bool(args[26]), geometry_enable=False,
++                keyframe_input_indices=[int(x) for x in timestamps], original_U_and_geometric_weights_forwarded=True,
++                dispatch='CADP_DR', mean_strength_valid=mean,
++                min_strength_valid=float(sample.min().item()) if sample.numel() else 0.,
++                max_strength_valid=float(sample.max().item()) if sample.numel() else 0.,
++                eligible_pixels=int(sample.numel()), strength_pixels=int(sample.numel())))
++            calls += 1
++            return result
++
++    proxy = Proxy()
++
++    def wrap(video, *args, **kwargs):
++        nonlocal active_video
++        assert namespace['droid_backends'] is backend, 'Competing BA dispatcher'
++        bound = signature.bind(video, *args, **kwargs)
++        bound.apply_defaults()
++        phase = context['phase']
++        motion_only = bool(bound.arguments['motion_only'])
++        active = should_intervene(phase, motion_only, video.metric_depth_reg)
++        parity_here = probe is not None and phase == INIT_PHASES[0] and not motion_only and not parity_done
++        if not active:
++            log('ONLINE_PASSTHROUGH.jsonl', dict(phase=phase, motion_only=motion_only,
++                metric_depth_reg=bool(video.metric_depth_reg), dispatch='FROZEN_NATIVE'))
++            if not parity_here:
++                return native(video, *args, **kwargs)
++        active_video = video
++        namespace['droid_backends'] = proxy
++        try:
++            return native(video, *args, **kwargs)
++        finally:
++            namespace['droid_backends'] = backend
++            active_video = None
++
++    DepthVideo.ba = wrap
++    context.update(native_backend=backend, installed_video_ba=wrap, online_arm=arm)
++    return wrap
+ 
+diff --git a/prepare_b1.py b/prepare_b1.py
+index 39e21dc..b8d6720 100644
+--- a/prepare_b1.py
++++ b/prepare_b1.py
+@@ -28,7 +28,7 @@ assert not pathlib.Path('/run/systemd/shutdown/scheduled').exists()
+ assert shutil.disk_usage('/root').free>={ROOT_MIN_FREE!r}
+ assert shutil.disk_usage('/root/rivermind-data').free>={DATA_MIN_FREE!r}
+ compute=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name','--format=csv,noheader'],text=True).strip();assert not compute
+-owner=dict(task='STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203',policy='KEEP_REMOTE_ONLINE')
++owner=dict(task='STAGE_B1C_CONFLUENCE_FIX_20261203',policy='KEEP_REMOTE_ONLINE')
+ for path in [{SCRATCH!r},{DATA!r}]:
+  p=pathlib.Path(path)
+  if p.exists():assert json.loads((p/'OWNER.json').read_text())==owner
+diff --git a/probe_contract.py b/probe_contract.py
+index 5a66d3b..75b4abc 100644
+--- a/probe_contract.py
++++ b/probe_contract.py
+@@ -64,7 +64,9 @@ class Probe:
+         assert len(original) == len(modified) == 30
+         assert all(original[i] is modified[i] for i in range(30) if i != 20)
+         base = float(original[20])
+-        assert float(modified[20]) == base * multiplier and 1. <= multiplier <= 4.
++        assert math.isclose(float(modified[20]), base * multiplier, rel_tol=1e-15, abs_tol=0.)
++        assert 1. <= multiplier <= 2.
++        assert float(modified[20]) <= max(base,.010)
+         n = max(int(original[14]), int(original[11].max()) + 1, int(original[12].max()) + 1)
+         live = {}
+         state = list(modified)
+diff --git a/protocol.py b/protocol.py
+index c094b6f..517ff19 100644
+--- a/protocol.py
++++ b/protocol.py
+@@ -1,17 +1,24 @@
+-"""Stage 2C orchestration constants; no imports initialize CUDA or read GT."""
++"""Seed-43 B1c design and frozen launch configuration."""
+ import copy
+-import os
+ from pathlib import Path
+ 
+ HERE=Path(__file__).resolve().parent
+ PARENT='M3D_FocalFix'
+-NORM='ArmB1b_InitNative_zAd_Norm98'
+-BUDGET='ArmB1b_InitNative_zAd_GammaBudget'
+-CONFLUENCE='ArmB1b_Confluence_GammaBudget_SafeP1'
+-RANGE_HISTORY='Arm3_A5_Range_Online'
++NATIVE_FINAL='ArmB1c_Norm98SafeCap_NativeFinal'
++TOP25='ArmB1c_Confluence_Top25_7p12'
++LITE='ArmB1c_Confluence_Top25_4p15Lite'
++HIST_NORM='ArmB1b_InitNative_zAd_Norm98'
++HIST_BUDGET='ArmB1b_InitNative_zAd_GammaBudget'
++HIST_CONFLUENCE='ArmB1b_Confluence_GammaBudget_SafeP1'
+ SAFEP1='R2v4_M3D_SafeP1_Free12Gauge'
+-NEW_ARMS=(NORM,BUDGET,CONFLUENCE)
+-BUDGET_ARMS=(BUDGET,CONFLUENCE)
++NEW_ARMS=(NATIVE_FINAL,TOP25,LITE)
++TOP25_ARMS=(TOP25,LITE)
++HISTORICAL_ARMS=(HIST_NORM,HIST_BUDGET,HIST_CONFLUENCE,SAFEP1)
++SCHEDULES={
++    NATIVE_FINAL:(7,12,None),
++    TOP25:(7,12,.005),
++    LITE:(4,15,.0025),
++}
+ ARMS=(PARENT,)+NEW_ARMS
+ SEEDS=(43,)
+ SEQUENCES=('downtown1','downtown3','bonn_crowd','walking_xyz','walking_halfsphere','downtown2','downtown6','downtown7','sitting_static','train_004_01658-01721','train_010_00245-00308','train_031_00042-00105','train_034_00956-01019')
+@@ -21,16 +28,17 @@ CANARY=('downtown1','downtown3','bonn_crowd','walking_xyz','sitting_static')
+ INIT_PHASES=('INITIALIZATION_FIRST_STAGE','INITIALIZATION_SECOND_STAGE')
+ ONLINE_PHASES=('FRONTEND_MAIN_LOOP_LOCAL_BA',)
+ PASSTHROUGH=INIT_PHASES+('UNMARKED','FINAL_GLOBAL_BA','TRAJECTORY_FILLER','ONLINE_GLOBAL_BA')
+-BUDGET_TARGET=.80
+-BUDGET_MAX=4.0
++BUDGET_TARGET=.60
++BUDGET_MAX=2.0
++GAMMA_ABSOLUTE_CAP=.010
+ NORM_MIN_PIXELS=64
+ RANGE_Z0=3.
+-RANGE_FACTOR_FLOOR=.05
++RANGE_FACTOR_FLOOR=.12
+ CADP_PATH='/root/rivermind-data/GAMECAM_TASK011B_20261127_AMP_NATIVE_R2/build_001/task011b_cadp_dr_c3414af6.so'
+ CADP_SHA256='23da805f13e8aed23576564f1d453e452414f1cbc03855b0e5f597b49d2a91bd'
+ INPUT_DATA='/root/rivermind-data/STAGE2C_STANDARD_ROBUSTNESS_20261202'
+-SCRATCH='/root/STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203_scratch'
+-DATA='/root/rivermind-data/STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203'
++SCRATCH='/root/STAGE_B1C_CONFLUENCE_FIX_20261203_scratch'
++DATA='/root/rivermind-data/STAGE_B1C_CONFLUENCE_FIX_20261203'
+ LOCAL_MIN_FREE=8*1024**3
+ ROOT_MIN_FREE=2*1024**3
+ DATA_MIN_FREE=2*1024**3
+diff --git a/report_b1c.py b/report_b1c.py
+index 8c50aac..4bbfd1d 100644
+--- a/report_b1c.py
++++ b/report_b1c.py
+@@ -1,4 +1,4 @@
+-"""B1b preregistered gates, trajectory support and online/final ablations."""
++"""B1c preregistered gates and matched-history comparison."""
+ import copy
+ import csv
+ import json
+@@ -11,18 +11,18 @@ import yaml
+ 
+ from control import HERE, write
+ from io_utils import sha
+-from protocol import (ARMS, NEW_ARMS, PARENT, NORM, BUDGET, CONFLUENCE, RANGE_HISTORY,
+-                      SAFEP1, SEQUENCES, TARGET, CANARY)
++from protocol import (NEW_ARMS, PARENT, NATIVE_FINAL, TOP25, LITE, TOP25_ARMS, HIST_NORM,
++                      HIST_BUDGET, HIST_CONFLUENCE, HISTORICAL_ARMS, SAFEP1, SEQUENCES, TARGET, CANARY)
+ 
+ OUT = HERE / 'scoring'
+-COMMON = 'INTERSECTION_OF_ALL_FOUR_METHODS'
+-FIVE = 'INTERSECTION_OF_ALL_FIVE_METHODS'
+-ORTH = 'ORTHOGONAL_PARENT_BUDGET_SAFEP1_CONFLUENCE'
+-SUPPORTS = ('OWN_OUTPUT_SUPPORT', COMMON, FIVE)
++FOUR = 'INTERSECTION_OF_ALL_FOUR_METHODS'
++EIGHT = 'INTERSECTION_OF_ALL_EIGHT_METHODS'
++SUPPORTS = ('OWN_OUTPUT_SUPPORT', FOUR, EIGHT)
+ STAGES = ('online_keyframes', 'final_keyframes', 'final_full')
+ GATE_STAGES = ('online_keyframes', 'final_full')
+-SHORT = {PARENT:'Parent',NORM:'Norm98',BUDGET:'GammaBudget',CONFLUENCE:'Confluence',
+-         RANGE_HISTORY:'B1a Range',SAFEP1:'Stage 2C SafeP1'}
++SHORT = {PARENT:'Parent',HIST_NORM:'B1b Norm98',HIST_BUDGET:'B1b GammaBudget',
++         HIST_CONFLUENCE:'B1b Confluence',SAFEP1:'Stage 2C SafeP1',
++         NATIVE_FINAL:'B1c NativeFinal',TOP25:'B1c Top25 7+12',LITE:'B1c Top25 4+15'}
+ VIPER = dict(zip(SEQUENCES[-4:], ('Day004', 'Night010', 'Rain031', 'Snow034')))
+ NIGHT = SEQUENCES[-3]
+ FIELDS = ('se3_ate_rmse','sim3_ate_rmse','alignment_scale','raw_path_ratio')
+@@ -69,7 +69,7 @@ def audit(matrix, metadata):
+         assert attempt['status'] == 'COMPLETE' and not attempt['GT_pose_read']
+         final = [row for row in jsonl(telemetry / 'BA_CALLS.jsonl') if row.get('phase') == 'FINAL_GLOBAL_BA' and 'call' in row]
+         assert len(final) == 19
+-        if arm != CONFLUENCE:
++        if arm not in TOP25_ARMS:
+             assert all(not row['metric_depth_reg'] and
+                        row['gamma_depth_effective']==params['gamma_depth'] for row in final)
+         assert all(row['gamma_prior_effective'] == params['gamma_prior'] for row in final)
+@@ -93,9 +93,12 @@ def audit(matrix, metadata):
+                                 median_z_q25=statistics.median(row['z_q25'] for row in depth if row['z_q25'] is not None),
+                                 median_z0=statistics.median(row['range_z0'] for row in depth),
+                                 z0_share_above3=sum(row['range_z0']>3. for row in depth)/len(depth),
+-                                norm98_median=statistics.median(row['norm98'] for row in depth) if arm==NORM else None,
++                                norm98_median=statistics.median(row['norm98'] for row in depth) ,
+                                 median_gamma_multiplier=statistics.median(row['k_budget'] for row in online),
+-                                gamma_cap_fraction=sum(row['k_budget']==4. for row in online)/len(online),
++                                min_gamma_effective=min(row['gamma_depth_effective'] for row in online),
++                                max_gamma_effective=max(row['gamma_depth_effective'] for row in online),
++                                relative_2x_cap_fraction=sum(row['k_budget']==2. for row in online)/len(online),
++                                gamma_0010_fraction=sum(row['gamma_depth_effective']==.010 for row in online)/len(online),
+                                 mean_effective_strength=statistics.mean(row['k_budget']*row['mean_strength_valid'] for row in online)))
+         audit_rows.append(dict(sequence=sequence, method=arm, reused=run['reused'], online_weighted_calls=online_calls,
+                                final_native_calls=len(final), runtime_seconds=attempt['elapsed_seconds'],
+@@ -114,8 +117,8 @@ def audit(matrix, metadata):
+     csvwrite(OUT / 'ONLINE_STRENGTH_AND_RUNTIME.csv', weights)
+     coverage = csvread(OUT / 'PREDICTION_COVERAGE_AUDIT.csv')
+     full = [row for row in coverage if row['stage'] == 'final_full']
+-    assert len(full) == 78 and all(row['full_input_index_coverage']=='True' and row['finite']=='True' for row in full)
+-    write(OUT / 'TELEMETRY_AUDIT.json', dict(status='PASS', runs=52, new_runs=39, reused_runs=13,
++    assert len(full) == 104 and all(row['full_input_index_coverage']=='True' and row['finite']=='True' for row in full)
++    write(OUT / 'TELEMETRY_AUDIT.json', dict(status='PASS', runs=52, new_runs=39, reused_runs=13, historical_comparisons=52,
+           complete_finite_full_coverage=len(full), native_final_calls_new=39*19,
+           online_weighted_calls_new=sum(row['online_weighted_calls'] for row in audit_rows),
+           numeric_config_identical_per_sequence=True, remote_source=read_json(HERE/'SOURCE_FINAL_AUDIT.json')))
+@@ -135,10 +138,9 @@ def compare(by):
+                 for arm in NEW_ARMS:
+                     result = by[sequence, arm, stage, support]
+                     parent = by[sequence, PARENT, stage, support]
+-                    old_range = by[sequence, RANGE_HISTORY, stage, support] if support!=COMMON else None
+-                    for baseline, reference in [(PARENT,parent), (RANGE_HISTORY,old_range)]:
+-                        if reference is None:
+-                            continue
++                    baselines = (PARENT,*HISTORICAL_ARMS) if support!=FOUR else (PARENT,)
++                    for baseline in baselines:
++                        reference=by[sequence,baseline,stage,support]
+                         row = dict(sequence=sequence, method=arm, reference=baseline, stage=stage, support=support, unit=result['unit'])
+                         for field in FIELDS:
+                             new, old = float(result[field]), float(reference[field])
+@@ -147,19 +149,22 @@ def compare(by):
+                         row.update(candidate_abs_log_scale=abs(math.log(float(result['alignment_scale']))),
+                                    reference_abs_log_scale=abs(math.log(float(reference['alignment_scale']))))
+                         paired.append(row)
+-                    def add(gate, value, limit, strict=False):
++                    def add(gate, value, limit, strict=False, absolute_reference=None):
++                        metric_excess=None if absolute_reference is None else max(0.,value-limit)*absolute_reference
+                         checks.append(dict(sequence=sequence,method=arm,stage=stage,support=support,gate=gate,
+-                                           value=value,maximum=limit,passed=value<limit if strict else value<=limit))
++                                           value=value,maximum=limit,unit=result['unit'],
++                                           absolute_threshold_excess=metric_excess,
++                                           passed=value<limit if strict else value<=limit))
+                     se3 = float(result['se3_ate_rmse']) / float(parent['se3_ate_rmse'])
+                     sim3 = float(result['sim3_ate_rmse']) / float(parent['sim3_ate_rmse'])
+                     scale = float(result['alignment_scale'])
+                     base_scale = float(parent['alignment_scale'])
+                     if sequence in TARGET and stage in GATE_STAGES:
+-                        add('TARGET_SE3_IMPROVEMENT',se3,1.,strict=True)
++                        add('TARGET_SE3_IMPROVEMENT',se3,1.,strict=True,absolute_reference=float(parent['se3_ate_rmse']))
+                         add('TARGET_ABS_LOG_SCALE',abs(math.log(scale)),.90*abs(math.log(base_scale)))
+                     if sequence in CANARY and stage in GATE_STAGES:
+-                        add('CANARY_SE3_NONREGRESSION',se3,1.05)
+-                        add('CANARY_SIM3_NONREGRESSION',sim3,1.05)
++                        add('CANARY_SE3_NONREGRESSION',se3,1.05,absolute_reference=float(parent['se3_ate_rmse']))
++                        add('CANARY_SIM3_NONREGRESSION',sim3,1.05,absolute_reference=float(parent['sim3_ate_rmse']))
+                         if sequence=='sitting_static':
+                             add('STATIC_SCALE_RATIO',max(scale/base_scale,base_scale/scale),2.)
+                     if sequence in VIPER and sequence!=NIGHT and stage=='final_full':
+@@ -176,167 +181,242 @@ def compare(by):
+                 group = [row for row in subset if row['gate']==gate]
+                 count['groups'][gate] = dict(passed=sum(row['passed'] for row in group),total=len(group))
+             counts.append(count)
+-    eligible = [arm for arm in NEW_ARMS if all(not row['failed'] for row in counts if row['method']==arm)]
+-    write(OUT/'B1B_GATE_ASSESSMENT.json',dict(status='PASS' if eligible else 'FAIL', eligible=eligible,
+-          thresholds_from_preregistration=True, primary_support=COMMON,
+-          gates_by_method_and_support=counts, B1b_started=True, B2_started=False))
+-    return paired, counts, eligible
+-
+-def review_metrics(by, weights, counts, eligible):
+-    comparison = []
++    assert all(row['total']==41 for row in counts)
++    return paired, checks, counts
++
++
++def collect_anchor_evidence(matrix):
++    """Collect the Final BA traces for both B1c schedules and the frozen comparators."""
++    rows = []
++    for run in matrix['runs'] + matrix['auxiliary']:
++        arm = run['arm']
++        if arm not in (*TOP25_ARMS, HIST_CONFLUENCE, SAFEP1):
++            continue
++        folder = Path(run['directory'])
++        records = jsonl(folder/'telemetry/ROUTE2_FILTER_STATS.jsonl')
++        exit_record, = [row for row in records if row['event']=='FINAL_EXIT']
++        row = {key:exit_record.get(key) for key in (
++            's_restore','gauge_applied','gauge_valid_pixels','pass1_frame_kept','pass1_px_kept',
++            'pass1_px_cs_raw','pass1_z_med_cs_raw','pass1_z_med_filtered','pass1_steps',
++            'pass2_calls','gamma_depth_pass1','actual_kernel_calls','final_over_pre_median_ratio')}
++        row.update(sequence=run['sequence'],method=arm,
++                   filter_mode=exit_record.get('filter_mode','clean_static'),
++                   reused=run['reused'])
++        if arm in TOP25_ARMS:
++            assert row['actual_kernel_calls']==19 and row['pass1_px_kept']<=row['pass1_px_cs_raw']
++        rows.append(row)
++    assert len(rows)==52
++    csvwrite(OUT/'FINAL_ANCHOR_DIAGNOSTICS.csv',rows)
++    return {(row['sequence'],row['method']):row for row in rows}
++
++
++def compare_shared_frontend(matrix):
++    """Measure residual online variation before interpreting the Final BA-only contrast."""
++    import numpy as np
++
++    by = {(row['sequence'],row['arm']):Path(row['directory'])/'telemetry' for row in matrix['runs']}
++    rows = []
+     for sequence in SEQUENCES:
+-        for stage in STAGES:
+-            cells = {arm:by[sequence,arm,stage,ORTH] for arm in (PARENT,BUDGET,SAFEP1,CONFLUENCE)}
+-            row = dict(sequence=sequence,stage=stage,support=ORTH,unit=cells[PARENT]['unit'])
+-            for field in FIELDS + ('abs_log_scale',):
+-                values = {
+-                    arm:abs(math.log(float(item['alignment_scale']))) if field=='abs_log_scale' else float(item[field])
+-                    for arm,item in cells.items()
+-                }
+-                p, b, f, c = (values[arm] for arm in (PARENT,BUDGET,SAFEP1,CONFLUENCE))
+-                row.update({field+'_parent':p,field+'_budget':b,field+'_safep1':f,field+'_confluence':c,
+-                            field+'_online_only_delta':b-p,field+'_final_only_delta':f-p,
+-                            field+'_with_online_final_delta':c-b,field+'_with_final_online_delta':c-f,
+-                            field+'_interaction':c-b-f+p})
+-            comparison.append(row)
+-    csvwrite(OUT/'ORTHOGONAL_EFFECTS.csv',comparison)
+-    real = [s for s in SEQUENCES if s not in VIPER]
+-    real_counts = []
+-    for arm in NEW_ARMS+(SAFEP1,):
+-        support = FIVE if arm!=SAFEP1 else ORTH
+-        checks = {}
+-        for sequence in real:
+-            ref = by[sequence,PARENT,'final_full',support]
+-            res = by[sequence,arm,'final_full',support]
+-            checks[sequence] = dict(
+-                SE3=float(res['se3_ate_rmse'])<=float(ref['se3_ate_rmse']),
+-                Sim3=float(res['sim3_ate_rmse'])<=1.05*float(ref['sim3_ate_rmse']))
+-        real_counts.append(dict(method=arm,support=support,observed_real_total=len(real),
+-                                final_SE3_wins=sum(row['SE3'] for row in checks.values()),
+-                                final_Sim3_nonregressions=sum(row['Sim3'] for row in checks.values()),
+-                                sequence_checks=checks))
+-    report_status = dict(status='PASS' if eligible else 'FAIL',eligible_for_pilot_gate=eligible,
+-                         full_Stage2C_12_real_gate='NOT_ASSESSED_9_REAL_SEQUENCES_IN_B1B',
+-                         B2_started=False,real_9_diagnostics=real_counts,
+-                         missing_real_sequences=['bonn_balloon','downtown4','downtown5'])
+-    write(OUT/'B1B_ADVANCEMENT_ASSESSMENT.json',report_status)
+-
+-    methods = (PARENT,RANGE_HISTORY,*NEW_ARMS)
+-    labels = [SHORT[arm] for arm in methods]
+-    def values(sequence,stage,support,field,arms):
+-        return [f"{float(by[sequence,arm,stage,support][field]):.5f}" for arm in arms]
+-
+-    gate_rows = [[SHORT[row['method']],row['support'].split('INTERSECTION_OF_ALL_')[-1],
+-                  f"{row['passed']}/{row['total']}",
+-                  *[f"{row['groups'][key]['passed']}/{row['groups'][key]['total']}" for key in (
+-                    'TARGET_SE3_IMPROVEMENT','TARGET_ABS_LOG_SCALE','CANARY_SE3_NONREGRESSION',
+-                    'CANARY_SIM3_NONREGRESSION','STATIC_SCALE_RATIO','VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION')]]
+-                 for row in counts]
+-    runtime = []
++        for arm in TOP25_ARMS:
++            folders = [by[sequence,name] for name in (NATIVE_FINAL,arm)]
++            ts, poses = [], []
++            for folder in folders:
++                with np.load(folder/'causal_emissions.npz',allow_pickle=False) as data:
++                    ts.append(data['timestamps'].copy())
++                    poses.append(data['c2w'][:,:3,3].copy())
++            shared,left,right = np.intersect1d(*ts,return_indices=True)
++            assert len(shared)>=3
++            differences = np.linalg.norm(poses[0][left]-poses[1][right],axis=1)
++            rows.append(dict(sequence=sequence,method=arm,reference=NATIVE_FINAL,
++                matching_first_release_timestamps=np.array_equal(*ts),common_online_poses=len(shared),
++                pre_final_state_sha256_identical=sha(folders[0]/'pre_final_ba_state.npz')==sha(folders[1]/'pre_final_ba_state.npz'),
++                raw_online_translation_rms=float(np.sqrt(np.mean(differences**2))),
++                raw_online_translation_max=float(differences.max())))
++    csvwrite(OUT/'MATCHED_FRONTEND_AUDIT.csv',rows)
++    return rows
++
++
++def evaluate_admission(by, checks, counts):
++    viper_benchmark = []
+     for arm in NEW_ARMS:
+-        group = [row for row in weights if row['method']==arm]
+-        for domain in ('real','VIPER'):
+-            selected = [row for row in group if (row['sequence'] in VIPER)==(domain=='VIPER')]
+-            runtime.append([SHORT[arm],domain,
+-                            f"{statistics.median(row['median_z0'] for row in selected):.3f}",
+-                            f"{statistics.mean(row['mean_valid_strength_per_BA'] for row in selected):.3f}",
+-                            f"{statistics.mean(row['mean_effective_strength'] for row in selected):.3f}",
+-                            f"{statistics.mean(row['gamma_cap_fraction'] for row in selected):.1%}",
+-                            f"{statistics.median(row['runtime_seconds'] for row in selected):.1f}",
+-                            max(row['peak_gpu_used_mib'] for row in selected)])
+-    entries = [
+-        '# Stage B1b · Adaptive depth prior and SafeP1 confluence',
++        for sequence in VIPER:
++            if sequence==NIGHT:
++                continue
++            parent = float(by[sequence,PARENT,'final_full',EIGHT]['se3_ate_rmse'])
++            safe = float(by[sequence,SAFEP1,'final_full',EIGHT]['se3_ate_rmse'])
++            value = float(by[sequence,arm,'final_full',EIGHT]['se3_ate_rmse'])
++            viper_benchmark.append(dict(sequence=sequence,method=arm,support=EIGHT,
++                parent_se3=parent,safep1_se3=safe,se3=value,
++                within_parent_5pct=value<=1.05*parent,meets_safep1=value<=safe,
++                safep1_reduction_pct=100*(1-safe/parent),b1c_reduction_pct=100*(1-value/parent)))
++    csvwrite(OUT/'VIPER_SAFEP1_BENCHMARK.csv',viper_benchmark)
++    eligible = []
++    millimetric = []
++    for arm in TOP25_ARMS:
++        failed = [row for row in checks if row['method']==arm and not row['passed']]
++        bad_benchmark = [row for row in viper_benchmark if row['method']==arm and not row['meets_safep1']]
++        if not failed and not bad_benchmark:
++            eligible.append(arm)
++        unique = {(row['sequence'],row['stage'],row['gate']) for row in failed}
++        if (len(unique)==1 and not bad_benchmark and all(row['unit']=='m'
++                and row['absolute_threshold_excess'] is not None
++                and row['absolute_threshold_excess']<=.001 for row in failed)):
++            millimetric.append(dict(method=arm,checks=failed,
++                support_sensitive=len({r['support'] for r in failed})<len(SUPPORTS),
++                interpretation='Near-threshold result. Explanation requires evidence; no automatic waiver.'))
++    record = dict(status='PASS' if eligible else 'FAIL',B2_started=False,
++        recommended_for_B2=eligible,near_threshold_diagnostics=millimetric,
++        declared_scope=dict(real_sequences=9,viper_windows=4,seed=43),support_for_history=EIGHT,
++        original_gates=counts,additional_viper_benchmark=viper_benchmark,
++        Stage2C_full_real_gate='NOT_EVALUATED_ON_12_REAL_SEQUENCES')
++    write(OUT/'B1C_GATE_ASSESSMENT.json',record)
++    return record
++
++
++def main():
++    scoring = read_json(OUT/'SCORING_COMPLETE.json')
++    assert scoring['status']=='COMPLETE' and scoring['seal_sha256']==sha(HERE/'PRE_GT_SEAL.json')
++    rows = csvread(OUT/'ALL_SUPPORTS_METRICS.csv')
++    by = {(row['sequence'],row['method'],row['stage'],row['support']):row for row in rows}
++    assert len(rows)==len(by)==780
++    metadata = {row['sequence']:row for row in read_json(HERE/'INPUTS_FROZEN.json')['sequences']}
++    matrix = read_json(HERE/'MATRIX_COMPLETE.json')
++    audit_rows, weights = audit(matrix,metadata)
++    _, checks, counts = compare(by)
++    evidence = collect_anchor_evidence(matrix)
++    matched_frontend = compare_shared_frontend(matrix)
++    decision = evaluate_admission(by,checks,counts)
++    csvwrite(OUT/'NIGHT_DIAGNOSTICS.csv',[row for row in rows if row['sequence']==NIGHT])
++    methods = (PARENT,*HISTORICAL_ARMS,*NEW_ARMS)
++    labels = [SHORT[arm] for arm in methods]
++
++    def cell(sequence,stage,field,arm):
++        return float(by[sequence,arm,stage,EIGHT][field])
++
++    def values(sequence,stage,field):
++        return [f'{cell(sequence,stage,field,arm):.5f}' for arm in methods]
++
++    target_data = [
++        dict(sequence=sequence,method=arm,stage=stage,
++             **{field:cell(sequence,stage,field,arm) for field in FIELDS})
++        for sequence in TARGET for stage in GATE_STAGES for arm in methods
++    ]
++    csvwrite(OUT/'TARGET_SCALE_AND_SHAPE.csv',target_data)
++    gate_rows = []
++    for row in counts:
++        benchmark = [r for r in decision['additional_viper_benchmark'] if r['method']==row['method']]
++        groups = row['groups']
++        gate_rows.append([SHORT[row['method']], {FOUR:'Common 4',EIGHT:'Common 8'}.get(row['support'],'Own'),
++          f'{row["passed"]}/41',
++          *[f'{groups[k]["passed"]}/{groups[k]["total"]}' for k in (
++            'TARGET_SE3_IMPROVEMENT','TARGET_ABS_LOG_SCALE','CANARY_SE3_NONREGRESSION',
++            'CANARY_SIM3_NONREGRESSION','STATIC_SCALE_RATIO','VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION')],
++          f'{sum(r["meets_safep1"] for r in benchmark)}/3'])
++    real = [s for s in SEQUENCES if s not in VIPER]
++    real_rows = []
++    for arm in (*NEW_ARMS,SAFEP1):
++        wins = sum(cell(s,'final_full','se3_ate_rmse',arm)<=cell(s,'final_full','se3_ate_rmse',PARENT) for s in real)
++        sim3 = sum(cell(s,'final_full','sim3_ate_rmse',arm)<=1.05*cell(s,'final_full','sim3_ate_rmse',PARENT) for s in real)
++        real_rows.append(dict(method=arm,real_sequences=len(real),final_SE3_at_or_better_than_parent=wins,
++                             final_Sim3_within_5pct=sim3))
++    csvwrite(OUT/'REAL_NINE_DIAGNOSTICS.csv',real_rows)
++
++    admissions = decision['recommended_for_B2']
++    heading = ('Recommend B2 for '+', '.join(SHORT[arm] for arm in admissions)+'.' if admissions
++               else 'Neither Top25 schedule passed the full B2 admission checks.')
++    all_calls = sum(row['online_weighted_calls'] for row in audit_rows)
++    max_gpu = max(row['peak_gpu_used_mib'] for row in weights)
++    anchors = []
++    for sequence in (*TARGET, *VIPER):
++        for arm in (SAFEP1,HIST_CONFLUENCE,TOP25,LITE):
++            row = evidence[sequence,arm]
++            def optional(value):
++                return '—' if value is None else f'{value:.3f}'
++            anchors.append([VIPER.get(sequence,sequence),SHORT[arm],row['filter_mode'],
++                row['pass1_px_cs_raw'] if row['pass1_px_cs_raw'] is not None else row['pass1_px_kept'],
++                row['pass1_px_kept'],optional(row['pass1_z_med_cs_raw']),optional(row['pass1_z_med_filtered']),
++                f'{row["s_restore"]:.5f}'])
++    report = [
++        '# Stage B1c · Norm98SafeCap and Top25 Final BA',
++        '',
++        f'**{heading}** The experiment contains 39 new runs on seed 43, with 13 frozen parents. '
++        'The eight-method comparison also includes 52 frozen B1b and Stage 2C outputs. B2 remains unstarted.',
+         '',
+-        f"**{'Pilot gate passed by '+', '.join(SHORT[arm] for arm in eligible) if eligible else 'No arm passed all 41 pilot checks'}.** "
+-        'The matrix contains 39 new seed-43 runs and 13 frozen parents. The review also includes 13 B1a Range and 13 Stage 2C SafeP1 outputs.',
++        'All three new arms share A5, per-frame z₀ = max(3 m, 1.5 × Q25), a 0.12 range-factor floor, and the valid-pixel P98 normalization. '
++        'The online gamma budget targets 0.60 with a 2× multiplier cap and an absolute 0.010 cap that never reduces the existing base. '
++        'The two Top25 schedules use the same filtered CleanStatic anchors for both Pass 1 supervision and gauge restoration. '
++        'They differ in the allocation of the 19 native Final BA calls and the Pass 1 ceiling.',
+         '',
+-        'The three new arms use the native Metric3D depth with A5 and a per-frame distance factor. '
+-        'Norm98 divides by the 98th percentile on full-resolution valid pixels before native grid sampling. '
+-        'Its divisor falls back to one below 64 valid pixels. GammaBudget and Confluence apply the same unnormalized weights and multiply online gamma_depth by a factor capped at four. '
+-        'Their mean effective strength depends on how often the cap is reached. Both initialization stages use native BA. Confluence uses the frozen SafeP1 final backend with seven anchored and twelve free native calls.',
++        '## Final full SE3 ATE on eight-method common support',
+         '',
+-        '## Final full SE3 ATE · five-method common support',
++        'Real sequences are in meters, and VIPER uses game units.',
+         '',
+-        'Real-world units are meters. VIPER uses game units.',
++        table(['Sequence',*labels],[[VIPER.get(seq,seq),*values(seq,'final_full','se3_ate_rmse')] for seq in SEQUENCES]),
+         '',
+-        table(['Sequence',*labels],[[VIPER.get(sequence,sequence),*values(sequence,'final_full',FIVE,'se3_ate_rmse',methods)]
+-                                     for sequence in SEQUENCES]),
++        '## Target sequences on eight-method common support',
+         '',
+-        '## Target scale and error',
++        'Each cell gives alignment scale, SE3 ATE and Sim3 ATE in that order. The scale is the factor the evaluator applies to align predicted positions to GT.',
+         '',
+-        'Each cell lists alignment scale and SE3 ATE on the same five-method support. Alignment scale 1 means no rescaling is needed.',
++        table(['Sequence','Stage',*labels],[[seq,stage,*[
++            f'{cell(seq,stage,"alignment_scale",arm):.5f} / {cell(seq,stage,"se3_ate_rmse",arm):.5f} / {cell(seq,stage,"sim3_ate_rmse",arm):.5f}'
++            for arm in methods]] for seq in TARGET for stage in GATE_STAGES]),
+         '',
+-        table(['Sequence','Stage',*labels],[[sequence,stage,*[
+-            a+' / '+b for a,b in zip(values(sequence,stage,FIVE,'alignment_scale',methods),
+-                                   values(sequence,stage,FIVE,'se3_ate_rmse',methods))]]
+-            for sequence in TARGET for stage in GATE_STAGES]),
++        '## Canary SE3 and Sim3',
+         '',
+-        '## Downtown canary shape',
++        'Each cell gives SE3 ATE followed by Sim3 ATE in meters on eight-method common support.',
+         '',
+-        table(['Sequence','Stage',*labels],[[sequence,stage,*values(sequence,stage,FIVE,'sim3_ate_rmse',methods)]
+-            for sequence in ('downtown1','downtown3') for stage in GATE_STAGES]),
++        table(['Sequence','Stage',*labels],[[seq,stage,*[
++            f'{cell(seq,stage,"se3_ate_rmse",arm):.5f} / {cell(seq,stage,"sim3_ate_rmse",arm):.5f}'
++            for arm in methods]] for seq in CANARY for stage in GATE_STAGES]),
+         '',
+-        '## VIPER scale and shape',
++        '## VIPER shape and scale',
+         '',
+-        table(['Window','Metric',*labels],[[VIPER[sequence],field,*values(sequence,'final_full',FIVE,field,methods)]
+-            for sequence in VIPER for field in ('sim3_ate_rmse','alignment_scale','raw_path_ratio')]),
++        table(['Window','Metric',*labels],[[VIPER[seq],metric,*values(seq,'final_full',metric)]
++            for seq in VIPER for metric in ('sim3_ate_rmse','alignment_scale','raw_path_ratio')]),
+         '',
+-        '## GammaBudget and SafeP1 combination',
++        table(['Window','Candidate','SE3 vs Parent','SE3 vs SafeP1','B1c reduction','SafeP1 reduction'],[
++            [VIPER[row['sequence']],SHORT[row['method']],f'{row["se3"]/row["parent_se3"]:.3f}×',
++             f'{row["se3"]/row["safep1_se3"]:.3f}×',f'{row["b1c_reduction_pct"]:.1f}%',f'{row["safep1_reduction_pct"]:.1f}%']
++            for row in decision['additional_viper_benchmark']]),
+         '',
+-        'The four rows of the factorial comparison are Parent, GammaBudget, Stage 2C SafeP1, and Confluence. '
+-        'The interaction in the CSV is Confluence minus GammaBudget minus SafeP1 plus Parent on exactly the same timestamps. '
+-        'Online keyframe differences between GammaBudget and Confluence reflect run variation because their online algorithms are identical and Final BA occurs later.',
++        '## Filtered anchor and gauge evidence',
+         '',
+-        table(['Sequence','Parent','GammaBudget','SafeP1','Confluence','SE3 interaction'],[
+-            [VIPER.get(row['sequence'],row['sequence']),*[f"{row['se3_ate_rmse_'+arm]:.5f}" for arm in ('parent','budget','safep1','confluence','interaction')]]
+-            for row in comparison if row['stage']=='final_full']),
++        'Anchor depth medians come from reciprocal Metric3D disparity on the selected pixels. '
++        's_restore rescales the map and camera translation after Final BA. It is an internal gauge correction, separate from the evaluator’s alignment scale. '
++        'Historical CleanStatic rows report their selected count in both count columns. They did not record depth medians.',
+         '',
+-        '## Original B1a gates',
++        table(['Sequence','Method','Selection','CS pixels','Anchors','CS median depth','Anchor median depth','s_restore'],anchors),
+         '',
+-        table(['Arm','Support','Total','Target SE3','Target scale','Canary SE3','Canary Sim3','Static scale','VIPER Day/Rain/Snow'],gate_rows),
++        '## Preregistered gates and B2 recommendation',
+         '',
+-        table(['Method','Real final SE3 <= Parent','Real final Sim3 <= 1.05x'],[
+-            [SHORT[row['method']],f"{row['final_SE3_wins']}/9",f"{row['final_Sim3_nonregressions']}/9"]
+-            for row in real_counts]),
++        table(['Method','Support','Original 41','Target SE3','Target scale','Canary SE3','Canary Sim3','Static scale','Protected VIPER','Matches SafeP1 VIPER'],gate_rows),
+         '',
+-        'The full Stage 2C real-world gate needs 12 sequences. The present pilot covers nine and excludes bonn_balloon, downtown4, and downtown5. B2 remained unstarted.',
++        table(['Method','Real final SE3 ≤ Parent','Real final Sim3 ≤ 1.05× Parent'],[
++            [SHORT[row['method']],f'{row["final_SE3_at_or_better_than_parent"]}/9',f'{row["final_Sim3_within_5pct"]}/9'] for row in real_rows]),
+         '',
+-        '## Runtime and effective strength',
++        'The primary report uses eight-method common support and retains the original four-method and own-support results. '
++        'The B2 decision requires the original 41 checks and verifies the three protected VIPER outcomes against frozen SafeP1. '
++        'Only nine of the twelve Stage 2C real sequences are present here. This design uses one seed.',
+         '',
+-        table(['Method','Domain','Median z0','Mean strength','Mean k × strength','Calls at cap','Median wall seconds','Peak MiB'],runtime),
++        '## Contract and paired-run checks',
+         '',
+-        'The budget statistic summarizes all valid occupied prior slots in each call. The capped compensation and the underlying disparity regularizer determine the actual update. '
+-        'The results establish only the behavior at seed 43.',
++        f'All 104 scored runs cover their full input. The 39 new runs completed {all_calls:,} weighted online BA calls and 741 native Final BA calls. '
++        f'Peak GPU use was {max_gpu:,} MiB. The independently rescored 195 historical sequence/arm/stage rows reproduce their frozen metrics. '
++        'Both schedules passed initialization passthrough, native Final dispatch, flipped-depth reproducibility, and extension parity on the GPU.',
+         '',
+-        '## Verification',
++        f'Matched frontend traces have bitwise-identical pre-Final states in '
++        f'{sum(row["pre_final_state_sha256_identical"] for row in matched_frontend)}/{len(matched_frontend)} new NativeFinal–Top25 pairs. '
++        'The matched-frontend audit records the raw online translation differences that remain when comparing final schedules.',
+         '',
+-        'The complete matrix and historical references passed post-delivery SHA256 verification before any GT scoring. '
+-        'The evaluator retains the B1a metrics, including raw and aligned RPE. The local and remote CPU checks and the isolated GPU probe are included. '
+-        'The remote RTX 3090 was left online and idle.',
++        'The output seal was verified before scoring. The remote RTX 3090 remained online, and its final receipt confirms cleanup and an idle GPU.',
+         ''
+     ]
+-    (HERE/'FINAL_REVIEW.md').write_text('\n'.join(entries),encoding='utf-8')
+-
+-
+-def main():
+-    scoring = read_json(OUT/'SCORING_COMPLETE.json')
+-    assert scoring['status']=='COMPLETE' and scoring['seal_sha256']==sha(HERE/'PRE_GT_SEAL.json')
+-    rows = csvread(OUT/'ALL_SUPPORTS_METRICS.csv')
+-    by = {(row['sequence'],row['method'],row['stage'],row['support']):row for row in rows}
+-    assert len(rows)==len(by)==741
+-    metadata = {row['sequence']:row for row in read_json(HERE/'INPUTS_FROZEN.json')['sequences']}
+-    matrix = read_json(HERE/'MATRIX_COMPLETE.json')
+-    _, weights = audit(matrix,metadata)
+-    _, counts, eligible = compare(by)
+-    review_metrics(by,weights,counts,eligible)
+-    csvwrite(OUT/'NIGHT_DIAGNOSTICS.csv',[row for row in rows if row['sequence']==NIGHT])
++    (HERE/'FINAL_REVIEW.md').write_text('\n'.join(report),encoding='utf-8')
+     for row in counts:
+-        if row['support']==FIVE:
+-            print(row['method'],f"{row['passed']}/{row['total']}")
+-    print('B1B_REPORT_COMPLETE', 'PASS' if eligible else 'FAIL')
++        if row['support']==EIGHT:
++            print(row['method'],f'{row["passed"]}/41',row['groups']['VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION'])
++    print('B1C_REPORT_COMPLETE',decision['status'],flush=True)
+ 
+ 
+ if __name__=='__main__':
+     main()
+-
+-
+diff --git a/run_matrix.py b/run_matrix.py
+index d42776b..e9987b7 100644
+--- a/run_matrix.py
++++ b/run_matrix.py
+@@ -124,16 +124,18 @@ def seal(done):
+             files.append(dict(path=str(file.resolve()),**row))
+         auxiliary.append(dict(sequence=r['sequence'],arm=r['arm'],seed=43,directory=str(folder),
+                               reused=True,files=len(r['files'])))
+-    assert len(auxiliary)==26
++    assert len(auxiliary)==52
+     probe=json.loads((HERE/'GPU_CONTRACT_PROBES_PASS.json').read_text())
+-    for rel,row in probe['files'].items():
+-        p=HERE/'probe_receipts/contract001'/rel
+-        assert p.is_file() and p.stat().st_size==row['bytes'] and sha(p)==row['sha256'],p
+-        files.append(dict(path=str(p.resolve()),**row))
++    assert probe['status']=='PASS' and len(probe['probes'])==2
++    for evidence in probe['probes']:
++        for rel,row in evidence['files'].items():
++            p=HERE/'probe_receipts'/evidence['probe_id']/rel
++            assert p.is_file() and p.stat().st_size==row['bytes'] and sha(p)==row['sha256'],p
++            files.append(dict(path=str(p.resolve()),**row))
+     for p in sorted(HERE.glob('*')):
+         if p.is_file() and p.suffix in ('.py','.json','.md') and p.name not in ('PRE_GT_SEAL.json','MATRIX_COMPLETE.json'):
+             files.append(dict(path=str(p.resolve()),bytes=p.stat().st_size,sha256=sha(p)))
+-    write(HERE/'PRE_GT_SEAL.json',dict(status='ALL52_INPUT_OUTPUT_SEALED_PRE_GT',runs=52,new_runs=39,reused_runs=13,auxiliary_runs=26,
++    write(HERE/'PRE_GT_SEAL.json',dict(status='ALL52_INPUT_OUTPUT_SEALED_PRE_GT',runs=52,new_runs=39,reused_runs=13,auxiliary_runs=52,
+         files=files,GT_pose_read=False,predicted_trajectory_content_read=False,
+         independent_scorer_read=False,scoring_logic_modified_before_seal=False,time=time.time()))
+     write(HERE/'MATRIX_COMPLETE.json',dict(status='ALL52_DELIVERED_AND_VERIFIED',runs=runs,auxiliary=auxiliary,
+@@ -165,6 +167,6 @@ def main():
+         if seq in ('downtown1','downtown2','sitting_static'):smoke(a)
+     if current_input:cleanup_input(current_input)
+     seal(completed())
+-    print('B1B_39_NEW_13_PARENT_26_AUXILIARY_SEALED',flush=True)
++    print('B1C_39_NEW_13_PARENT_52_AUXILIARY_SEALED',flush=True)
+ 
+ if __name__=='__main__':main()
+diff --git a/run_probe.py b/run_probe.py
+index 7c6ad7e..17b4266 100644
+--- a/run_probe.py
++++ b/run_probe.py
+@@ -1,4 +1,4 @@
+-"""Run one isolated first-Local-BA contract probe, then admit the full matrix."""
++"""Validate both Top25 schedules on the RTX 3090 using GT-free frozen inputs."""
+ import json,tarfile,time
+ from pathlib import Path
+ from control import HERE,remote,transfer,write,PYTHON
+@@ -6,51 +6,82 @@ from protocol import *
+ from io_utils import sha
+ from manage import upload_input,cleanup_input
+ 
+-def main():
+- assert (HERE/'PRE_GPU_CODE_SEAL.json').exists()
+- assert not (HERE/'GPU_CONTRACT_PROBES_PASS.json').exists()
+- for n,r in json.loads((HERE/'PRE_GPU_CODE_SEAL.json').read_text())['files'].items():assert sha(HERE/n)==r['sha256']
+- upload_input('train_004_01658-01721')
++PROBES=(
++    ('contract001','train_004_01658-01721',TOP25),
++    ('contract002','bonn_crowd',LITE),
++)
++
++def probe(probe_id,sequence,arm):
++ upload_input(sequence)
+  code=f'''import pathlib,json,os,subprocess,sys,tarfile,hashlib,time
+ scratch=pathlib.Path({SCRATCH!r});runtime=scratch/'runtime';sys.path.insert(0,str(runtime))
+ from protocol import configure
+ from io_utils import sha
+ from validate_run import validate
+-run=scratch/'probes'/'contract001';run.mkdir(exist_ok=False);(run/'telemetry').mkdir();(run/'outputs').mkdir()
+-meta=next(s for s in json.loads((runtime/'INPUTS_FROZEN.json').read_text())['sequences'] if s['sequence']=='train_004_01658-01721')
++run=scratch/'probes'/{probe_id!r};run.mkdir(exist_ok=False);(run/'telemetry').mkdir();(run/'outputs').mkdir()
++meta=next(s for s in json.loads((runtime/'INPUTS_FROZEN.json').read_text())['sequences'] if s['sequence']=={sequence!r})
+ import yaml
+ cfg=configure(meta,43,run,pathlib.Path('/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data'))
+ config=run/'config.yaml';config.write_text(yaml.safe_dump(cfg,sort_keys=False))
+ hist=pathlib.Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912')
+-env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',TORCH_HOME=str(hist/'torch_cache'),GAMECAM_METRIC3D_REPO=str(hist/'baselines/droid_w/prior_sources/Metric3D'),GAMECAM_FIT3D_REPO=str(hist/'baselines/droid_w/prior_sources/FiT3D'),GAMECAM_SINGLE_PROCESS_TRACKING='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONHASHSEED='43',PYTHONUNBUFFERED='1',OMP_NUM_THREADS='4',MPLBACKEND='Agg',PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(scratch/'tmp'),B1B_CONTRACT_PROBE='1')
++env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',TORCH_HOME=str(hist/'torch_cache'),GAMECAM_METRIC3D_REPO=str(hist/'baselines/droid_w/prior_sources/Metric3D'),GAMECAM_FIT3D_REPO=str(hist/'baselines/droid_w/prior_sources/FiT3D'),GAMECAM_SINGLE_PROCESS_TRACKING='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONHASHSEED='43',PYTHONUNBUFFERED='1',OMP_NUM_THREADS='4',MPLBACKEND='Agg',PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(scratch/'tmp'),B1C_CONTRACT_PROBE='1')
+ env['PYTHONPATH']='/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/assets/deps'+':'+str(runtime)
+-command=[{PYTHON!r},str(runtime/'launch.py'),'--sequence','train_004_01658-01721','--arm',{CONFLUENCE!r},'--config',str(config),'--telemetry',str(run/'telemetry')]
++command=[{PYTHON!r},str(runtime/'launch.py'),'--sequence',{sequence!r},'--arm',{arm!r},'--config',str(config),'--telemetry',str(run/'telemetry')]
+ with (run/'stdout.log').open('w') as f:p=subprocess.run(command,env=env,cwd=runtime,stdout=f,stderr=subprocess.STDOUT,timeout=600)
+ assert p.returncode==0,(p.returncode,(run/'stdout.log').read_text()[-5000:])
+ ba=json.loads((run/'telemetry/BA_PARITY_CONTRACT.json').read_text());assert ba['status']=='PASS'
+ budget=json.loads((run/'telemetry/BA_BUDGET_CONTRACT.json').read_text());assert budget['status']=='PASS'
+-validation=validate(run,dict(meta,arm={CONFLUENCE!r},seed=43))
++validation=validate(run,dict(meta,arm={arm!r},seed=43))
+ assert validation['BA_calls']==19
+ depth=[json.loads(x) for x in (run/'telemetry/METRIC3D_FLIP_CONTRACT.jsonl').read_text().splitlines()]
+ assert depth and all(x['status']=='PASS' and x['all_rng_restored'] and x['mono_disps_low_max_abs']<=1e-5 for x in depth)
+ compute=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name','--format=csv,noheader'],text=True).strip();assert not compute
+ files={{str(p.relative_to(run)):dict(bytes=p.stat().st_size,sha256=sha(p)) for p in run.rglob('*') if p.is_file()}}
+-target=pathlib.Path({DATA!r})/'deliveries/contract001.tar'
++target=pathlib.Path({DATA!r})/'deliveries'/({probe_id!r}+'.tar')
+ with tarfile.open(target,'w') as archive:
+  for p in sorted(run.rglob('*')):
+   if p.is_file():archive.add(p,arcname=p.relative_to(run).as_posix(),recursive=False)
+-print(json.dumps(dict(status='PASS',tar=str(target),sha256=sha(target),bytes=target.stat().st_size,files=files,BA=ba,budget=budget,validation=validation,depth=depth,GT_read=False,time=time.time())))
++print(json.dumps(dict(status='PASS',probe_id={probe_id!r},sequence={sequence!r},arm={arm!r},tar=str(target),sha256=sha(target),bytes=target.stat().st_size,files=files,BA=ba,budget=budget,validation=validation,depth=depth,GT_read=False,time=time.time())))
+ '''
+  result=json.loads(remote(code,timeout=720))
+- dest=HERE/'probe_receipts/contract001.tar';dest.parent.mkdir(exist_ok=True)
++ dest=HERE/'probe_receipts'/(probe_id+'.tar');dest.parent.mkdir(exist_ok=True)
+  transfer(result['tar'],dest,download=True);assert sha(dest)==result['sha256']
+- folder=HERE/'probe_receipts/contract001';folder.mkdir(exist_ok=False)
++ folder=HERE/'probe_receipts'/probe_id;folder.mkdir(exist_ok=False)
+  with tarfile.open(dest) as archive:
+   assert all(m.isfile() and (folder/m.name).resolve().is_relative_to(folder.resolve()) for m in archive.getmembers())
+   archive.extractall(folder)
+  for n,r in result['files'].items():assert sha(folder/n)==r['sha256'] and (folder/n).stat().st_size==r['bytes']
+- write(HERE/'GPU_CONTRACT_PROBES_PASS.json',result)
+- cleanup_input('train_004_01658-01721')
+- print('ACTUAL_LOCAL_BA_AND_M3D_FLIP_CONTRACT_PASS',flush=True)
++ write(folder/'LOCAL_PROBE_VERIFIED.json',result)
++ cleanup=f'''import hashlib,json,pathlib,shutil
++scratch=pathlib.Path({SCRATCH!r}).resolve();data=pathlib.Path({DATA!r}).resolve()
++for root in (scratch,data):
++ assert json.loads((root/'OWNER.json').read_text())==dict(task={HERE.name!r},policy='KEEP_REMOTE_ONLINE')
++folder=(scratch/'probes'/{probe_id!r}).resolve();assert folder.parent==scratch/'probes'
++archive=(data/'deliveries'/({probe_id!r}+'.tar')).resolve();assert archive.parent==data/'deliveries'
++files={result['files']!r}
++for name,row in files.items():
++ f=(folder/name).resolve();assert f.is_relative_to(folder)
++ assert f.stat().st_size==row['bytes'] and hashlib.sha256(f.read_bytes()).hexdigest()==row['sha256']
++assert hashlib.sha256(archive.read_bytes()).hexdigest()=={result['sha256']!r}
++shutil.rmtree(folder);archive.unlink()
++print(json.dumps(dict(status='PASS',probe_id={probe_id!r},verified_files=len(files))))
++'''
++ result['remote_cleanup']=json.loads(remote(cleanup))
++ cleanup_input(sequence)
++ print('GPU_PROBE_PASS',probe_id,sequence,arm,result['budget']['gamma_depth_effective'],flush=True)
++ return result
++
++def main():
++ seal=json.loads((HERE/'PRE_GPU_CODE_SEAL.json').read_text())
++ assert not (HERE/'GPU_CONTRACT_PROBES_PASS.json').exists()
++ for n,r in seal['files'].items():
++  assert sha(HERE/n)==r['sha256']
++ records=[probe(*spec) for spec in PROBES]
++ assert [row['budget']['gamma_depth_base'] for row in records]==[.01,.001]
++ assert records[0]['budget']['gamma_depth_effective']==.01
++ assert .001<records[1]['budget']['gamma_depth_effective']<=.002
++ write(HERE/'GPU_CONTRACT_PROBES_PASS.json',dict(status='PASS',probes=records,GT_read=False,time=time.time()))
++ write(HERE/'PROBE_REMOTE_CLEANUP.json',dict(status='PASS',probes=[r['remote_cleanup'] for r in records]))
++ print('BOTH_B1C_FINAL_BA_GPU_PROBES_PASSED',flush=True)
+ 
+ if __name__=='__main__':main()
+diff --git a/score_b1c.py b/score_b1c.py
+index bcfd068..1b38bbd 100644
+--- a/score_b1c.py
++++ b/score_b1c.py
+@@ -1,4 +1,4 @@
+-"""CPU scoring after the complete B1b and reference output seal; historical metric functions unchanged."""
++"""CPU scoring after the complete B1c and reference output seal; historical metric functions unchanged."""
+ import ast
+ import hashlib
+ import importlib.util
+@@ -11,13 +11,12 @@ from pathlib import Path, PurePosixPath
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ from control import HERE,write
+-from protocol import ARMS,SEEDS,SEQUENCES,CANARY,LONG,PARENT,RANGE_HISTORY,SAFEP1,BUDGET,CONFLUENCE
++from protocol import ARMS,SEEDS,SEQUENCES,CANARY,LONG,PARENT,HISTORICAL_ARMS
++SCORING_ARMS = (PARENT,*HISTORICAL_ARMS,*ARMS[1:])
+ SUPPORT_GROUPS = {
+     'INTERSECTION_OF_ALL_FOUR_METHODS': ARMS,
+-    'INTERSECTION_OF_ALL_FIVE_METHODS': (PARENT, RANGE_HISTORY, *ARMS[1:]),
+-    'ORTHOGONAL_PARENT_BUDGET_SAFEP1_CONFLUENCE': (PARENT, BUDGET, SAFEP1, CONFLUENCE),
++    'INTERSECTION_OF_ALL_EIGHT_METHODS': SCORING_ARMS,
+ }
+-SCORING_ARMS = (*ARMS, RANGE_HISTORY, SAFEP1)
+ 
+ ROOT=HERE.parent.parent
+ CLEAN=HERE.parent/'CLEAN_LATEST_REALWORLD_E1_20261201'
+@@ -43,9 +42,9 @@ def gate_seal():
+     assert complete['status']=='ALL52_DELIVERED_AND_VERIFIED' and len(complete['runs'])==52
+     assert verified['status']=='PASS' and not verified['mismatches']
+     assert sha(HERE/'PRE_GT_SEAL.json')==complete['seal_sha256']==verified['pre_GT_seal_sha256']
+-    assert len(complete['auxiliary'])==26
+-    assert len({(r['sequence'],r['arm'],r['seed']) for r in complete['runs']+complete['auxiliary']})==78
+-    assert json.loads((HERE/'PRE_GT_SEAL.json').read_text(encoding='utf-8'))['auxiliary_runs']==26
++    assert len(complete['auxiliary'])==52
++    assert len({(r['sequence'],r['arm'],r['seed']) for r in complete['runs']+complete['auxiliary']})==104
++    assert json.loads((HERE/'PRE_GT_SEAL.json').read_text(encoding='utf-8'))['auxiliary_runs']==52
+     for row in json.loads((HERE/'B1_FROZEN_SCORER_REFERENCE.json').read_text(encoding='utf-8'))['files'].values():
+         assert sha(row['path'])==row['sha256']
+     for name in ['FROZEN_SCORER_SHA256.json','ADDITIONAL_FROZEN_SCORER_HASHES.json']:
+@@ -110,9 +109,9 @@ def main():
+         core_functions=['score_part2.metric','evaluate_canary.raw_rpe','gamecam_vo.evaluation.evaluate',
+             'gamecam_vo.evaluation.fit_alignment','VIPER.evaluate','VIPER.fit_alignment','VIPER.rpe',
+             'score_stage2bv4.quaternion_poses'],
+-        adaptations=['52-run primary matrix plus 26 sealed historical references, seed43','new Downtown GT routing using frozen RGB names',
++        adaptations=['52-run primary matrix plus 52 sealed historical comparisons, seed43','new Downtown GT routing using frozen RGB names',
+             'new Downtown GT samples restricted to frozen RGB time interval before unchanged strict one-to-one matcher',
+-            'four primary, five historical-range comparison, and four factorial-method intersections','single-seed pilot with frozen B1a gates',
++            'four-method primary and eight-method historical comparison on common timestamps','single-seed pilot with frozen B1a gates',
+             'lazy NPZ pose-only reads; numeric pose data unchanged',
+             'real aligned RPE at RGB and associated-GT lags 1/15 using unchanged global fit and relative-error function'],
+         metric_function_edits=False,gate_threshold_relaxed=False,
+@@ -227,21 +226,18 @@ def main():
+                         ids,pp=predictions[(seq,arm,seed,stage)]
+                         index={int(t):i for i,t in enumerate(ids)}
+                         rows.append(score(seq,arm,seed,stage,shared,pp[[index[int(t)] for t in shared]],support))
+-        print('SCORED',seq,'seed43; own and three common-support groups',flush=True)
++        print('SCORED',seq,'seed43; own and two common-support groups',flush=True)
+     own=[r for r in rows if r['support']=='OWN_OUTPUT_SUPPORT']
+-    assert len(own)==234 and len(rows)==741
++    assert len(own)==312 and len(rows)==780
+     csvwrite(OUT/'ALL_TRAJECTORY_METRICS.csv',own)
+     csvwrite(OUT/'COMMON_SUPPORT_METRICS.csv',[r for r in rows if r['support']=='INTERSECTION_OF_ALL_FOUR_METHODS'])
+-    csvwrite(OUT/'FIVE_METHOD_COMMON_SUPPORT.csv',[r for r in rows if r['support']=='INTERSECTION_OF_ALL_FIVE_METHODS'])
+-    csvwrite(OUT/'ORTHOGONAL_COMMON_SUPPORT.csv',[r for r in rows if r['support']=='ORTHOGONAL_PARENT_BUDGET_SAFEP1_CONFLUENCE'])
++    csvwrite(OUT/'EIGHT_METHOD_COMMON_SUPPORT.csv',[r for r in rows if r['support']=='INTERSECTION_OF_ALL_EIGHT_METHODS'])
+     csvwrite(OUT/'ALL_SUPPORTS_METRICS.csv',rows)
+     import csv
+-    old_by={}
+-    for folder, methods in [('STAGE_B1_PRIOR_SCALE_20261203',(PARENT,RANGE_HISTORY)),
+-                            ('STAGE2C_STANDARD_ROBUSTNESS_20261202',(SAFEP1,))]:
+-        with (HERE.parent/folder/'scoring/ALL_TRAJECTORY_METRICS.csv').open(encoding='utf-8-sig',newline='') as f:
+-            old_by.update({(r['sequence'],r['method'],r['stage']):r for r in csv.DictReader(f)
+-                           if r['method'] in methods and int(r['seed'])==43 and r['sequence'] in SEQUENCES})
++    history=HERE.parent/'STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203/scoring/ALL_TRAJECTORY_METRICS.csv'
++    with history.open(encoding='utf-8-sig',newline='') as f:
++        old_by={(r['sequence'],r['method'],r['stage']):r for r in csv.DictReader(f)
++                if r['method'] in (PARENT,*HISTORICAL_ARMS) and int(r['seed'])==43}
+     errors=[];diffs=[];checked=0
+     for r in own:
+         key=(r['sequence'],r['method'],r['stage'])
+@@ -254,11 +250,11 @@ def main():
+             except ValueError:continue
+             actual=float(r[field]);delta=abs(actual-value);diffs.append(delta)
+             if not np.isclose(actual,value,atol=1e-12,rtol=1e-10):errors.append(dict(key=key,field=field,old=value,new=actual))
+-    assert checked==117 and not errors,(checked,errors)
++    assert checked==195 and not errors,(checked,errors)
+     write(OUT/'HISTORICAL_METRIC_REPRODUCTION_CHECK.json',dict(status='PASS',rows=checked,numeric_fields=len(diffs),max_abs_difference=max(diffs),mismatches=errors))
+-    write(OUT/'SCORING_COMPLETE.json',dict(status='COMPLETE',runs=52,new_runs=39,reused_runs=13,own_support_trajectories=234,
+-        four_method_support_trajectories=156, five_method_support_trajectories=195, orthogonal_support_trajectories=156, auxiliary_reference_runs=26,ground_truth_files=gtfiles,scoring_after_complete52_seal=True,
++    write(OUT/'SCORING_COMPLETE.json',dict(status='COMPLETE',runs=52,new_runs=39,reused_runs=13,own_support_trajectories=312,
++        four_method_support_trajectories=156, eight_method_support_trajectories=312, auxiliary_reference_runs=52,ground_truth_files=gtfiles,scoring_after_complete52_seal=True,
+         seal_sha256=sha(HERE/'PRE_GT_SEAL.json'),historical_reproduction_rows=checked,time=time.time()))
+-    print('SCORING_ALL52_COMPLETE',len(rows),'rows, historical117 reproduced, maxdiff',max(diffs),flush=True)
++    print('B1C_SCORING_COMPLETE',len(rows),'rows, historical195 reproduced, maxdiff',max(diffs),flush=True)
+ 
+ if __name__=='__main__':main()
+diff --git a/validate_run.py b/validate_run.py
+index ac7f979..05fec19 100644
+--- a/validate_run.py
++++ b/validate_run.py
+@@ -10,12 +10,13 @@ def validate(run,meta):
+  assert seeds[0]['tracking_buffer']==meta['config']['tracking']['buffer'] and seeds[0]['single_process_tracking']
+  base=meta['config']['tracking']['uncertainty_params']['gamma_depth']
+  calls=[x for x in rows(tel/'BA_CALLS.jsonl') if 'call' in x]
+- confluence=meta['arm']==CONFLUENCE
+- assert [x['final_pass'] for x in calls]==[1]*7+[2]*12
++ first_steps,free_steps,anchor_limit=SCHEDULES[meta['arm']]
++ confluence=meta['arm'] in TOP25_ARMS
++ assert len(calls)==19 and [x['final_pass'] for x in calls]==[1]*first_steps+[2]*free_steps
+  for x in calls:
+   anchored=confluence and x['final_pass']==1
+   assert x['phase']=='FINAL_GLOBAL_BA' and x['metric_depth_reg']==anchored
+-  actual=min(base,.005) if anchored else (0. if confluence else base)
++  actual=min(base,anchor_limit) if anchored else (0. if confluence else base)
+   assert x['gamma_depth_effective']==actual and x['gamma_depth_base']==base
+   assert x['gamma_prior_effective']==x['gamma_prior_base'] and x['alpha_prior']==1.
+   assert x['enable_udba'] and not x['enable_update_uncer'] and not x['motion_only']
+@@ -32,10 +33,22 @@ def validate(run,meta):
+  if confluence:
+   stats=rows(tel/'ROUTE2_FILTER_STATS.jsonl')
+   assert [x['event'] for x in stats]==['FINAL_ENTER','FREE_PASS_ENTER','FINAL_EXIT','FINAL_RESTORED']
++  entered=stats[0]
++  assert entered['pass1_steps']==first_steps and entered['pass2_calls']==[free_steps]
++  assert entered['gamma_depth_pass1']==min(base,anchor_limit)
++  raw=entered['pass1_px_cs_raw'];kept=entered['pass1_px_kept'];mode=entered['filter_mode']
++  assert 0<=kept<=raw and mode in ('top25','top50','cs_raw_fallback')
++  if mode=='top25':
++   assert kept==entered['pass1_px_top25']>=256 and entered['pass1_px_top50'] is None
++  elif mode=='top50':
++   assert entered['pass1_px_top25']<256 and kept==entered['pass1_px_top50']>=64
++  else:
++   assert entered['pass1_px_top25']<256 and entered['pass1_px_top50']<64 and kept==raw
+   restored=stats[-1]
+   assert restored['prior_values_restored']
+   gauge,=[x for x in rows(tel/'BA_CALLS.jsonl') if x.get('event')=='GAUGE_RESTORE']
+-  assert .05<=gauge['s_restore']<=20. and 'pass1_px_kept' in gauge
++  assert .05<=gauge['s_restore']<=20. and gauge['pass1_px_kept']==kept
++  assert gauge['gauge_anchor_mask']=='FILTERED_PASS1_MASK' and gauge['gauge_valid_pixels']<=kept
+   assert gauge['wall_time']<restored['wall_time']<min(x['wall_time'] for x in rows(tel/'STORAGE_RECEIPT.jsonl'))
+  else:
+   restored,=rows(tel/'PARENT_FINAL_AUDIT.jsonl')
+@@ -51,14 +64,16 @@ def validate(run,meta):
+   assert x['gamma_depth']==base and x['gamma_prior']==params['gamma_prior'] and x['gamma_data']==params['gamma_data']
+   assert not x['geometry_enable'] and x['original_U_and_geometric_weights_forwarded']
+   assert 0<=x['min_strength_valid']<=x['max_strength_valid']<=1
+-  expected=min(max(.8/max(x['mean_strength_valid'],1e-4),1.),4.) if meta['arm'] in BUDGET_ARMS else 1.
+-  assert x['gamma_depth_base']==base and x['k_budget']==expected and x['gamma_depth_effective']==base*expected
++  raw_mult=min(max(.60/max(x['mean_strength_valid'],1e-4),1.),2.)
++  expected=min(base*raw_mult,max(base,.010))
++  assert x['gamma_depth_base']==base and x['k_budget']==expected/base and x['gamma_depth_effective']==expected
+  passes=rows(tel/'ONLINE_PASSTHROUGH.jsonl')
+  assert set(INIT_PHASES)|{'FINAL_GLOBAL_BA','TRAJECTORY_FILLER'}<={x['phase'] for x in passes}
+  assert all(x['dispatch']=='FROZEN_NATIVE' for x in passes)
+  assert sum(x['phase']=='FINAL_GLOBAL_BA' for x in passes)==19
+  assert (tel/'PRIOR_STRENGTHS.npz').is_file()
+- assert all(x['flip_rng_restored'] and x['native_depth_returned_unchanged'] and x['range_z0']>=3. for x in d)
++ assert all(x['flip_rng_restored'] and x['native_depth_returned_unchanged'] and x['range_z0']>=3.
++            and x['range_factor_floor']==.12 and 0<=x['norm98']<=1 for x in d)
+  events=rows(tel/'CAUSAL_EVENTS.jsonl');assert events and receipt['emitted_poses']>0
+  for path in [tel/'causal_emissions.npz',tel/'causal_updates.npz',tel/'pre_final_ba_state.npz',scene/'video.npz',scene/'traj/est_poses_full.txt']:
+   assert path.is_file() and path.stat().st_size>0,path
+@@ -66,5 +81,5 @@ def validate(run,meta):
+  return dict(phases=sorted(phases|{'FINAL_GLOBAL_BA'}),BA_calls=19,
+   online_first_releases=receipt['emitted_poses'],final_keyframes=events[-1]['keyframes'],
+   expected_full_trajectory_rows=meta['frames'],input_frames=len(k),depth_predictions=len(d),
+-  no_GT_files=True,trajectory_content_validation='Deferred until all52 B1a output seal',
++  no_GT_files=True,trajectory_content_validation='Deferred until all B1c outputs and references are sealed',
+   online_filter_calls=len(online),online_solver_hooks_installed=True,prior_restoration=restored)

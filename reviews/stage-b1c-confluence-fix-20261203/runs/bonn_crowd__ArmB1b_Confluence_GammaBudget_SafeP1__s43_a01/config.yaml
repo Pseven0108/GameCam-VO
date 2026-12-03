@@ -1,0 +1,150 @@
+verbose: true
+gui: false
+stride: 1
+max_frames: -1
+setup_seed: 43
+fast_mode: true
+device: cuda:0
+save_gt_poses: false
+droidvis: false
+debug: false
+traj_filler:
+  use_dino_features: false
+mapping:
+  enable: false
+  online_plotting: false
+  full_resolution: false
+  final_refine_iters: 20000
+  eval_before_final_ba: false
+  deform_gaussians: true
+  pcd_downsample: 32
+  pcd_downsample_init: 16
+  adaptive_pointsize: true
+  point_size: 0.05
+  Training:
+    ssim_loss: true
+    alpha: 0.5
+    init_itr_num: 500
+    init_gaussian_update: 100
+    init_gaussian_reset: 500
+    init_gaussian_th: 0.005
+    init_gaussian_extent: 30
+    mapping_itr_num: 50
+    gaussian_update_every: 1500
+    gaussian_update_offset: 500
+    gaussian_th: 0.7
+    gaussian_extent: 1.0
+    gaussian_reset: 20001
+    size_threshold: 20
+    window_size: 10
+    edge_threshold: 4
+    rgb_boundary_threshold: 0.01
+    spherical_harmonics: false
+    lr:
+      cam_rot_delta: 0.003
+      cam_trans_delta: 0.001
+  opt_params:
+    position_lr_init: 0.00016
+    position_lr_final: 1.6e-06
+    position_lr_delay_mult: 0.01
+    position_lr_max_steps: 30000
+    feature_lr: 0.0025
+    opacity_lr: 0.05
+    scaling_lr: 0.001
+    rotation_lr: 0.001
+    percent_dense: 0.01
+    lambda_dssim: 0.2
+    densify_grad_threshold: 0.0002
+  model_params:
+    sh_degree: 0
+  pipeline_params:
+    convert_SHs_python: false
+    compute_cov3D_python: false
+  uncertainty_params:
+    activate: true
+    vis_uncertainty_online: false
+    mapping_loss_type: normalized_l1
+    train_frac_fix: 0.3
+    ssim_window_size: 7
+    ssim_median_filter_size: 5
+    reg_stride: 2
+    opacity_th_for_uncer_loss: 0.9
+    uncer_depth_mult: 0.2
+tracking:
+  pretrained: /root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data/droid.pth
+  buffer: 560
+  beta: 0.75
+  warmup: 12
+  max_age: 50
+  mono_thres: 0.1
+  motion_filter:
+    thresh: 3.0
+  multiview_filter:
+    thresh: 0.01
+    visible_num: 2
+  frontend:
+    enable_loop: false
+    enable_online_ba: false
+    keyframe_thresh: 3.0
+    thresh: 16.0
+    window: 25
+    radius: 2
+    nms: 1
+    max_factors: 75
+    enable_opt_dyn_mask: true
+  backend:
+    final_ba: true
+    ba_freq: 20
+    thresh: 25.0
+    radius: 1
+    nms: 5
+    loop_window: 25
+    loop_thresh: 25.0
+    loop_radius: 1
+    loop_nms: 10
+    metric_depth_reg: true
+    normalize: false
+  uncertainty_params:
+    feature_dim: 384
+    activate: true
+    visualize: false
+    gamma_data: 0.1
+    gamma_prior: 0.05
+    gamma_depth: 0.001
+    lr: 0.1
+    weight_decay: 0.002
+    gba_lr: 0.1
+    gba_weight_decay: 0.002
+    enable_affine_transform: true
+    enable_bidirectional_uncer: false
+  force_keyframe_every_n_frames: 9
+  nb_ref_frame_metric_depth_filtering: 6
+cam:
+  H: 480
+  W: 640
+  fx: 542.822841
+  fy: 542.57687
+  cx: 315.59352
+  cy: 237.756098
+  png_depth_scale: 5000
+  H_edge: 0
+  W_edge: 0
+  H_out: 384
+  W_out: 512
+  distortion:
+  - 0.039903
+  - -0.099343
+  - -0.00073
+  - -0.000144
+  - 0.0
+mono_prior:
+  depth: metric3d_vit_large
+  save_depth: false
+  feature_extractor: dinov2_reg_small_fine
+  save_feature: false
+data:
+  output: /root/STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203_scratch/runs/bonn_crowd__ArmB1b_Confluence_GammaBudget_SafeP1__s43_a01/outputs
+  input_folder: /root/STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203_scratch/inputs/bonn_crowd
+  root_folder: ./datasets/Bonn
+dataset: bonn_dynamic
+scene: bonn_crowd

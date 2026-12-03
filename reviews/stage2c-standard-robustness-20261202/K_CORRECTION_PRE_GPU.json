@@ -1,0 +1,41 @@
+{
+  "time": 1796145731.0528872,
+  "original_manifest_sha256": "63e9a1e4cd61ae953a236529268823e7b52f00e208ed5669d077625849a1afbc",
+  "corrected_manifest_sha256": "a65defafddb32e70ff5d280f02ce9860c0b1ae86cf343a852a8b41a720fe2731",
+  "changes": [
+    {
+      "sequence": "train_004_01658-01721",
+      "Stage1_K": [
+        386.01123046875,
+        386.0112609863281,
+        319.5,
+        179.5
+      ],
+      "native_K": [
+        386.01123046875,
+        386.01123046875,
+        319.5,
+        179.5
+      ],
+      "reason": "Stage1 cached NumPy scaling versus native torch float32 scaling; native BaseDataset is authoritative"
+    },
+    {
+      "sequence": "train_034_00956-01019",
+      "Stage1_K": [
+        386.01123046875,
+        386.0112609863281,
+        319.5,
+        179.5
+      ],
+      "native_K": [
+        386.01123046875,
+        386.01123046875,
+        319.5,
+        179.5
+      ],
+      "reason": "Stage1 cached NumPy scaling versus native torch float32 scaling; native BaseDataset is authoritative"
+    }
+  ],
+  "GT_pose_read": false,
+  "SLAM_started": false
+}

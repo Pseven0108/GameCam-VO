@@ -1,0 +1,103 @@
+"""One serialized attempt, resource guard, protocol validation, artifact sealing."""
+import argparse
+import copy
+import hashlib
+import json
+import os
+import shutil
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+import numpy as np
+import yaml
+
+HERE=Path(__file__).resolve().parent
+DATA=Path('/root/rivermind-data/STAGE2C_STANDARD_ROBUSTNESS_20261202')
+HIST=Path('/root/rivermind-data/REALWORLD_7SEQ_SERVER_20261201T122912')
+SCRATCH=Path('/root/STAGE2C_STANDARD_ROBUSTNESS_20261202_scratch')
+PYTHON='/opt/gamecam-viper-fullseq-3090-20261120-061408/envs/wild/bin/python'
+BASE=Path('/root/rivermind-data/VIPER_FULLSEQ_FRESH_OFFICIAL_DUAL_3090_20261120_061408/data')
+
+
+def sha(path):
+    h=hashlib.sha256()
+    with Path(path).open('rb') as f:
+        for b in iter(lambda:f.read(8*1024*1024),b''):h.update(b)
+    return h.hexdigest()
+
+
+def sample():
+    parts=subprocess.check_output(['nvidia-smi','--query-gpu=memory.used,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True,timeout=10).strip().split(',')
+    return dict(used_mib=int(parts[0]),free_mib=int(parts[1]),util_percent=int(parts[2]),root_free=shutil.disk_usage(SCRATCH).free,data_free=shutil.disk_usage(DATA).free)
+
+
+def rows(path):return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+
+
+from validate_run import validate
+from protocol import configure, seed_env, run_name, DATA_MIN_FREE, ROOT_MIN_FREE
+
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--sequence',required=True)
+    p.add_argument('--arm',choices=['M3D_FocalFix','R2v4_M3D_SafeP1_Free12Gauge'],required=True);p.add_argument('--seed',type=int,choices=[43,44,45],required=True);p.add_argument('--attempt',default='a01');a=p.parse_args()
+    assert sys.executable==PYTHON,(sys.executable,PYTHON)
+    meta=next(s for s in json.loads((HERE/'INPUTS_FROZEN.json').read_text())['sequences'] if s['sequence']==a.sequence)
+    meta=copy.deepcopy(meta);meta['arm']=a.arm;meta['seed']=a.seed
+    name=run_name(a.sequence,a.arm,a.seed,a.attempt);run=SCRATCH/'runs'/name;run.mkdir(parents=True,exist_ok=False)
+    (run/'telemetry').mkdir();(run/'outputs').mkdir()
+    cfg=configure(meta,a.seed,run,BASE)
+    assert cfg['tracking']['frontend']['enable_opt_dyn_mask'] is True
+    assert cfg['tracking']['uncertainty_params']['activate'] is True
+    assert cfg['tracking']['backend']['metric_depth_reg'] is True
+    assert cfg['tracking']['backend']['final_ba'] is True
+    assert cfg['tracking']['frontend']['enable_online_ba'] is False
+    assert cfg['mapping']['full_resolution'] is False
+    assert cfg['traj_filler']['use_dino_features'] is False
+    config=run/'config.yaml';config.write_text(yaml.safe_dump(cfg,sort_keys=False))
+    env=os.environ.copy();env.update(CUDA_VISIBLE_DEVICES='0',TORCH_HOME=str(HIST/'torch_cache'),GAMECAM_METRIC3D_REPO=str(HIST/'baselines/droid_w/prior_sources/Metric3D'),GAMECAM_FIT3D_REPO=str(HIST/'baselines/droid_w/prior_sources/FiT3D'),GAMECAM_SINGLE_PROCESS_TRACKING='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONHASHSEED=str(a.seed),PYTHONUNBUFFERED='1',OMP_NUM_THREADS='4',MPLBACKEND='Agg',PYTHONDONTWRITEBYTECODE='1',TMPDIR=str(SCRATCH/'tmp'))
+    env['PYTHONPATH']='/root/STAGE2A_BA_PRIOR_CANARY_20261202_scratch/assets/deps'+':'+str(HERE)
+    command=[PYTHON,str(HERE/'launch.py'),'--sequence',a.sequence,'--arm',a.arm,'--config',str(config),'--telemetry',str(run/'telemetry')]
+    record=dict(name=name,sequence=a.sequence,arm=a.arm,seed=a.seed,status='PREFLIGHT',config_sha256=sha(config),PYTHONHASHSEED=env['PYTHONHASHSEED'],tracking_buffer=cfg['tracking']['buffer'],runtime_sha256={p.name:sha(p) for p in HERE.glob('*.py')},command=command,start=time.time(),GT_pose_read=False)
+    record['GPU_identity']=subprocess.check_output(['nvidia-smi','--query-gpu=name,uuid,memory.total','--format=csv,noheader'],text=True).strip()
+    def receipt(): (run/'attempt.json').write_text(json.dumps(record,indent=2,allow_nan=False))
+    receipt();other=subprocess.check_output(['nvidia-smi','--query-compute-apps=pid,process_name,used_memory','--format=csv,noheader'],text=True).strip()
+    assert not other,other
+    before=sample()
+    if not (before['root_free']>2.7*1024**3 and before['data_free']>DATA_MIN_FREE):
+        record.update(status='PREFLIGHT_FAILED',resources_before=before);receipt()
+        raise RuntimeError('Disk admission failed '+str(before))
+    record.update(status='RUNNING',resources_before=before);receipt()
+    peak=0;minroot=before['root_free'];started=time.monotonic()
+    with (run/'stdout.log').open('w',buffering=1) as log,(run/'resources.jsonl').open('w',buffering=1) as res:
+        proc=subprocess.Popen(command,env=env,cwd=HIST/'source',stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+        record['pid']=proc.pid;receipt()
+        try:
+            while proc.poll() is None:
+                s=sample();s['elapsed_s']=time.monotonic()-started;res.write(json.dumps(s)+'\n')
+                peak=max(peak,s['used_mib']);minroot=min(minroot,s['root_free'])
+                if s['root_free']<ROOT_MIN_FREE or s['data_free']<DATA_MIN_FREE:raise RuntimeError('Disk safety floor reached')
+                time.sleep(2)
+            code=proc.wait()
+        except BaseException as exc:
+            record['monitor_error']=repr(exc)
+            if proc.poll() is None:os.killpg(proc.pid,signal.SIGTERM)
+            try:proc.wait(timeout=30)
+            except subprocess.TimeoutExpired:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
+            code=proc.returncode or 1
+    record.update(exit_code=code,elapsed_seconds=time.monotonic()-started,peak_gpu_used_mib=peak,min_root_free_bytes=minroot,resources_after=sample(),end=time.time(),status='FAILED' if code else 'VALIDATING')
+    receipt()
+    if code==0:
+        try:record['validation']=validate(run,meta);record['status']='COMPLETE'
+        except Exception as exc:record['validation_error']=repr(exc);record['status']='ARTIFACT_VALIDATION_FAILED';code=1
+    receipt()
+    sealed={str(p.relative_to(run)):dict(bytes=p.stat().st_size,sha256=sha(p)) for p in run.rglob('*') if p.is_file()}
+    (run/'SEALED_SHA256.json').write_text(json.dumps(sealed,indent=2))
+    (DATA/f'{name}.status.json').write_text(json.dumps(record,indent=2))
+    print(json.dumps(record,indent=2),flush=True)
+    return code
+
+
+if __name__=='__main__':raise SystemExit(main())

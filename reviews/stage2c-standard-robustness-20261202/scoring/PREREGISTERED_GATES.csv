@@ -1,0 +1,23 @@
+﻿support,gate,passed,total,status,threshold,failed_items
+OWN_OUTPUT_SUPPORT,Real_complete_finite_100pct_prediction_coverage,72,72,PASS,"72/72 complete, finite and every frozen RGB index predicted",
+OWN_OUTPUT_SUPPORT,Real_hardware_and_native_call_audit,72,72,PASS,"frozen binaries, seeds/configs, 19 native Final calls, restoration; approved historical reuse",
+OWN_OUTPUT_SUPPORT,Real_SE3_three_seed_mean_nonregression,9,12,FAIL,12/12 candidate mean <= same-seed parent mean,walking_halfsphere|downtown2|downtown7
+OWN_OUTPUT_SUPPORT,Real_SE3_single_pair_max_5pct_regression,27,36,FAIL,36/36 candidate <= 1.05 parent,walking_halfsphere/s43|walking_halfsphere/s44|walking_halfsphere/s45|downtown2/s43|downtown2/s44|downtown2/s45|downtown7/s43|downtown7/s44|downtown7/s45
+OWN_OUTPUT_SUPPORT,Canary_real_SE3_mean_absolute_caps,4,4,PASS,"{""bonn_crowd"": 0.024, ""walking_xyz"": 0.024, ""downtown1"": 0.45, ""downtown3"": 0.32}",
+OWN_OUTPUT_SUPPORT,Canary_real_SE3_worst_seed_absolute_caps,4,4,PASS,"{""bonn_crowd"": 0.024, ""walking_xyz"": 0.024, ""downtown1"": 0.45, ""downtown3"": 0.32}",
+OWN_OUTPUT_SUPPORT,Real_Sim3_three_seed_mean_max_5pct_regression,12,12,PASS,12/12 candidate mean <= 1.05 parent mean,
+OWN_OUTPUT_SUPPORT,Real_Sim3_single_pair_max_10pct_regression,36,36,PASS,36/36 candidate <= 1.10 parent,
+OWN_OUTPUT_SUPPORT,VIPER_Night_Snow_internal_final_pre_anchor,6,6,PASS,"6/6 within [0.85,1.15]",
+OWN_OUTPUT_SUPPORT,VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression,3,3,PASS,3/3 mean <=1.05 parent,
+OWN_OUTPUT_SUPPORT,VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression,9,9,PASS,9/9 pairs <=1.05 parent,
+PAIRWISE_INTERSECTION,Real_complete_finite_100pct_prediction_coverage,72,72,PASS,"72/72 complete, finite and every frozen RGB index predicted",
+PAIRWISE_INTERSECTION,Real_hardware_and_native_call_audit,72,72,PASS,"frozen binaries, seeds/configs, 19 native Final calls, restoration; approved historical reuse",
+PAIRWISE_INTERSECTION,Real_SE3_three_seed_mean_nonregression,9,12,FAIL,12/12 candidate mean <= same-seed parent mean,walking_halfsphere|downtown2|downtown7
+PAIRWISE_INTERSECTION,Real_SE3_single_pair_max_5pct_regression,27,36,FAIL,36/36 candidate <= 1.05 parent,walking_halfsphere/s43|walking_halfsphere/s44|walking_halfsphere/s45|downtown2/s43|downtown2/s44|downtown2/s45|downtown7/s43|downtown7/s44|downtown7/s45
+PAIRWISE_INTERSECTION,Canary_real_SE3_mean_absolute_caps,4,4,PASS,"{""bonn_crowd"": 0.024, ""walking_xyz"": 0.024, ""downtown1"": 0.45, ""downtown3"": 0.32}",
+PAIRWISE_INTERSECTION,Canary_real_SE3_worst_seed_absolute_caps,4,4,PASS,"{""bonn_crowd"": 0.024, ""walking_xyz"": 0.024, ""downtown1"": 0.45, ""downtown3"": 0.32}",
+PAIRWISE_INTERSECTION,Real_Sim3_three_seed_mean_max_5pct_regression,12,12,PASS,12/12 candidate mean <= 1.05 parent mean,
+PAIRWISE_INTERSECTION,Real_Sim3_single_pair_max_10pct_regression,36,36,PASS,36/36 candidate <= 1.10 parent,
+PAIRWISE_INTERSECTION,VIPER_Night_Snow_internal_final_pre_anchor,6,6,PASS,"6/6 within [0.85,1.15]",
+PAIRWISE_INTERSECTION,VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression,3,3,PASS,3/3 mean <=1.05 parent,
+PAIRWISE_INTERSECTION,VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression,9,9,PASS,9/9 pairs <=1.05 parent,

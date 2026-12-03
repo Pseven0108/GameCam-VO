@@ -1,0 +1,22 @@
+{
+  "status": "LOCKED_BEFORE_FIRST_NEW_DOWNTOWN_METRIC",
+  "sequences": [
+    "downtown2",
+    "downtown4",
+    "downtown5",
+    "downtown6",
+    "downtown7"
+  ],
+  "rule": "Restrict raw GT timestamps to [first_frozen_RGB_time,last_frozen_RGB_time], inclusive, then use original strict GT-to-RGB one-to-one matcher at 0.1s",
+  "reason": "Official GT logs extend beyond frozen RGB time support; outside endpoint samples caused many-to-one rejection",
+  "metric_formulas_changed": false,
+  "timestamp_tolerance_changed": false,
+  "interpolation": false,
+  "time_offset_fitted": false,
+  "scale_fitted_for_prediction_correction": false,
+  "gate_thresholds_changed": false,
+  "method_or_seed_dependent_support": false,
+  "new_Downtown_metrics_seen_before_rule": false,
+  "seal_sha256": "9745389b6abba16ef632d22a828b7b8bf63e859b8e814dcb546b20de1bca60a6",
+  "time": 1796254153.7937965
+}

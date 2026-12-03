@@ -1,0 +1,235 @@
+{
+  "status": "FROZEN_PRE_GPU",
+  "stage": "Stage2C_Standard_Robustness",
+  "seeds": [
+    43,
+    44,
+    45
+  ],
+  "arms": [
+    "M3D_FocalFix",
+    "R2v4_M3D_SafeP1_Free12Gauge"
+  ],
+  "scientific_parent": "M3D_FocalFix",
+  "candidate": "R2v4_M3D_SafeP1_Free12Gauge",
+  "sequences": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019",
+    "bonn_balloon",
+    "sitting_static",
+    "walking_halfsphere",
+    "downtown2",
+    "downtown4",
+    "downtown5",
+    "downtown6",
+    "downtown7"
+  ],
+  "canary": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019"
+  ],
+  "out_of_sample_real": [
+    "bonn_balloon",
+    "sitting_static",
+    "walking_halfsphere",
+    "downtown2",
+    "downtown4",
+    "downtown5",
+    "downtown6",
+    "downtown7"
+  ],
+  "total_runs": 96,
+  "matched_pairs": 48,
+  "reused_runs": 16,
+  "new_runs": 80,
+  "retired_arms_not_run": [
+    "DA3_Direct",
+    "R2v4_M3D_WarmP1_DualFreeGauge"
+  ],
+  "frozen_algorithm": {
+    "pass1_steps": 7,
+    "pass2_calls": [
+      12
+    ],
+    "pass1_gamma_max": 0.005,
+    "pass2_gamma": 0.0,
+    "pass1_metric_depth_reg": true,
+    "pass2_metric_depth_reg": false,
+    "agree_log_thresh": 1.25,
+    "gauge_clamp": [
+      0.05,
+      20.0
+    ]
+  },
+  "configuration": {
+    "buffer_long900": [
+      "downtown2",
+      "downtown4",
+      "downtown5",
+      "downtown6",
+      "downtown7"
+    ],
+    "buffer_other_real": 560,
+    "buffer_viper": 96,
+    "gamma_downtown_and_viper": 0.01,
+    "gamma_TUM_Bonn": 0.001,
+    "setup_seed_parameterized": true,
+    "PYTHONHASHSEED_parameterized": true,
+    "GAMECAM_SINGLE_PROCESS_TRACKING": "1"
+  },
+  "supports": [
+    "OWN_OUTPUT_SUPPORT",
+    "PAIRWISE_INTERSECTION"
+  ],
+  "stages": [
+    "online_keyframes",
+    "final_keyframes",
+    "final_full"
+  ],
+  "retain_all_RPE": true,
+  "statistics": [
+    "mean",
+    "std",
+    "median",
+    "worst",
+    "min",
+    "max",
+    "paired_change",
+    "win_rate"
+  ],
+  "layers": {
+    "A_Canary": {
+      "sequences": [
+        "downtown1",
+        "downtown3",
+        "bonn_crowd",
+        "walking_xyz",
+        "train_004_01658-01721",
+        "train_010_00245-00308",
+        "train_031_00042-00105",
+        "train_034_00956-01019"
+      ],
+      "pairs": 24
+    },
+    "B_OOD_Real": {
+      "sequences": [
+        "bonn_balloon",
+        "sitting_static",
+        "walking_halfsphere",
+        "downtown2",
+        "downtown4",
+        "downtown5",
+        "downtown6",
+        "downtown7"
+      ],
+      "pairs": 24
+    },
+    "C_All": {
+      "sequences": [
+        "downtown1",
+        "downtown3",
+        "bonn_crowd",
+        "walking_xyz",
+        "train_004_01658-01721",
+        "train_010_00245-00308",
+        "train_031_00042-00105",
+        "train_034_00956-01019",
+        "bonn_balloon",
+        "sitting_static",
+        "walking_halfsphere",
+        "downtown2",
+        "downtown4",
+        "downtown5",
+        "downtown6",
+        "downtown7"
+      ],
+      "pairs": 48
+    }
+  },
+  "units": {
+    "real": "m",
+    "viper": "game units",
+    "cross_unit_mean_prohibited": true
+  },
+  "gate_support": "PAIRWISE_INTERSECTION",
+  "gate_stage": "final_full",
+  "gates": {
+    "real": {
+      "pairs": 36,
+      "complete": true,
+      "frame_coverage": 1.0,
+      "hardware_and_dispatch_audit": true,
+      "SE3_mean_parent_ratio_max": 1.0,
+      "SE3_pair_parent_ratio_max": 1.05,
+      "absolute_caps_mean_and_worst": {
+        "bonn_crowd": 0.024,
+        "walking_xyz": 0.024,
+        "downtown1": 0.45,
+        "downtown3": 0.32
+      },
+      "Sim3_mean_parent_ratio_max": 1.05,
+      "Sim3_pair_parent_ratio_max": 1.1
+    },
+    "viper": {
+      "anchor_sequences": [
+        "train_010_00245-00308",
+        "train_034_00956-01019"
+      ],
+      "anchor_runs": 6,
+      "final_pre_disp_ratio_range": [
+        0.85,
+        1.15
+      ],
+      "SE3_mean_and_pair_parent_ratio_max": 1.05,
+      "SE3_nonregression_sequences": [
+        "train_004_01658-01721",
+        "train_031_00042-00105",
+        "train_034_00956-01019"
+      ],
+      "night_separate_fields": [
+        "SE3",
+        "Sim3",
+        "alignment_scale",
+        "raw_path_ratio"
+      ],
+      "night_geometry_unresolved": true
+    }
+  },
+  "GT_files": {
+    "downtown1": "traj_gt_fastlivo.txt",
+    "downtown2": "traj_gt_fastlivo.txt",
+    "downtown3": "traj_gt.txt",
+    "downtown4": "traj_gt.txt",
+    "downtown5": "traj_gt.txt",
+    "downtown6": "traj_gt.txt",
+    "downtown7": "traj_gt.txt"
+  },
+  "disk_policy": {
+    "local_start_min_free_bytes": 42949672960,
+    "root_runtime_floor_bytes": 2147483648,
+    "data_runtime_floor_bytes": 2147483648,
+    "all_input_packages_frozen_remote_before_GPU": true,
+    "one_run_then_deliver_hash_verify_then_remove_entire_owned_remote_run": true
+  },
+  "power_policy": "KEEP_REMOTE_ONLINE",
+  "GT_pose_read": false,
+  "scoring_source_read": false,
+  "no_GT_or_scorer_source_before_all96_seal": true,
+  "core_manifest_sha256": "adc8f500cc18cf8a25bde3dfcc6b3afd5cf1c3602c5811d8dfb797349264f7fa",
+  "task_spec_sha256": "00cabda7fdcf3ba3c5a05c954eb6a0dd3d2566ac3784f3d577afe4a9e90a3158",
+  "code_seal_required_before_GPU": true,
+  "new_stage_beyond_C_authorized": false,
+  "time": 1796211026.7257116
+}

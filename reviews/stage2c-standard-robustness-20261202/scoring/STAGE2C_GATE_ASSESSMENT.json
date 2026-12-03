@@ -1,0 +1,314 @@
+{
+  "status": "FAIL",
+  "stage": "Stage2C",
+  "primary_stage": "final_full",
+  "primary_support": "PAIRWISE_INTERSECTION",
+  "gates": [
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "72/72 complete, finite and every frozen RGB index predicted",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_hardware_and_native_call_audit",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "frozen binaries, seeds/configs, 19 native Final calls, restoration; approved historical reuse",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 9,
+      "total": 12,
+      "status": "FAIL",
+      "threshold": "12/12 candidate mean <= same-seed parent mean",
+      "failed_items": "walking_halfsphere|downtown2|downtown7"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 27,
+      "total": 36,
+      "status": "FAIL",
+      "threshold": "36/36 candidate <= 1.05 parent",
+      "failed_items": "walking_halfsphere/s43|walking_halfsphere/s44|walking_halfsphere/s45|downtown2/s43|downtown2/s44|downtown2/s45|downtown7/s43|downtown7/s44|downtown7/s45"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 12,
+      "total": 12,
+      "status": "PASS",
+      "threshold": "12/12 candidate mean <= 1.05 parent mean",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "threshold": "36/36 candidate <= 1.10 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 6,
+      "total": 6,
+      "status": "PASS",
+      "threshold": "6/6 within [0.85,1.15]",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "threshold": "3/3 mean <=1.05 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "threshold": "9/9 pairs <=1.05 parent",
+      "failed_items": ""
+    }
+  ],
+  "all_support_gates": [
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "72/72 complete, finite and every frozen RGB index predicted",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_hardware_and_native_call_audit",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "frozen binaries, seeds/configs, 19 native Final calls, restoration; approved historical reuse",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 9,
+      "total": 12,
+      "status": "FAIL",
+      "threshold": "12/12 candidate mean <= same-seed parent mean",
+      "failed_items": "walking_halfsphere|downtown2|downtown7"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 27,
+      "total": 36,
+      "status": "FAIL",
+      "threshold": "36/36 candidate <= 1.05 parent",
+      "failed_items": "walking_halfsphere/s43|walking_halfsphere/s44|walking_halfsphere/s45|downtown2/s43|downtown2/s44|downtown2/s45|downtown7/s43|downtown7/s44|downtown7/s45"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 12,
+      "total": 12,
+      "status": "PASS",
+      "threshold": "12/12 candidate mean <= 1.05 parent mean",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "threshold": "36/36 candidate <= 1.10 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 6,
+      "total": 6,
+      "status": "PASS",
+      "threshold": "6/6 within [0.85,1.15]",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "threshold": "3/3 mean <=1.05 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "threshold": "9/9 pairs <=1.05 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "72/72 complete, finite and every frozen RGB index predicted",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_hardware_and_native_call_audit",
+      "passed": 72,
+      "total": 72,
+      "status": "PASS",
+      "threshold": "frozen binaries, seeds/configs, 19 native Final calls, restoration; approved historical reuse",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 9,
+      "total": 12,
+      "status": "FAIL",
+      "threshold": "12/12 candidate mean <= same-seed parent mean",
+      "failed_items": "walking_halfsphere|downtown2|downtown7"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 27,
+      "total": 36,
+      "status": "FAIL",
+      "threshold": "36/36 candidate <= 1.05 parent",
+      "failed_items": "walking_halfsphere/s43|walking_halfsphere/s44|walking_halfsphere/s45|downtown2/s43|downtown2/s44|downtown2/s45|downtown7/s43|downtown7/s44|downtown7/s45"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "threshold": "{\"bonn_crowd\": 0.024, \"walking_xyz\": 0.024, \"downtown1\": 0.45, \"downtown3\": 0.32}",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 12,
+      "total": 12,
+      "status": "PASS",
+      "threshold": "12/12 candidate mean <= 1.05 parent mean",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "threshold": "36/36 candidate <= 1.10 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 6,
+      "total": 6,
+      "status": "PASS",
+      "threshold": "6/6 within [0.85,1.15]",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "threshold": "3/3 mean <=1.05 parent",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "threshold": "9/9 pairs <=1.05 parent",
+      "failed_items": ""
+    }
+  ],
+  "passed_gate_families": 9,
+  "gate_families": 11,
+  "night_geometry_unresolved": true,
+  "new_stage_started": false,
+  "thresholds_from_sealed_preregistration": true,
+  "numeric_thresholds_relaxed": false,
+  "time": 1796254772.1350086
+}

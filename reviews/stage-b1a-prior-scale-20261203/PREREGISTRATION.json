@@ -1,0 +1,85 @@
+{
+  "task": "STAGE_B1_PRIOR_SCALE_20261203",
+  "substage": "B1a",
+  "sequences": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "walking_halfsphere",
+    "downtown2",
+    "downtown6",
+    "downtown7",
+    "sitting_static",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019"
+  ],
+  "new_arms": [
+    "Arm1_UniformAtten",
+    "Arm2_A5_Online",
+    "Arm3_A5_Range_Online"
+  ],
+  "parent": "M3D_FocalFix",
+  "seeds": [
+    43
+  ],
+  "new_runs": 39,
+  "reused_runs": 13,
+  "online_phases": [
+    "INITIALIZATION_FIRST_STAGE",
+    "INITIALIZATION_SECOND_STAGE",
+    "FRONTEND_MAIN_LOOP_LOCAL_BA"
+  ],
+  "final": "NATIVE_FREE_7_PLUS_12",
+  "filler": "NATIVE",
+  "geometry_enable": false,
+  "uniform_strength": 0.36,
+  "range_z0": 3.0,
+  "range_factor_floor": 0.05,
+  "range_floor_applies_to": "range factor only",
+  "native_invalid_weight": 0.0,
+  "A5": "verbatim TASK011B ValidityAwareMax; SymmetricRelative rank; native-confidence fallback",
+  "actual_mean_control_limitation": "0.36 matches historical aggregate, not per-frame or per-sequence A5 mean; spatial causality not fully isolated",
+  "CUDA_recompile": false,
+  "U_W_changed": false,
+  "GT_read_before_all_output_seal": false,
+  "gates": {
+    "target_sequences": [
+      "downtown6",
+      "downtown7",
+      "downtown2",
+      "walking_halfsphere"
+    ],
+    "target_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "target_scale": "abs(log(alignment_scale_arm)) <= 0.90 * abs(log(alignment_scale_parent))",
+    "target_ATE": "SE3_arm < SE3_parent on every target sequence and both stages",
+    "canary": [
+      "downtown1",
+      "downtown3",
+      "bonn_crowd",
+      "walking_xyz",
+      "sitting_static"
+    ],
+    "canary_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "canary_SE3_ratio_max": 1.05,
+    "canary_Sim3_ratio_max": 1.05,
+    "sitting_scale": "0.5 <= arm/parent alignment_scale <= 2.0",
+    "viper_day_rain_snow_final_SE3_ratio_max": 1.05,
+    "Night": "Report only; no claim of solved geometry",
+    "direct_uniform_comparison": "Report per-sequence A5/Range vs Uniform on same support; no aggregate-only winner",
+    "support": "OWN_OUTPUT_SUPPORT and INTERSECTION_OF_ALL_FOUR_METHODS; three stages; aligned/raw RPE1/15"
+  },
+  "B1b_started": false,
+  "B2_started": false,
+  "selection_after_B1a": "User review required",
+  "B0_evidence": "User attachment background; original B0 arrays not independently verified",
+  "time": 1796260321.7433157
+}

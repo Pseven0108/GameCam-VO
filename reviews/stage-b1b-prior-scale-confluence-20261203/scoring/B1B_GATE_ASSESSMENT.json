@@ -1,0 +1,422 @@
+{
+  "status": "FAIL",
+  "eligible": [],
+  "thresholds_from_preregistration": true,
+  "primary_support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+  "gates_by_method_and_support": [
+    {
+      "method": "ArmB1b_InitNative_zAd_Norm98",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 31,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 6,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_GammaBudget",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 27,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 9,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 5,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 4,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SE3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown2/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION",
+        "train_031_00042-00105/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_Confluence_GammaBudget_SafeP1",
+      "support": "OWN_OUTPUT_SUPPORT",
+      "total": 41,
+      "passed": 27,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 3,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 2,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown2/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown2/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown2/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_Norm98",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 31,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 6,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_GammaBudget",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 29,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 9,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 5,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 6,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SE3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION",
+        "train_031_00042-00105/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_Confluence_GammaBudget_SafeP1",
+      "support": "INTERSECTION_OF_ALL_FOUR_METHODS",
+      "total": 41,
+      "passed": 29,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 3,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 4,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown2/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown2/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_Norm98",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "total": 41,
+      "passed": 31,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 6,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 5,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 2,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown6/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_GammaBudget",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "total": 41,
+      "passed": 29,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 9,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 5,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 6,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 6,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 1,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "downtown1/final_full/CANARY_SIM3_NONREGRESSION",
+        "downtown3/final_full/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SE3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "train_004_01658-01721/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION",
+        "train_031_00042-00105/final_full/VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION"
+      ]
+    },
+    {
+      "method": "ArmB1b_Confluence_GammaBudget_SafeP1",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "total": 41,
+      "passed": 29,
+      "groups": {
+        "CANARY_SE3_NONREGRESSION": {
+          "passed": 10,
+          "total": 10
+        },
+        "CANARY_SIM3_NONREGRESSION": {
+          "passed": 7,
+          "total": 10
+        },
+        "TARGET_SE3_IMPROVEMENT": {
+          "passed": 3,
+          "total": 8
+        },
+        "TARGET_ABS_LOG_SCALE": {
+          "passed": 4,
+          "total": 8
+        },
+        "STATIC_SCALE_RATIO": {
+          "passed": 2,
+          "total": 2
+        },
+        "VIPER_DAY_RAIN_SNOW_SE3_NONREGRESSION": {
+          "passed": 3,
+          "total": 3
+        }
+      },
+      "failed": [
+        "downtown1/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "bonn_crowd/online_keyframes/CANARY_SIM3_NONREGRESSION",
+        "walking_halfsphere/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/online_keyframes/TARGET_ABS_LOG_SCALE",
+        "walking_halfsphere/final_full/TARGET_SE3_IMPROVEMENT",
+        "walking_halfsphere/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown2/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown2/final_full/TARGET_ABS_LOG_SCALE",
+        "downtown7/online_keyframes/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_SE3_IMPROVEMENT",
+        "downtown7/final_full/TARGET_ABS_LOG_SCALE",
+        "sitting_static/online_keyframes/CANARY_SIM3_NONREGRESSION"
+      ]
+    }
+  ],
+  "B1b_started": true,
+  "B2_started": false
+}

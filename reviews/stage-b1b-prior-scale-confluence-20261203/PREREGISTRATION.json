@@ -1,0 +1,129 @@
+{
+  "task": "STAGE_B1B_PRIOR_SCALE_CONFLUENCE_20261203",
+  "substage": "B1b",
+  "seed": 43,
+  "sequences": [
+    "downtown1",
+    "downtown3",
+    "bonn_crowd",
+    "walking_xyz",
+    "walking_halfsphere",
+    "downtown2",
+    "downtown6",
+    "downtown7",
+    "sitting_static",
+    "train_004_01658-01721",
+    "train_010_00245-00308",
+    "train_031_00042-00105",
+    "train_034_00956-01019"
+  ],
+  "new_arms": [
+    "ArmB1b_InitNative_zAd_Norm98",
+    "ArmB1b_InitNative_zAd_GammaBudget",
+    "ArmB1b_Confluence_GammaBudget_SafeP1"
+  ],
+  "new_runs": 39,
+  "parent_runs": 13,
+  "historical_auxiliary_runs": 26,
+  "online_phases": [
+    "FRONTEND_MAIN_LOOP_LOCAL_BA"
+  ],
+  "native_phases": [
+    "INITIALIZATION_FIRST_STAGE",
+    "INITIALIZATION_SECOND_STAGE",
+    "UNMARKED",
+    "FINAL_GLOBAL_BA",
+    "TRAJECTORY_FILLER",
+    "ONLINE_GLOBAL_BA"
+  ],
+  "adaptive_distance": {
+    "quantile": 0.25,
+    "min_z0": 3.0,
+    "q25_multiplier": 1.5,
+    "floor": 0.05,
+    "no_valid_depth": "z0=3; zero weights"
+  },
+  "norm98": {
+    "domain": "full-resolution native-valid pixels before low-resolution sampling",
+    "min_valid_pixels": 64,
+    "sparse_quantile_fallback": 1.0,
+    "minimum_divisor": 0.001
+  },
+  "gamma_budget": {
+    "target": 0.8,
+    "minimum": 1.0,
+    "maximum": 4.0,
+    "mean_floor": 0.0001,
+    "domain": "positive original prior in current occupied video slots per args[3][:n]"
+  },
+  "final": {
+    "ArmB1b_InitNative_zAd_Norm98": "native free 7+12",
+    "ArmB1b_InitNative_zAd_GammaBudget": "native free 7+12",
+    "ArmB1b_Confluence_GammaBudget_SafeP1": "R2v4_M3D_SafeP1_Free12Gauge"
+  },
+  "geometry_enable": false,
+  "U_W_changed": false,
+  "CUDA_recompile": false,
+  "support": [
+    "OWN_OUTPUT_SUPPORT",
+    "INTERSECTION_OF_ALL_FOUR_METHODS",
+    "INTERSECTION_OF_ALL_FIVE_METHODS",
+    "ORTHOGONAL_PARENT_BUDGET_SAFEP1_CONFLUENCE"
+  ],
+  "five_methods": [
+    "M3D_FocalFix",
+    "Arm3_A5_Range_Online",
+    "ArmB1b_InitNative_zAd_Norm98",
+    "ArmB1b_InitNative_zAd_GammaBudget",
+    "ArmB1b_Confluence_GammaBudget_SafeP1"
+  ],
+  "orthogonal_methods": [
+    "M3D_FocalFix",
+    "ArmB1b_InitNative_zAd_GammaBudget",
+    "R2v4_M3D_SafeP1_Free12Gauge",
+    "ArmB1b_Confluence_GammaBudget_SafeP1"
+  ],
+  "gates": {
+    "target_sequences": [
+      "downtown6",
+      "downtown7",
+      "downtown2",
+      "walking_halfsphere"
+    ],
+    "target_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "target_scale": "abs(log(alignment_scale_arm)) <= 0.90 * abs(log(alignment_scale_parent))",
+    "target_ATE": "SE3_arm < SE3_parent on every target sequence and both stages",
+    "canary": [
+      "downtown1",
+      "downtown3",
+      "bonn_crowd",
+      "walking_xyz",
+      "sitting_static"
+    ],
+    "canary_stages": [
+      "online_keyframes",
+      "final_full"
+    ],
+    "canary_SE3_ratio_max": 1.05,
+    "canary_Sim3_ratio_max": 1.05,
+    "sitting_scale": "0.5 <= arm/parent alignment_scale <= 2.0",
+    "viper_day_rain_snow_final_SE3_ratio_max": 1.05,
+    "Night": "Report only; no claim of solved geometry",
+    "direct_uniform_comparison": "Report per-sequence A5/Range vs Uniform on same support; no aggregate-only winner",
+    "support": "OWN_OUTPUT_SUPPORT and INTERSECTION_OF_ALL_FOUR_METHODS; three stages; aligned/raw RPE1/15"
+  },
+  "gate_support_clarification": "Own plus common support of Parent and three new arms for the original 41 gates. Also report the same gates on five-method support.",
+  "additional_reporting": {
+    "real_in_pilot": 9,
+    "full_Stage2C_real_set": 12,
+    "real_final_full": "Show lower-or-equal SE3 and <=1.05x Sim3 counts on the nine current real sequences, separately from fixed 41 checks.",
+    "canary": "Report the existing 10 checks per metric across five sequences and two stages.",
+    "full_B2": "Not part of this authorization. Document whether the pilot supports advancing."
+  },
+  "GT_before_seal": false,
+  "B2_started": false,
+  "time": 1796276735.6007352
+}

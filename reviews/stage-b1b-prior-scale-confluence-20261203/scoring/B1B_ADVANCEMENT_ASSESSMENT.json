@@ -1,0 +1,193 @@
+{
+  "status": "FAIL",
+  "eligible_for_pilot_gate": [],
+  "full_Stage2C_12_real_gate": "NOT_ASSESSED_9_REAL_SEQUENCES_IN_B1B",
+  "B2_started": false,
+  "real_9_diagnostics": [
+    {
+      "method": "ArmB1b_InitNative_zAd_Norm98",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "observed_real_total": 9,
+      "final_SE3_wins": 7,
+      "final_Sim3_nonregressions": 7,
+      "sequence_checks": {
+        "downtown1": {
+          "SE3": true,
+          "Sim3": false
+        },
+        "downtown3": {
+          "SE3": true,
+          "Sim3": false
+        },
+        "bonn_crowd": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_xyz": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_halfsphere": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "downtown2": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown6": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown7": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "sitting_static": {
+          "SE3": false,
+          "Sim3": true
+        }
+      }
+    },
+    {
+      "method": "ArmB1b_InitNative_zAd_GammaBudget",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "observed_real_total": 9,
+      "final_SE3_wins": 8,
+      "final_Sim3_nonregressions": 6,
+      "sequence_checks": {
+        "downtown1": {
+          "SE3": true,
+          "Sim3": false
+        },
+        "downtown3": {
+          "SE3": false,
+          "Sim3": false
+        },
+        "bonn_crowd": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_xyz": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_halfsphere": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown2": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown6": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown7": {
+          "SE3": true,
+          "Sim3": false
+        },
+        "sitting_static": {
+          "SE3": true,
+          "Sim3": true
+        }
+      }
+    },
+    {
+      "method": "ArmB1b_Confluence_GammaBudget_SafeP1",
+      "support": "INTERSECTION_OF_ALL_FIVE_METHODS",
+      "observed_real_total": 9,
+      "final_SE3_wins": 6,
+      "final_Sim3_nonregressions": 8,
+      "sequence_checks": {
+        "downtown1": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown3": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "bonn_crowd": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_xyz": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_halfsphere": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "downtown2": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "downtown6": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown7": {
+          "SE3": false,
+          "Sim3": false
+        },
+        "sitting_static": {
+          "SE3": true,
+          "Sim3": true
+        }
+      }
+    },
+    {
+      "method": "R2v4_M3D_SafeP1_Free12Gauge",
+      "support": "ORTHOGONAL_PARENT_BUDGET_SAFEP1_CONFLUENCE",
+      "observed_real_total": 9,
+      "final_SE3_wins": 6,
+      "final_Sim3_nonregressions": 9,
+      "sequence_checks": {
+        "downtown1": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown3": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "bonn_crowd": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_xyz": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "walking_halfsphere": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "downtown2": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "downtown6": {
+          "SE3": true,
+          "Sim3": true
+        },
+        "downtown7": {
+          "SE3": false,
+          "Sim3": true
+        },
+        "sitting_static": {
+          "SE3": true,
+          "Sim3": true
+        }
+      }
+    }
+  ],
+  "missing_real_sequences": [
+    "bonn_balloon",
+    "downtown4",
+    "downtown5"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "count": 17,
+  "checks": [
+    "CleanStatic_excludes_dynamic_sky_invalid_log_conflict_and_occluded_frames",
+    "fewer_than_three_frames_disables_only_frame_gate",
+    "fewer_than_64_total_agree_pixels_uses_static_nonsky_fallback",
+    "nonsky_denominator_below_64_is_zero",
+    "exact_mono_and_geometry_boundaries_are_not_interchanged",
+    "v4_agree_threshold_1_25_recovers_0_60_and_1_24_rejects_1_26",
+    "gauge_updates_low_high_disparities_and_w2c_translation_with_projective_invariance",
+    "gauge_scale_clamp_and_sparse_support_skip",
+    "install_changes_only_SLAM_backend_no_online_initialization_or_filler_solver_changes",
+    "actual_upstream_online_dispatch_keeps_prior_pointer_values_gammas_U_and_native_clamp",
+    "frozen_CUDA_dispatch_exact_v4_7_then_12_and_4_then_7_then_12",
+    "native_U_and_prior_regularization_unchanged_and_gamma_min_base_0_005_clips_0_001_and_0_01",
+    "finally_restores_prior_storage_values_gamma_metric_and_context_after_any_of_two_or_three_pass_failures",
+    "Final_only_C_call_profiling_observes_builtin_invocation_without_replacing_entry",
+    "both_frozen_native_branches_bind_actual_CUDA_argument_20_and_prior_buffer_as_profiled",
+    "observer_installs_no_online_BA_or_CUDA_hook_and_uses_exact_native_frontend_update_condition",
+    "remote_real_pybind_binding_emits_C_profile_events_on_CPU_argument_rejection_no_kernel_execution"
+  ],
+  "device": "cpu",
+  "torch": "2.1.0+cu118",
+  "CUDA_initialized": false,
+  "GT_access": false,
+  "integration": "AST-extracted frozen DepthVideo.ba reaches actual CUDA argument layout"
+}

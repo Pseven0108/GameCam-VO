@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "actual_main_loop_input": true,
+  "endpoints": [
+    {
+      "branch": "conflict",
+      "tau": 0.0,
+      "tau_agree": 0.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.01,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.01,
+      "mean_strength_for_budget": 0.5,
+      "k_budget": 1.0,
+      "unit_valid_domain": null,
+      "finite_updates": true,
+      "dx_norm": 0.06385131180286407,
+      "dz_norm": 4.201807975769043
+    },
+    {
+      "branch": "clean_short_a",
+      "tau": 0.0,
+      "tau_agree": 1.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.001,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.001,
+      "mean_strength_for_budget": 1.0,
+      "k_budget": 1.0,
+      "unit_valid_domain": {
+        "valid_pixels": 46799,
+        "valid_eta_factor_max": 0.0
+      },
+      "finite_updates": true,
+      "dx_norm": 0.07190222293138504,
+      "dz_norm": 5.129218578338623
+    },
+    {
+      "branch": "clean_short_b",
+      "tau": 0.0,
+      "tau_agree": 1.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.001,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.00045248868778280545,
+      "mean_strength_for_budget": 0.442,
+      "k_budget": 0.45248868778280543,
+      "unit_valid_domain": null,
+      "finite_updates": true,
+      "dx_norm": 0.06811006367206573,
+      "dz_norm": 6.575892448425293
+    },
+    {
+      "branch": "clean_long",
+      "tau": 1.0,
+      "tau_agree": 1.0,
+      "tau_range": 1.0,
+      "gamma_depth_base": 0.01,
+      "gamma_cap": 0.015,
+      "gamma_depth_effective": 0.015,
+      "mean_strength_for_budget": 0.5,
+      "k_budget": 1.5,
+      "unit_valid_domain": null,
+      "finite_updates": true,
+      "dx_norm": 0.0917656198143959,
+      "dz_norm": 2.9278945922851562
+    }
+  ],
+  "gamma_depth_base": 0.01,
+  "live_online_gamma_depth_effective": 0.01371735077328136,
+  "live_online_k_budget": 1.371735077328136,
+  "all_non_gamma_argument_identities_preserved": true,
+  "original_arguments_unchanged": true,
+  "tracker_RNG_restored": true,
+  "CUDA_recompiled": false,
+  "GT_read": false,
+  "gate_device_parity": {
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "cases": [
+      {
+        "confirmed_keyframes": 9,
+        "grid": [
+          8,
+          12
+        ],
+        "tau": 0.0,
+        "median_refresh_ms": 0.47215819358825684
+      },
+      {
+        "confirmed_keyframes": 12,
+        "grid": [
+          8,
+          12
+        ],
+        "tau": 0.2978934687728099,
+        "median_refresh_ms": 1.468203030526638
+      },
+      {
+        "confirmed_keyframes": 96,
+        "grid": [
+          45,
+          80
+        ],
+        "tau": 0.32332064441632674,
+        "median_refresh_ms": 1.55319320037961
+      }
+    ]
+  }
+}

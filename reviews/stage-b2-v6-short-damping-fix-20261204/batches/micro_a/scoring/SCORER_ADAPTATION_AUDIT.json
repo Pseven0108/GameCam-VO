@@ -1,0 +1,32 @@
+{
+  "status": "HISTORICAL_FUNCTIONS_IMPORTED_UNMODIFIED",
+  "dependencies": {
+    "D:\\aaa\\GameCam-VO\\operations\\CLEAN_LATEST_REALWORLD_E1_20261201\\score_part2.py": "d9f587b37cf25c3c9a220616df11e9131d03a963777886173168528f73cc7e08",
+    "D:\\aaa\\GameCam-VO\\operations\\CLEAN_LATEST_REALWORLD_E1_20261201\\evaluate_canary.py": "89108a29a434963c3aa8b976a13e8bd05e5ef690b9fdb1415133e401c48f850c",
+    "D:\\aaa\\GameCam-VO\\gamecam_vo\\evaluation.py": "4aa885172688d6ea87c3009459425ad025d9dfdb784c14055635124953dec5aa",
+    "D:\\aaa\\GameCam-VO\\gamecam_vo\\geometry.py": "638d80958c2db288ebd98ef05a25571ea38aa038ca2a159d974f808019c57388",
+    "D:\\aaa\\GameCam-VO\\gamecam_vo\\sync.py": "01914da714b76e7b6521d635649232c5e5d9d8ed82858cad164d051b312d50fd",
+    "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\src\\evaluation.py": "224e84d2b038a47a01a41bd2e85c04e6b9e558324cdaa91967260390b6484fe7",
+    "D:\\aaa\\GameCam-VO\\operations\\STAGE2B_V4_ROUTE2_CANARY_20261202\\score_stage2bv4.py": "eaa2f866b07168b1ec1dc495c1e0d6546fa8efa6a14e4ff1bcee772ea9d21fc7"
+  },
+  "core_functions": [
+    "score_part2.metric",
+    "evaluate_canary.raw_rpe",
+    "gamecam_vo.evaluation.evaluate",
+    "gamecam_vo.evaluation.fit_alignment",
+    "VIPER.evaluate",
+    "VIPER.fit_alignment",
+    "VIPER.rpe",
+    "score_stage2bv4.quaternion_poses"
+  ],
+  "adaptations": [
+    "micro candidate set plus sealed historical references",
+    "own, candidate-parent pairwise, all-method common and frozen historical intersections",
+    "RGB time association and RPE functions reused byte-for-byte"
+  ],
+  "metric_function_edits": false,
+  "gate_threshold_relaxed": false,
+  "complete_seal_sha256": "bef529f56a2df8bf2c313354d8a09137ba8a3310aec666cbce5c0fb34e286d56",
+  "scorer_executed_after_complete_seal": true,
+  "time": 1796396606.5957592
+}

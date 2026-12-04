@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "practical_B2_admission": true,
+  "stage2c_passes": 54,
+  "stage2c_total": 54,
+  "bonn_online_pass": true,
+  "bonn_primary_support": "PAIRWISE_INTERSECTION",
+  "bonn_checks": [
+    {
+      "sequence": "bonn_crowd",
+      "seed": 43,
+      "stage": "online_keyframes",
+      "field": "se3_ate_rmse",
+      "support": "PAIRWISE_INTERSECTION",
+      "candidate": 0.02380541809413367,
+      "parent": 0.02357271904677254,
+      "parent_ratio": 1.0098715403555871,
+      "maximum": 1.05,
+      "passed": true
+    },
+    {
+      "sequence": "bonn_crowd",
+      "seed": 43,
+      "stage": "online_keyframes",
+      "field": "sim3_ate_rmse",
+      "support": "PAIRWISE_INTERSECTION",
+      "candidate": 0.01812455211577984,
+      "parent": 0.01726461573487679,
+      "parent_ratio": 1.0498091816295607,
+      "maximum": 1.05,
+      "passed": true
+    }
+  ],
+  "engineering_pass": true,
+  "failed_final_full": [],
+  "B2_status": "AUTHORIZED_BY_GATES",
+  "pre_GT_seal_sha256": "cc87291a3b790b4ed8a5e0cf166455fd289476e043479b897ba0e7d6c0ca6a87"
+}

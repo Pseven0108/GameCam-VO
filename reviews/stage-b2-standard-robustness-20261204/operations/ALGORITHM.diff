@@ -1,0 +1,132 @@
+diff --git a/ba_adapter.py b/ba_adapter.py
+index 3b96f62..cff46be 100644
+--- a/ba_adapter.py
++++ b/ba_adapter.py
+@@ -6,7 +6,8 @@ import numpy as np
+ import torch
+ from final_telemetry import FinalKernelObserver
+ from online_prior import slot_fields
+-from protocol import GAUGE_LOG_DEADZONE, NEW_ARMS, SCHEDULES, SOFT_ARMS
++from protocol import (BUDGET_MAX, BUDGET_TARGET, GAMMA_ABSOLUTE_CAP, GAUGE_LOG_DEADZONE,
++                      NEW_ARMS, SCHEDULES, SOFT_ARMS, SOFT_GENTLE)
+ 
+ ARMS = NEW_ARMS
+ 
+@@ -91,17 +92,32 @@ def masked_strength(template, strength, mask):
+     return out
+ 
+ 
+-def restore_similarity(video, n, d_p1, gauge_mask):
+-    """Rescale depth and world-to-camera translations together outside the deadzone."""
+-    valid_g = gauge_mask & torch.isfinite(video.disps[:n]) & (video.disps[:n] > 1e-4)
+-    count = int(valid_g.sum())
+-    raw = None
+-    scale = applied = 1.
++def restore_similarity(video, n, d_p1, gauge_anchors, mask_cs):
++    """Use CleanStatic consensus when the two valid gauge estimates disagree."""
++    live = video.disps[:n]
++    finite = torch.isfinite(live) & (live > 1e-4)
++
++    def estimate(mask):
++        valid = mask & finite
++        count = int(valid.sum())
++        if count < 64:
++            return count, None, None
++        denominator = d_p1[valid]
++        assert torch.isfinite(denominator).all() and (denominator > 0).all()
++        raw = torch.median(live[valid] / denominator)
++        return count, float(raw.item()), float(raw.clamp(.05,20.).item())
++
++    count_t25, raw_t25, s_t25 = estimate(gauge_anchors)
++    count_cs, raw_cs, s_cs = estimate(mask_cs)
++    disagreement = abs(math.log(s_t25 / s_cs)) if s_t25 is not None and s_cs is not None else None
++    fallback = disagreement is not None and disagreement > .05
++    count, raw, scale = (count_cs, raw_cs, s_cs) if fallback else (count_t25, raw_t25, s_t25)
++    source = 'clean_static_consensus_fallback' if fallback else 'top25'
++    applied = 1.
+     deadzone = False
+-    if count >= 64:
+-        estimate = torch.median(video.disps[:n][valid_g] / d_p1[valid_g])
+-        raw = float(estimate.item())
+-        scale = float(estimate.clamp(.05, 20.).item())
++    if scale is None:
++        scale = 1.
++    else:
+         deadzone = abs(math.log(scale)) <= GAUGE_LOG_DEADZONE
+         if not deadzone:
+             with video.get_lock():
+@@ -111,14 +127,27 @@ def restore_similarity(video, n, d_p1, gauge_mask):
+                 video.set_dirty(0, n)
+             applied = scale
+     return dict(s_restore_raw=raw, s_restore=scale, applied_scale=applied,
+-                gauge_valid_pixels=count, gauge_applied=count >= 64 and not deadzone,
+-                deadzone_skipped=deadzone, gauge_log_deadzone=GAUGE_LOG_DEADZONE)
++                gauge_valid_pixels=count, gauge_applied=raw is not None and not deadzone,
++                deadzone_skipped=deadzone, gauge_log_deadzone=GAUGE_LOG_DEADZONE,
++                gauge_selection_source=source, gauge_t25_valid_pixels=count_t25,
++                gauge_cs_valid_pixels=count_cs, s_t25=s_t25, s_cs=s_cs,
++                s_t25_raw=raw_t25, s_cs_raw=raw_cs, gauge_abs_log_disagreement=disagreement,
++                gauge_consensus_log_limit=.05)
++
++
++def consensus_pass1_gamma(base, mean_strength):
++    """Apply the frozen GentleCap rule to the selected Pass 1 pixels."""
++    base = float(base)
++    multiplier = min(max(BUDGET_TARGET / max(mean_strength,1e-4),1.),BUDGET_MAX)
++    return min(base * multiplier, max(base,GAMMA_ABSOLUTE_CAP))
++
+ 
+ 
+ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+                  native_ba, kernel):
+     pass1_steps, free_steps, gamma_limit = SCHEDULES[arm]
+     soft = arm in SOFT_ARMS
++    consensus = arm == SOFT_GENTLE
+     namespace = native_ba.__globals__
+ 
+     @torch.no_grad()
+@@ -166,12 +195,23 @@ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+         keys = ('final_pass','final_role','orig_gamma','route2_stats','soft_final_plan')
+         before = {k: context[k] for k in keys if k in context}
+         profile_before = sys.getprofile()
+-        profiler = FinalKernelObserver(native_ba, kernel, v, context, log)
+         gamma = float(orig_gamma) if soft else min(float(orig_gamma), gamma_limit)
+-        schedule = dict(pass1_steps=pass1_steps, pass2_calls=[free_steps], gamma_depth_pass1=gamma)
++        if consensus:
++            gamma = consensus_pass1_gamma(orig_gamma, stats['strength_mean'])
++        schedule = dict(pass1_steps=pass1_steps, pass2_calls=[free_steps],
++                        gamma_depth_pass1=gamma, gamma_pass1_multiplier=gamma/float(orig_gamma))
++
++        def log_final_call(name, row):
++            if row.get('dispatch') == 'CADP_DR_FINAL_PASS1':
++                row = dict(row, gamma_depth_base=float(orig_gamma),
++                           gamma_pass1_multiplier=schedule['gamma_pass1_multiplier'])
++            log(name,row)
++
++        profiler = FinalKernelObserver(native_ba, kernel, v, context, log_final_call)
+         pre_med = float(d_pre.median())
+         try:
+-            context.update(orig_gamma=orig_gamma, route2_stats=stats)
++            # The frozen dispatcher verifies this expected in-scope CUDA argument.
++            context.update(orig_gamma=gamma if soft else orig_gamma, route2_stats=stats)
+             v.mono_disps = isolated
+             v.metric_depth_reg = True
+             params['gamma_depth'] = gamma
+@@ -193,7 +233,7 @@ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+             v.metric_depth_reg = False
+             params['gamma_depth'] = 0.
+             v.mono_disps = orig_prior
+-            context.update(final_pass=2, final_role='PASS2_FREE')
++            context.update(final_pass=2, final_role='PASS2_FREE', orig_gamma=orig_gamma)
+             log('ROUTE2_FILTER_STATS.jsonl', dict(event='FREE_PASS_ENTER', final_pass=2,
+                 final_role='PASS2_FREE', steps=free_steps, metric_depth_reg=False,
+                 gamma_depth_effective=0., **schedule))
+@@ -202,7 +242,7 @@ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+ 
+             dispatch = 'CADP_DR_FINAL_PASS1' if soft else 'FROZEN_NATIVE'
+             assert [row['dispatch'] for row in profiler.calls] == [dispatch]*pass1_steps + ['FROZEN_NATIVE']*free_steps
+-            gauge = restore_similarity(v, n, d_p1, gauge_mask)
++            gauge = restore_similarity(v, n, d_p1, gauge_mask, mask_cs if consensus else gauge_mask)
+             log('BA_CALLS.jsonl', dict(event='GAUGE_RESTORE', phase='FINAL_GLOBAL_BA', final_pass=2,
+                 **gauge, **schedule, pass1_frame_kept=stats['pass1_frame_kept'],
+                 pass1_px_kept=stats['pass1_px_kept'], gauge_anchor_mask='INDEPENDENT_TOP25_CLEAN_STATIC',

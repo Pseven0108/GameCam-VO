@@ -1,0 +1,363 @@
+{
+  "status": "FAIL",
+  "B2_started": true,
+  "primary_support": "PAIRWISE_INTERSECTION",
+  "primary_stage": "final_full",
+  "gates": [
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_hardware_and_dispatch_audit",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 10,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4|downtown5"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 33,
+      "total": 36,
+      "status": "FAIL",
+      "failed_items": "downtown5/s43|downtown5/s44|downtown5/s45"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 11,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 5,
+      "total": 6,
+      "status": "FAIL",
+      "failed_items": "train_010_00245-00308/s44"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "failed_items": ""
+    }
+  ],
+  "all_support_gates": [
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_hardware_and_dispatch_audit",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 10,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4|downtown5"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 33,
+      "total": 36,
+      "status": "FAIL",
+      "failed_items": "downtown5/s43|downtown5/s44|downtown5/s45"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 11,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 5,
+      "total": 6,
+      "status": "FAIL",
+      "failed_items": "train_010_00245-00308/s44"
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "OWN_OUTPUT_SUPPORT",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_hardware_and_dispatch_audit",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 10,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4|downtown5"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 33,
+      "total": 36,
+      "status": "FAIL",
+      "failed_items": "downtown5/s43|downtown5/s44|downtown5/s45"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 11,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 5,
+      "total": 6,
+      "status": "FAIL",
+      "failed_items": "train_010_00245-00308/s44"
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "PAIRWISE_INTERSECTION",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_complete_finite_100pct_prediction_coverage",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_hardware_and_dispatch_audit",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_SE3_three_seed_mean_nonregression",
+      "passed": 10,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4|downtown5"
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_SE3_single_pair_max_5pct_regression",
+      "passed": 33,
+      "total": 36,
+      "status": "FAIL",
+      "failed_items": "downtown5/s43|downtown5/s44|downtown5/s45"
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_Sim3_three_seed_mean_max_5pct_regression",
+      "passed": 11,
+      "total": 12,
+      "status": "FAIL",
+      "failed_items": "downtown4"
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Real_Sim3_single_pair_max_10pct_regression",
+      "passed": 36,
+      "total": 36,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Canary_real_SE3_mean_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "Canary_real_SE3_worst_seed_absolute_caps",
+      "passed": 4,
+      "total": 4,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "VIPER_Night_Snow_internal_final_pre_anchor",
+      "passed": 5,
+      "total": 6,
+      "status": "FAIL",
+      "failed_items": "train_010_00245-00308/s44"
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "VIPER_Day_Rain_Snow_SE3_mean_max_5pct_regression",
+      "passed": 3,
+      "total": 3,
+      "status": "PASS",
+      "failed_items": ""
+    },
+    {
+      "support": "INTERSECTION_OF_ALL_THREE_METHODS",
+      "gate": "VIPER_Day_Rain_Snow_SE3_pair_max_5pct_regression",
+      "passed": 9,
+      "total": 9,
+      "status": "PASS",
+      "failed_items": ""
+    }
+  ],
+  "engineering_pass": true
+}

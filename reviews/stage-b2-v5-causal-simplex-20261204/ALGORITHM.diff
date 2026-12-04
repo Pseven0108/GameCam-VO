@@ -1,0 +1,312 @@
+--- Stage_B2_v4/protocol.py
++++ micro_a/protocol.py
+@@ -5,7 +5,7 @@
+ HERE=Path(__file__).resolve().parent
+ PARENT='M3D_FocalFix'
+ TOP50='ArmB1d_Top50_DeadzoneGauge'
+-SOFT_GENTLE='ArmB2v4_CausalAgreeGate_Consensus'
++SOFT_GENTLE='ArmB2v5a_DecoupledCleanBase_Consensus'
+ SOFT_PURE='ArmB1d_SoftPass1_PureNorm98'
+ HIST_C_NATIVE='ArmB1c_Norm98SafeCap_NativeFinal'
+ HIST_C_TOP25='ArmB1c_Confluence_Top25_7p12'
+@@ -33,6 +33,8 @@
+ SEL_RANGE_Q50_MULTIPLIER=2.0
+ SEL_RANGE_FACTOR_FLOOR=0.45
+ SEL_NORM_QUANTILE=0.98
++CLEAN_SHORT_BUDGET_TARGET=1.00
++CLEAN_SHORT_BUDGET_MAX=2.50
+ SEL_BUDGET_TARGET=0.50
+ SEL_BUDGET_MAX=1.50
+ SEL_GAMMA_ABSOLUTE_CAP=0.010
+--- Stage_B2_v4/online_prior.py
++++ micro_a/online_prior.py
+@@ -9,7 +9,8 @@
+ import torch
+ 
+ from protocol import (
+-    CADP_PATH, CADP_SHA256, CONSISTENCY_AGREE_LOG_THRESH, CONSISTENCY_MAD_HI,
++    CADP_PATH, CADP_SHA256, CLEAN_SHORT_BUDGET_MAX, CLEAN_SHORT_BUDGET_TARGET,
++    CONSISTENCY_AGREE_LOG_THRESH, CONSISTENCY_MAD_HI,
+     CONSISTENCY_MAD_LO, CONSISTENCY_MIN_KEYFRAMES, CONSISTENCY_MIN_PIXELS,
+     CONSISTENCY_Z90_HI, CONSISTENCY_Z90_LO, INIT_PHASES, NEW_ARMS,
+     NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_Z0,
+@@ -123,27 +124,42 @@
+         consistency_valid_kf_z90=int(n_z90), consistency_confirmed_kf=k, consistency_warmup=warmup)
+ 
+ 
+-def blend_budget_params(tau):
++def simplex_weights(tau, tau_agree, tau_range):
++    assert 0. <= tau_agree <= 1. and 0. <= tau_range <= 1.
++    return 1. - tau_agree, tau_agree * (1. - tau_range), tau
++
++
++def blend_budget_params(tau, *, tau_agree=None, tau_range=None,
++                        clean_short_target=CLEAN_SHORT_BUDGET_TARGET,
++                        clean_short_max=CLEAN_SHORT_BUDGET_MAX):
+     assert 0. <= tau <= 1.
+-    low = 1. - tau
+-    return (low * SEL_BUDGET_TARGET + tau * SAT_BUDGET_TARGET,
+-            low * SEL_BUDGET_MAX + tau * SAT_BUDGET_MAX,
+-            low * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
+-
+-
+-def effective_gamma(base, mean_strength, tau):
+-    budget_target, budget_max, gamma_cap = blend_budget_params(tau)
++    if tau_agree is None or tau_range is None or tau_range == 1. or tau_agree == 0.:
++        low = 1. - tau
++        return (low * SEL_BUDGET_TARGET + tau * SAT_BUDGET_TARGET,
++                low * SEL_BUDGET_MAX + tau * SAT_BUDGET_MAX,
++                low * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
++    conflict, short, long = simplex_weights(tau, tau_agree, tau_range)
++    return (conflict * SEL_BUDGET_TARGET + short * clean_short_target + long * SAT_BUDGET_TARGET,
++            conflict * SEL_BUDGET_MAX + short * clean_short_max + long * SAT_BUDGET_MAX,
++            (1. - tau) * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
++
++
++def effective_gamma(base, mean_strength, tau, *, tau_agree=None, tau_range=None,
++                    clean_short_target=CLEAN_SHORT_BUDGET_TARGET, clean_short_max=CLEAN_SHORT_BUDGET_MAX):
++    budget_target, budget_max, gamma_cap = blend_budget_params(
++        tau, tau_agree=tau_agree, tau_range=tau_range,
++        clean_short_target=clean_short_target, clean_short_max=clean_short_max)
+     raw_multiplier = min(max(budget_target / max(mean_strength, 1e-4), 1.), budget_max)
+     return min(base * raw_multiplier, max(base, gamma_cap))
+ 
+ 
+-def budget_args(args, mean_strength, arm, *, tau=0.):
++def budget_args(args, mean_strength, arm, *, tau=0., tau_agree=None, tau_range=None):
+     assert arm in NEW_ARMS
+     base = float(args[20])
+     assert np.isfinite(base) and base > 0.
+     if arm == SOFT_PURE:
+         return args, 1.
+-    effective = effective_gamma(base, mean_strength, tau)
++    effective = effective_gamma(base, mean_strength, tau, tau_agree=tau_agree, tau_range=tau_range)
+     changed = list(args)
+     changed[20] = effective
+     return tuple(changed), effective / base
+@@ -248,14 +264,18 @@
+                 strength[:n].copy_(blended_slot_strength(timestamps, context, video.disps, tau))
+                 sample = strength[:k][args[3][:k] > 0]
+                 mean = float(sample.mean().item()) if sample.numel() else 0.
+-                target, limit, cap = blend_budget_params(tau)
++                agreement, depth = gate_stats['consistency_tau_agree'], gate_stats['consistency_tau_range']
++                conflict, short, long = simplex_weights(tau, agreement, depth)
++                target, limit, cap = blend_budget_params(tau, tau_agree=agreement, tau_range=depth)
+                 budget_stats = dict(mean_strength_valid=mean,
+                     min_strength_valid=float(sample.min().item()) if sample.numel() else 0.,
+                     max_strength_valid=float(sample.max().item()) if sample.numel() else 0.,
+                     eligible_pixels=int(sample.numel()), strength_pixels=int(sample.numel()),
+-                    budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap)
++                    budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap,
++                    w_conflict=conflict, w_short=short, w_long=long)
+                 last_timestamps = timestamps
+-            modified, multiplier = budget_args(args, budget_stats['mean_strength_valid'], arm, tau=tau)
++            modified, multiplier = budget_args(args, budget_stats['mean_strength_valid'], arm, tau=tau,
++                tau_agree=gate_stats['consistency_tau_agree'], tau_range=gate_stats['consistency_tau_range'])
+             if probe is not None and not budget_probe_done:
+                 endpoints = {}
+                 for endpoint in (0., 1.):
+--- Stage_B2_v4/ba_adapter.py
++++ micro_a/ba_adapter.py
+@@ -4,7 +4,8 @@
+ 
+ import torch
+ from final_telemetry import FinalKernelObserver
+-from online_prior import blend_budget_params, blended_slot_strength, causal_consistency_trust, effective_gamma
++from online_prior import (blend_budget_params, blended_slot_strength, causal_consistency_trust,
++                          effective_gamma, simplex_weights)
+ from protocol import GAUGE_LOG_DEADZONE, NEW_ARMS, SCHEDULES, SOFT_ARMS, SOFT_GENTLE
+ 
+ ARMS = NEW_ARMS
+@@ -133,9 +134,9 @@
+                 gauge_consensus_log_limit=.05)
+ 
+ 
+-def consensus_pass1_gamma(base, mean_strength, *, tau=0.):
++def consensus_pass1_gamma(base, mean_strength, *, tau=0., tau_agree=None, tau_range=None):
+     """Use the same budget interpolation as online Local BA."""
+-    return effective_gamma(float(base), mean_strength, tau)
++    return effective_gamma(float(base), mean_strength, tau, tau_agree=tau_agree, tau_range=tau_range)
+ 
+ 
+ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+@@ -165,8 +166,11 @@
+         timestamps = v.timestamp[:n].detach().cpu().tolist()
+         tau_final, gate_stats = causal_consistency_trust(d_pre, m_orig, v.uncertainties[:n])
+         strength = blended_slot_strength(timestamps, context, m_orig, tau_final)
+-        target, limit, cap = blend_budget_params(tau_final)
+-        stats.update(gate_stats, budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap)
++        agreement, depth = gate_stats['consistency_tau_agree'], gate_stats['consistency_tau_range']
++        conflict, short, long = simplex_weights(tau_final, agreement, depth)
++        target, limit, cap = blend_budget_params(tau_final, tau_agree=agreement, tau_range=depth)
++        stats.update(gate_stats, budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap,
++                     w_conflict=conflict, w_short=short, w_long=long)
+         gauge_anchors, gauge_stats = filter_reliable_anchors(mask_cs, strength, m_orig)
+         if soft:
+             mask = mask_cs
+@@ -194,7 +198,8 @@
+         profile_before = sys.getprofile()
+         gamma = float(orig_gamma) if soft else min(float(orig_gamma), gamma_limit)
+         if consensus:
+-            gamma = consensus_pass1_gamma(orig_gamma, stats['strength_mean'], tau=tau_final)
++            gamma = consensus_pass1_gamma(orig_gamma, stats['strength_mean'], tau=tau_final,
++                                          tau_agree=agreement, tau_range=depth)
+         schedule = dict(pass1_steps=pass1_steps, pass2_calls=[free_steps],
+                         gamma_depth_pass1=gamma, gamma_pass1_multiplier=gamma/float(orig_gamma))
+ 
+--- Stage_B2_v4/protocol.py
++++ micro_b/protocol.py
+@@ -5,7 +5,7 @@
+ HERE=Path(__file__).resolve().parent
+ PARENT='M3D_FocalFix'
+ TOP50='ArmB1d_Top50_DeadzoneGauge'
+-SOFT_GENTLE='ArmB2v4_CausalAgreeGate_Consensus'
++SOFT_GENTLE='ArmB2v5b_DecoupledFullAgree_Consensus'
+ SOFT_PURE='ArmB1d_SoftPass1_PureNorm98'
+ HIST_C_NATIVE='ArmB1c_Norm98SafeCap_NativeFinal'
+ HIST_C_TOP25='ArmB1c_Confluence_Top25_7p12'
+@@ -33,6 +33,8 @@
+ SEL_RANGE_Q50_MULTIPLIER=2.0
+ SEL_RANGE_FACTOR_FLOOR=0.45
+ SEL_NORM_QUANTILE=0.98
++CLEAN_SHORT_BUDGET_TARGET=1.25
++CLEAN_SHORT_BUDGET_MAX=3.00
+ SEL_BUDGET_TARGET=0.50
+ SEL_BUDGET_MAX=1.50
+ SEL_GAMMA_ABSOLUTE_CAP=0.010
+--- Stage_B2_v4/online_prior.py
++++ micro_b/online_prior.py
+@@ -9,7 +9,8 @@
+ import torch
+ 
+ from protocol import (
+-    CADP_PATH, CADP_SHA256, CONSISTENCY_AGREE_LOG_THRESH, CONSISTENCY_MAD_HI,
++    CADP_PATH, CADP_SHA256, CLEAN_SHORT_BUDGET_MAX, CLEAN_SHORT_BUDGET_TARGET,
++    CONSISTENCY_AGREE_LOG_THRESH, CONSISTENCY_MAD_HI,
+     CONSISTENCY_MAD_LO, CONSISTENCY_MIN_KEYFRAMES, CONSISTENCY_MIN_PIXELS,
+     CONSISTENCY_Z90_HI, CONSISTENCY_Z90_LO, INIT_PHASES, NEW_ARMS,
+     NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_Z0,
+@@ -123,27 +124,42 @@
+         consistency_valid_kf_z90=int(n_z90), consistency_confirmed_kf=k, consistency_warmup=warmup)
+ 
+ 
+-def blend_budget_params(tau):
++def simplex_weights(tau, tau_agree, tau_range):
++    assert 0. <= tau_agree <= 1. and 0. <= tau_range <= 1.
++    return 1. - tau_agree, tau_agree * (1. - tau_range), tau
++
++
++def blend_budget_params(tau, *, tau_agree=None, tau_range=None,
++                        clean_short_target=CLEAN_SHORT_BUDGET_TARGET,
++                        clean_short_max=CLEAN_SHORT_BUDGET_MAX):
+     assert 0. <= tau <= 1.
+-    low = 1. - tau
+-    return (low * SEL_BUDGET_TARGET + tau * SAT_BUDGET_TARGET,
+-            low * SEL_BUDGET_MAX + tau * SAT_BUDGET_MAX,
+-            low * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
+-
+-
+-def effective_gamma(base, mean_strength, tau):
+-    budget_target, budget_max, gamma_cap = blend_budget_params(tau)
++    if tau_agree is None or tau_range is None or tau_range == 1. or tau_agree == 0.:
++        low = 1. - tau
++        return (low * SEL_BUDGET_TARGET + tau * SAT_BUDGET_TARGET,
++                low * SEL_BUDGET_MAX + tau * SAT_BUDGET_MAX,
++                low * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
++    conflict, short, long = simplex_weights(tau, tau_agree, tau_range)
++    return (conflict * SEL_BUDGET_TARGET + short * clean_short_target + long * SAT_BUDGET_TARGET,
++            conflict * SEL_BUDGET_MAX + short * clean_short_max + long * SAT_BUDGET_MAX,
++            (1. - tau) * SEL_GAMMA_ABSOLUTE_CAP + tau * SAT_GAMMA_ABSOLUTE_CAP)
++
++
++def effective_gamma(base, mean_strength, tau, *, tau_agree=None, tau_range=None,
++                    clean_short_target=CLEAN_SHORT_BUDGET_TARGET, clean_short_max=CLEAN_SHORT_BUDGET_MAX):
++    budget_target, budget_max, gamma_cap = blend_budget_params(
++        tau, tau_agree=tau_agree, tau_range=tau_range,
++        clean_short_target=clean_short_target, clean_short_max=clean_short_max)
+     raw_multiplier = min(max(budget_target / max(mean_strength, 1e-4), 1.), budget_max)
+     return min(base * raw_multiplier, max(base, gamma_cap))
+ 
+ 
+-def budget_args(args, mean_strength, arm, *, tau=0.):
++def budget_args(args, mean_strength, arm, *, tau=0., tau_agree=None, tau_range=None):
+     assert arm in NEW_ARMS
+     base = float(args[20])
+     assert np.isfinite(base) and base > 0.
+     if arm == SOFT_PURE:
+         return args, 1.
+-    effective = effective_gamma(base, mean_strength, tau)
++    effective = effective_gamma(base, mean_strength, tau, tau_agree=tau_agree, tau_range=tau_range)
+     changed = list(args)
+     changed[20] = effective
+     return tuple(changed), effective / base
+@@ -248,14 +264,18 @@
+                 strength[:n].copy_(blended_slot_strength(timestamps, context, video.disps, tau))
+                 sample = strength[:k][args[3][:k] > 0]
+                 mean = float(sample.mean().item()) if sample.numel() else 0.
+-                target, limit, cap = blend_budget_params(tau)
++                agreement, depth = gate_stats['consistency_tau_agree'], gate_stats['consistency_tau_range']
++                conflict, short, long = simplex_weights(tau, agreement, depth)
++                target, limit, cap = blend_budget_params(tau, tau_agree=agreement, tau_range=depth)
+                 budget_stats = dict(mean_strength_valid=mean,
+                     min_strength_valid=float(sample.min().item()) if sample.numel() else 0.,
+                     max_strength_valid=float(sample.max().item()) if sample.numel() else 0.,
+                     eligible_pixels=int(sample.numel()), strength_pixels=int(sample.numel()),
+-                    budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap)
++                    budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap,
++                    w_conflict=conflict, w_short=short, w_long=long)
+                 last_timestamps = timestamps
+-            modified, multiplier = budget_args(args, budget_stats['mean_strength_valid'], arm, tau=tau)
++            modified, multiplier = budget_args(args, budget_stats['mean_strength_valid'], arm, tau=tau,
++                tau_agree=gate_stats['consistency_tau_agree'], tau_range=gate_stats['consistency_tau_range'])
+             if probe is not None and not budget_probe_done:
+                 endpoints = {}
+                 for endpoint in (0., 1.):
+--- Stage_B2_v4/ba_adapter.py
++++ micro_b/ba_adapter.py
+@@ -4,7 +4,8 @@
+ 
+ import torch
+ from final_telemetry import FinalKernelObserver
+-from online_prior import blend_budget_params, blended_slot_strength, causal_consistency_trust, effective_gamma
++from online_prior import (blend_budget_params, blended_slot_strength, causal_consistency_trust,
++                          effective_gamma, simplex_weights)
+ from protocol import GAUGE_LOG_DEADZONE, NEW_ARMS, SCHEDULES, SOFT_ARMS, SOFT_GENTLE
+ 
+ ARMS = NEW_ARMS
+@@ -133,9 +134,9 @@
+                 gauge_consensus_log_limit=.05)
+ 
+ 
+-def consensus_pass1_gamma(base, mean_strength, *, tau=0.):
++def consensus_pass1_gamma(base, mean_strength, *, tau=0., tau_agree=None, tau_range=None):
+     """Use the same budget interpolation as online Local BA."""
+-    return effective_gamma(float(base), mean_strength, tau)
++    return effective_gamma(float(base), mean_strength, tau, tau_agree=tau_agree, tau_range=tau_range)
+ 
+ 
+ def make_backend(backend_cls, empty_cache, font_color, arm, context, log,
+@@ -165,8 +166,11 @@
+         timestamps = v.timestamp[:n].detach().cpu().tolist()
+         tau_final, gate_stats = causal_consistency_trust(d_pre, m_orig, v.uncertainties[:n])
+         strength = blended_slot_strength(timestamps, context, m_orig, tau_final)
+-        target, limit, cap = blend_budget_params(tau_final)
+-        stats.update(gate_stats, budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap)
++        agreement, depth = gate_stats['consistency_tau_agree'], gate_stats['consistency_tau_range']
++        conflict, short, long = simplex_weights(tau_final, agreement, depth)
++        target, limit, cap = blend_budget_params(tau_final, tau_agree=agreement, tau_range=depth)
++        stats.update(gate_stats, budget_target_eff=target, budget_max_eff=limit, gamma_cap_eff=cap,
++                     w_conflict=conflict, w_short=short, w_long=long)
+         gauge_anchors, gauge_stats = filter_reliable_anchors(mask_cs, strength, m_orig)
+         if soft:
+             mask = mask_cs
+@@ -194,7 +198,8 @@
+         profile_before = sys.getprofile()
+         gamma = float(orig_gamma) if soft else min(float(orig_gamma), gamma_limit)
+         if consensus:
+-            gamma = consensus_pass1_gamma(orig_gamma, stats['strength_mean'], tau=tau_final)
++            gamma = consensus_pass1_gamma(orig_gamma, stats['strength_mean'], tau=tau_final,
++                                          tau_agree=agreement, tau_range=depth)
+         schedule = dict(pass1_steps=pass1_steps, pass2_calls=[free_steps],
+                         gamma_depth_pass1=gamma, gamma_pass1_multiplier=gamma/float(orig_gamma))
+ 

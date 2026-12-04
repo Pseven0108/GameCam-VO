@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "actual_main_loop_input": true,
+  "endpoints": [
+    {
+      "branch": "conflict",
+      "tau": 0.0,
+      "tau_agree": 0.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.01,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.01,
+      "mean_strength_for_budget": 0.5,
+      "k_budget": 1.0,
+      "finite_updates": true,
+      "dx_norm": 0.06384514272212982,
+      "dz_norm": 4.216195583343506
+    },
+    {
+      "branch": "clean_short_a",
+      "tau": 0.0,
+      "tau_agree": 1.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.001,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.0022624434389140274,
+      "mean_strength_for_budget": 0.442,
+      "k_budget": 2.262443438914027,
+      "finite_updates": true,
+      "dx_norm": 0.06747647374868393,
+      "dz_norm": 5.265965461730957
+    },
+    {
+      "branch": "clean_short_b",
+      "tau": 0.0,
+      "tau_agree": 1.0,
+      "tau_range": 0.0,
+      "gamma_depth_base": 0.001,
+      "gamma_cap": 0.01,
+      "gamma_depth_effective": 0.0028280542986425343,
+      "mean_strength_for_budget": 0.442,
+      "k_budget": 2.828054298642534,
+      "finite_updates": true,
+      "dx_norm": 0.06702597439289093,
+      "dz_norm": 5.113990783691406
+    },
+    {
+      "branch": "clean_long",
+      "tau": 1.0,
+      "tau_agree": 1.0,
+      "tau_range": 1.0,
+      "gamma_depth_base": 0.01,
+      "gamma_cap": 0.015,
+      "gamma_depth_effective": 0.015,
+      "mean_strength_for_budget": 0.5,
+      "k_budget": 1.5,
+      "finite_updates": true,
+      "dx_norm": 0.09176274389028549,
+      "dz_norm": 2.927804708480835
+    }
+  ],
+  "gamma_depth_base": 0.01,
+  "live_online_gamma_depth_effective": 0.013711835247351527,
+  "live_online_k_budget": 1.3711835247351527,
+  "all_non_gamma_argument_identities_preserved": true,
+  "original_arguments_unchanged": true,
+  "tracker_RNG_restored": true,
+  "CUDA_recompiled": false,
+  "GT_read": false,
+  "gate_device_parity": {
+    "status": "PASS",
+    "max_abs_difference": 0.0,
+    "cases": [
+      {
+        "confirmed_keyframes": 9,
+        "grid": [
+          8,
+          12
+        ],
+        "tau": 0.0,
+        "median_refresh_ms": 0.45274803414940834
+      },
+      {
+        "confirmed_keyframes": 12,
+        "grid": [
+          8,
+          12
+        ],
+        "tau": 0.2978934687728099,
+        "median_refresh_ms": 1.3835038989782333
+      },
+      {
+        "confirmed_keyframes": 96,
+        "grid": [
+          45,
+          80
+        ],
+        "tau": 0.32332064441632674,
+        "median_refresh_ms": 1.4149229973554611
+      }
+    ]
+  }
+}

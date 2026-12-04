@@ -1,0 +1,82 @@
+{
+  "parent_B2_commit": "31782523ffce2bed48498c75dd7f0d6128d4e273",
+  "parent_B2v2_commit": "337b8d9bfbd00fc9d0550037cc56cda6ead9b61e",
+  "parent_B2v3_commit": "aa04eb1eaafd1a90f47f4e36fcabfc3f1456a074",
+  "phase": "physics",
+  "keep_remote_online": true,
+  "standalone_gpu_probe": "budget_probe",
+  "candidate_arms": {
+    "p1": {
+      "name": "ArmB2b_Q50x2_Floor45_Consensus",
+      "multiplier": 2.0,
+      "floor": 0.45,
+      "quantile": 0.98,
+      "saturation": null,
+      "budget_target": 0.5,
+      "budget_max": 1.5,
+      "gamma_cap": 0.01
+    },
+    "p234": {
+      "name": "ArmP_B2d_Cap15",
+      "multiplier": 2.5,
+      "floor": 0.6,
+      "quantile": 0.8,
+      "saturation": 0.07,
+      "budget_target": 1.25,
+      "budget_max": 1.75,
+      "gamma_cap": 0.015
+    }
+  },
+  "batches": {
+    "p1": [
+      [
+        "downtown7",
+        43
+      ]
+    ],
+    "p234": [
+      [
+        "downtown5",
+        43
+      ],
+      [
+        "downtown3",
+        43
+      ],
+      [
+        "downtown6",
+        43
+      ]
+    ]
+  },
+  "gates": {
+    "downtown7": {
+      "probe": "P1",
+      "se3_max": 0.65,
+      "sim3_max": 0.168
+    },
+    "downtown5": {
+      "probe": "P2",
+      "se3_max": 0.72,
+      "parent_se3_limit": 0.7512,
+      "sim3_max": null
+    },
+    "downtown3": {
+      "probe": "P3",
+      "se3_max": 0.315,
+      "sim3_max": 0.1366
+    },
+    "downtown6": {
+      "probe": "P4",
+      "se3_max": 1.2,
+      "sim3_max": 0.55
+    }
+  },
+  "primary_support": "PAIRWISE_INTERSECTION",
+  "secondary_support": "INTERSECTION_OF_ALL_THREE_METHODS",
+  "stages": [
+    "online_keyframes",
+    "final_full"
+  ],
+  "downstream_runs_authorized": 0
+}

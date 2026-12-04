@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE",
+  "phase": "physics",
+  "runs": 9,
+  "new_runs": 3,
+  "candidate_runs": 3,
+  "historical_runs": 6,
+  "row_count": 90,
+  "own_support_trajectories": 27,
+  "ground_truth_files": [
+    {
+      "sequence": "downtown3",
+      "path": "D:\\aaa\\GameCam-VO\\experiments\\REALWORLD_7SEQ_CANARY_20261201_R1\\data_attempt02\\DROID-W\\downtown3\\traj_gt.txt",
+      "sha256": "424e4a2270deb17ec04bf5fc569f64ff9e4deb9f7db73e734ec1b044da92ead7",
+      "input_frames": 1438,
+      "gt_matched_rows": 682,
+      "selector": "D:\\aaa\\GameCam-VO\\experiments\\REALWORLD_7SEQ_CANARY_20261201_R1\\data_attempt02\\DROID-W\\downtown3\\traj_gt.txt",
+      "tolerance_seconds": 0.1,
+      "correction": "NONE",
+      "raw_gt_rows": 682,
+      "GT_time_support": "HISTORICAL_REFERENCE_UNCHANGED",
+      "gt_samples_excluded_before_rgb": 0,
+      "gt_samples_excluded_after_rgb": 0
+    },
+    {
+      "sequence": "downtown5",
+      "path": "D:\\aaa\\GameCam-VO\\operations\\STAGE_B2_PHASE1D_PHYSICS_20261204\\batches\\p234\\post_seal\\gt_cache\\downtown5\\traj_gt.txt",
+      "sha256": "969cabc2877ef8931185bed8337e8d184f3b7cba924c05af591df641979bd2c2",
+      "input_frames": 2157,
+      "gt_matched_rows": 863,
+      "selector": "DROID-W/downtown5/traj_gt.txt",
+      "tolerance_seconds": 0.1,
+      "correction": "NONE",
+      "raw_gt_rows": 863,
+      "GT_time_support": "STRICT_FROZEN_RGB_TIME_INTERVAL",
+      "gt_samples_excluded_before_rgb": 0,
+      "gt_samples_excluded_after_rgb": 0
+    },
+    {
+      "sequence": "downtown6",
+      "path": "D:\\aaa\\GameCam-VO\\operations\\STAGE_B2_PHASE1D_PHYSICS_20261204\\batches\\p234\\post_seal\\gt_cache\\downtown6\\traj_gt.txt",
+      "sha256": "44a28182f053a49fd9a25f3fd7100c4013c669077b2601a9fd794338f729a86b",
+      "input_frames": 1900,
+      "gt_matched_rows": 949,
+      "selector": "DROID-W/downtown6/traj_gt.txt",
+      "tolerance_seconds": 0.1,
+      "correction": "NONE",
+      "raw_gt_rows": 1396,
+      "GT_time_support": "STRICT_FROZEN_RGB_TIME_INTERVAL",
+      "gt_samples_excluded_before_rgb": 1,
+      "gt_samples_excluded_after_rgb": 446
+    }
+  ],
+  "seal_sha256": "33a6cbe6af3e5afc17313bcfc8b7600bcd61bcb5d819a750e3e0deea97000c4e",
+  "historical_reproduction_rows": 36,
+  "time": 1796365166.1047497
+}

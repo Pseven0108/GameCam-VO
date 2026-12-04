@@ -1,0 +1,193 @@
+{
+  "candidate": "ArmB2v4_CausalAgreeGate_Consensus",
+  "endpoint_commit_B2": "31782523ffce2bed48498c75dd7f0d6128d4e273",
+  "endpoint_commit_B2v2": "337b8d9bfbd00fc9d0550037cc56cda6ead9b61e",
+  "endpoint_commit_B2v3": "aa04eb1eaafd1a90f47f4e36fcabfc3f1456a074",
+  "parent_commit": "a3a53ddd57021313dce8fa84a834dd56e155bc12",
+  "remote_port": 31189,
+  "remote_gpu_uuid": "GPU-ad57d209-5dc0-f3b7-eb5d-52bbd21fbc35",
+  "power_policy": "KEEP_REMOTE_ONLINE",
+  "score_stage2c_sha256": "f5b2c70beb8e72fc1c4e39475549eb35da4eb396cfaa2499a952c673f9d813b0",
+  "gpu_contract": {
+    "id": "contract001",
+    "sequence": "train_004_01658-01721",
+    "seed": 43,
+    "count": 1
+  },
+  "sentinel": [
+    [
+      "downtown5",
+      43
+    ],
+    [
+      "downtown7",
+      43
+    ],
+    [
+      "downtown4",
+      45
+    ],
+    [
+      "downtown1",
+      43
+    ],
+    [
+      "downtown2",
+      43
+    ],
+    [
+      "train_010_00245-00308",
+      43
+    ],
+    [
+      "train_010_00245-00308",
+      44
+    ],
+    [
+      "train_010_00245-00308",
+      45
+    ],
+    [
+      "bonn_balloon",
+      45
+    ],
+    [
+      "walking_halfsphere",
+      45
+    ]
+  ],
+  "confirmation": [
+    [
+      "downtown5",
+      44
+    ],
+    [
+      "downtown5",
+      45
+    ],
+    [
+      "downtown7",
+      44
+    ],
+    [
+      "downtown7",
+      45
+    ],
+    [
+      "downtown4",
+      43
+    ],
+    [
+      "downtown4",
+      44
+    ],
+    [
+      "bonn_balloon",
+      43
+    ],
+    [
+      "bonn_balloon",
+      44
+    ],
+    [
+      "walking_halfsphere",
+      43
+    ],
+    [
+      "walking_halfsphere",
+      44
+    ]
+  ],
+  "confirmation_real": [
+    "downtown5",
+    "downtown7",
+    "downtown4",
+    "bonn_balloon",
+    "walking_halfsphere"
+  ],
+  "sentinel_bounds": [
+    {
+      "sequence": "downtown5",
+      "seed": 43,
+      "se3": 0.74,
+      "sim3": 0.272475,
+      "tau_min": 0.9
+    },
+    {
+      "sequence": "downtown7",
+      "seed": 43,
+      "se3": 0.65,
+      "sim3": 0.168,
+      "tau_max": 0.1
+    },
+    {
+      "sequence": "downtown4",
+      "seed": 45,
+      "se3": 0.3175,
+      "sim3": 0.312104,
+      "tau_min": 0.85
+    },
+    {
+      "sequence": "downtown1",
+      "seed": 43,
+      "se3": 0.45,
+      "sim3": 0.1543,
+      "tau_min": 0.8
+    },
+    {
+      "sequence": "downtown2",
+      "seed": 43,
+      "se3": 0.595,
+      "sim3": 0.251,
+      "tau_min": 0.85
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 43,
+      "anchor_range": [
+        0.85,
+        1.15
+      ]
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 44,
+      "anchor_range": [
+        0.85,
+        1.15
+      ]
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 45,
+      "anchor_range": [
+        0.85,
+        1.15
+      ]
+    },
+    {
+      "sequence": "bonn_balloon",
+      "seed": 45,
+      "se3": 0.0282,
+      "tau_max": 0.05
+    },
+    {
+      "sequence": "walking_halfsphere",
+      "seed": 45,
+      "se3": 0.01946,
+      "tau_max": 0.05
+    }
+  ],
+  "sentinel_zero_margin_fails": true,
+  "expected_tau_is_diagnostic_only": true,
+  "online_budget_population": "eligible pixels of confirmed slots [0:n-1]; full active strengths are sent to BA",
+  "provenance": {
+    "scorer": "frozen Stage 2C metrics, paired support and three-method support",
+    "algorithm_files": [
+      "protocol.py",
+      "online_prior.py",
+      "b1_depth_adapter.py",
+      "ba_adapter.py"
+    ]
+  }
+}

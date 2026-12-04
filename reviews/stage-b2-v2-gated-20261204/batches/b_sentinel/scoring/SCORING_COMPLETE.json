@@ -1,0 +1,77 @@
+{
+  "status": "COMPLETE",
+  "phase": "sentinel",
+  "runs": 21,
+  "new_runs": 7,
+  "candidate_runs": 7,
+  "historical_runs": 14,
+  "row_count": 210,
+  "own_support_trajectories": 63,
+  "ground_truth_files": [
+    {
+      "sequence": "train_010_00245-00308",
+      "path": "D:\\aaa\\GameCam-VO-DEPTH-CROSS-WINDOW-20261129\\candidate\\data\\train_010_00245-00308\\offline_gt.npz",
+      "sha256": "31b6cc885372905643ad6c3b68e0a42f4685a0d8e00d09f8338f8a5284e97886",
+      "input_frames": 64
+    },
+    {
+      "sequence": "bonn_balloon",
+      "path": "D:\\aaa\\GameCam-VO\\datasets\\Bonn\\rgbd_bonn_balloon\\groundtruth.txt",
+      "sha256": "8a70b43445f6f5b29fcba00db541f8940e299753a4aadd75519fa97f09e1c588",
+      "input_frames": 439,
+      "gt_matched_rows": 439,
+      "selector": "D:\\aaa\\GameCam-VO\\datasets\\Bonn\\rgbd_bonn_balloon\\groundtruth.txt",
+      "tolerance_seconds": 0.08,
+      "correction": "OFFICIAL_BONN_T_ROS_Tm_THEN_FIRST_POSE_NORMALIZATION",
+      "raw_gt_rows": 441,
+      "GT_time_support": "HISTORICAL_REFERENCE_UNCHANGED",
+      "gt_samples_excluded_before_rgb": 0,
+      "gt_samples_excluded_after_rgb": 0
+    },
+    {
+      "sequence": "walking_halfsphere",
+      "path": "D:\\aaa\\GameCam-VO\\experiments\\REALWORLD_7SEQ_CANARY_20261201_R1\\data_attempt02\\TUM_RGBD\\rgbd_dataset_freiburg3_walking_halfsphere\\groundtruth.txt",
+      "sha256": "209eea77bccf94bc1b0e98508d6f14a93e7fe71b2821ce1d8ee865e08e0fe100",
+      "input_frames": 1065,
+      "gt_matched_rows": 1065,
+      "selector": "D:\\aaa\\GameCam-VO\\experiments\\REALWORLD_7SEQ_CANARY_20261201_R1\\data_attempt02\\TUM_RGBD\\rgbd_dataset_freiburg3_walking_halfsphere\\groundtruth.txt",
+      "tolerance_seconds": 0.08,
+      "correction": "OFFICIAL_FIRST_POSE_NORMALIZATION",
+      "raw_gt_rows": 3582,
+      "GT_time_support": "HISTORICAL_REFERENCE_UNCHANGED",
+      "gt_samples_excluded_before_rgb": 0,
+      "gt_samples_excluded_after_rgb": 0
+    },
+    {
+      "sequence": "downtown4",
+      "path": "D:\\aaa\\GameCam-VO\\operations\\STAGE_B2_V2_20261204\\batches\\b_sentinel\\post_seal\\gt_cache\\downtown4\\traj_gt.txt",
+      "sha256": "b09c775cb321d0bee7a326c1b7de79a5494d860da22b059005b1c02d5bd2b6dc",
+      "input_frames": 1794,
+      "gt_matched_rows": 896,
+      "selector": "DROID-W/downtown4/traj_gt.txt",
+      "tolerance_seconds": 0.1,
+      "correction": "NONE",
+      "raw_gt_rows": 898,
+      "GT_time_support": "STRICT_FROZEN_RGB_TIME_INTERVAL",
+      "gt_samples_excluded_before_rgb": 1,
+      "gt_samples_excluded_after_rgb": 1
+    },
+    {
+      "sequence": "downtown5",
+      "path": "D:\\aaa\\GameCam-VO\\operations\\STAGE_B2_V2_20261204\\batches\\b_sentinel\\post_seal\\gt_cache\\downtown5\\traj_gt.txt",
+      "sha256": "969cabc2877ef8931185bed8337e8d184f3b7cba924c05af591df641979bd2c2",
+      "input_frames": 2157,
+      "gt_matched_rows": 863,
+      "selector": "DROID-W/downtown5/traj_gt.txt",
+      "tolerance_seconds": 0.1,
+      "correction": "NONE",
+      "raw_gt_rows": 863,
+      "GT_time_support": "STRICT_FROZEN_RGB_TIME_INTERVAL",
+      "gt_samples_excluded_before_rgb": 0,
+      "gt_samples_excluded_after_rgb": 0
+    }
+  ],
+  "seal_sha256": "87a62a82fff21ef468920bd37088eaaaef2a7d9dbab90baa8b740642104633ab",
+  "historical_reproduction_rows": 84,
+  "time": 1796353199.7215667
+}

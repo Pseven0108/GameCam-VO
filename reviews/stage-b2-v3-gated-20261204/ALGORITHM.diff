@@ -1,0 +1,260 @@
+# ArmB2c_Q50x2_F45_Sat12Q85_Consensus
+--- B2-v2/B2b/protocol.py
++++ c_sentinel/protocol.py
+@@ -35,6 +35,8 @@
+ RANGE_Z0=3.
+ RANGE_FACTOR_FLOOR=.45
+ RANGE_Q50_MULTIPLIER=2.0
++NORM_QUANTILE=.85
++STRENGTH_SAT_C=.12
+ CADP_PATH='/root/rivermind-data/GAMECAM_TASK011B_20261127_AMP_NATIVE_R2/build_001/task011b_cadp_dr_c3414af6.so'
+ CADP_SHA256='23da805f13e8aed23576564f1d453e452414f1cbc03855b0e5f597b49d2a91bd'
+ INPUT_DATA='/root/rivermind-data/STAGE2C_STANDARD_ROBUSTNESS_20261202'
+--- B2-v2/B2b/online_prior.py
++++ c_sentinel/online_prior.py
+@@ -1,4 +1,4 @@
+-"""Norm98 and scoped dispatch through the frozen CADP extension."""
++"""Concave strength saturation and scoped dispatch through the frozen CADP extension."""
+ import hashlib
+ import importlib.util
+ import inspect
+@@ -8,7 +8,8 @@
+ 
+ from protocol import (
+     BUDGET_MAX, BUDGET_TARGET, CADP_PATH, CADP_SHA256, GAMMA_ABSOLUTE_CAP, INIT_PHASES,
+-    NEW_ARMS, NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_FACTOR_FLOOR, RANGE_Q50_MULTIPLIER, RANGE_Z0, SOFT_PURE,
++    NEW_ARMS, NORM_MIN_PIXELS, NORM_QUANTILE, ONLINE_PHASES, PASSTHROUGH,
++    RANGE_FACTOR_FLOOR, RANGE_Q50_MULTIPLIER, RANGE_Z0, SOFT_PURE, STRENGTH_SAT_C,
+ )
+ 
+ 
+@@ -27,12 +28,14 @@
+     weight = np.zeros_like(depth)
+     distance_factor = np.clip(1. / (1. + (depth[valid] / z0)**2), RANGE_FACTOR_FLOOR, 1.)
+     weight[valid] = a5[valid] * distance_factor
+-    norm98 = float(np.quantile(weight[valid], .98)) if valid_count >= NORM_MIN_PIXELS else 1.
+-    weight = np.clip(weight / max(norm98, 1e-3), 0., 1.)
++    norm_ref = float(np.quantile(weight[valid], NORM_QUANTILE)) if valid_count >= NORM_MIN_PIXELS else 1.
++    w_norm = np.clip(weight / max(norm_ref, 1e-3), 0., 1.)
++    weight = np.where(valid, w_norm * (1. + STRENGTH_SAT_C) / (w_norm + STRENGTH_SAT_C), 0.)
+     assert np.isfinite(weight).all() and ((weight >= 0) & (weight <= 1)).all()
+     assert (weight[~valid] == 0).all()
+     return weight.astype(np.float32), dict(z_q50=q50, range_z0=z0, native_valid_pixels=valid_count,
+-                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm98=norm98)
++                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm_ref=norm_ref,
++                                           norm_quantile=NORM_QUANTILE, strength_sat_c=STRENGTH_SAT_C)
+ 
+ 
+ def coefficient(native, flip, confidence, tta_valid, arm):
+--- B2-v2/B2b/check_b1_cpu.py
++++ c_sentinel/check_b1_cpu.py
+@@ -21,6 +21,10 @@
+  ns={'torch':torch,'droid_backends':backend}
+  exec(compile(ast.Module(body=[node],type_ignores=[]),'frozen-native-ba','exec'),ns)
+  return ns['ba']
++
++def saturation_reference(x):
++ return (1. + STRENGTH_SAT_C) * (x / (x + STRENGTH_SAT_C))
++
+ 
+ class Contracts(unittest.TestCase):
+  def test_01_phase_matrix(self):
+@@ -39,10 +43,10 @@
+   expected,_=coefficient_map(a,b,c,valid,arm_config('A5'))
+   result,trace=op.coefficient(a,b,c,valid,TOP50)
+   factor=np.clip(1/(1+(a/trace['range_z0'])**2),RANGE_FACTOR_FLOOR,1.)
+-  np.testing.assert_allclose(result,expected*factor,rtol=1e-7,atol=1e-8)
++  np.testing.assert_allclose(result,saturation_reference(expected*factor),rtol=1e-7,atol=1e-8)
+   self.assertEqual(result[0,2],0)
+   self.assertGreater(result[1,1],0)
+- def test_03_same_norm98_for_all_arms(self):
++ def test_03_same_saturation_for_all_arms(self):
+   for z in (1.5,2.,4.):
+    expected=max(RANGE_Z0,RANGE_Q50_MULTIPLIER*z)
+    depth=np.full((10,10),z);depth.flat[:4]=[0.,np.nan,np.inf,-2.]
+@@ -50,10 +54,12 @@
+    normalized,trace=op.adaptive_strength(depth,a5)
+    self.assertEqual(trace['range_z0'],expected)
+    self.assertEqual(trace['z_q50'],z)
+-   raw=a5.flat[4:]/(1+(z/expected)**2)
+-   q98=np.quantile(raw,.98)
+-   self.assertAlmostEqual(trace['norm98'],q98)
+-   np.testing.assert_allclose(normalized.flat[4:],np.minimum(raw/q98,1),rtol=1e-6)
++   raw=a5.flat[4:] * max(RANGE_FACTOR_FLOOR,1./(1+(z/expected)**2))
++   ref=np.quantile(raw,NORM_QUANTILE)
++   self.assertAlmostEqual(trace['norm_ref'],ref)
++   self.assertEqual(trace['norm_quantile'],NORM_QUANTILE)
++   self.assertEqual(trace['strength_sat_c'],STRENGTH_SAT_C)
++   np.testing.assert_allclose(normalized.flat[4:],saturation_reference(np.minimum(raw/ref,1)),rtol=1e-6)
+    self.assertTrue(np.isfinite(normalized).all() and ((normalized>=0)&(normalized<=1)).all())
+    np.testing.assert_array_equal(normalized.flat[:4],0)
+    valid=np.isfinite(depth)&(depth>0)
+@@ -63,9 +69,9 @@
+   depth=np.array([[np.nan,1.,1.,1.,300.]])
+   raw,trace=op.adaptive_strength(depth,np.ones_like(depth))
+   self.assertEqual(trace['range_z0'],3.)
+-  self.assertEqual(trace['norm98'],1.)
++  self.assertEqual(trace['norm_ref'],1.)
+   self.assertEqual(trace['range_factor_floor'],RANGE_FACTOR_FLOOR)
+-  self.assertAlmostEqual(raw[0,-1],RANGE_FACTOR_FLOOR)
++  self.assertAlmostEqual(raw[0,-1],saturation_reference(RANGE_FACTOR_FLOOR))
+   empty,trace=op.adaptive_strength(np.zeros((2,2)),np.ones((2,2)))
+   self.assertIsNone(trace['z_q50']);np.testing.assert_array_equal(empty,0)
+  def test_03c_q50_separates_from_q25(self):
+@@ -73,8 +79,22 @@
+   strength,trace=op.adaptive_strength(depth,np.ones_like(depth))
+   self.assertEqual(trace['z_q50'],4.)
+   self.assertEqual(trace['range_z0'],4.*RANGE_Q50_MULTIPLIER)
+-  self.assertAlmostEqual(strength[0,-1],RANGE_FACTOR_FLOOR)
+-  self.assertEqual(trace['norm98'],1.)
++  self.assertAlmostEqual(strength[0,-1],saturation_reference(RANGE_FACTOR_FLOOR))
++  self.assertEqual(trace['norm_ref'],1.)
++ def test_03d_saturation_preserves_exact_zeros_and_bounds(self):
++  depth=np.full(100,5.)
++  depth[:4]=[0.,-1.,np.inf,np.nan]
++  a5=np.linspace(0.,1.,100)
++  a5[4]=0.
++  strength,trace=op.adaptive_strength(depth,a5)
++  np.testing.assert_array_equal(strength[:5],0.)
++  self.assertEqual(float(strength[-1]),1.)
++  self.assertTrue(np.all(np.diff(strength[4:])>=0))
++  valid=depth[4:]
++  distance=np.clip(1./(1.+(valid/trace['range_z0'])**2),RANGE_FACTOR_FLOOR,1.)
++  linear=np.clip(a5[4:] * distance / trace['norm_ref'],0.,1.)
++  self.assertTrue(np.all(strength[4:] >= linear-1e-7))
++  self.assertTrue(np.any(strength[4:] > linear+.05))
+  def test_04_slots_survive_deletion(self):
+   f={2:np.ones((2,3))*2,7:np.ones((2,3))*7,9:np.ones((2,3))*9}
+   out=op.slot_fields([9.,2.],f,(2,3))
+# ArmB2d_Q50x25_F60_Sat07Q80_Consensus
+--- B2-v2/B2b/protocol.py
++++ d_sentinel/protocol.py
+@@ -33,8 +33,10 @@
+ GAMMA_ABSOLUTE_CAP=.010
+ NORM_MIN_PIXELS=64
+ RANGE_Z0=3.
+-RANGE_FACTOR_FLOOR=.45
+-RANGE_Q50_MULTIPLIER=2.0
++RANGE_FACTOR_FLOOR=.60
++RANGE_Q50_MULTIPLIER=2.5
++NORM_QUANTILE=.80
++STRENGTH_SAT_C=.07
+ CADP_PATH='/root/rivermind-data/GAMECAM_TASK011B_20261127_AMP_NATIVE_R2/build_001/task011b_cadp_dr_c3414af6.so'
+ CADP_SHA256='23da805f13e8aed23576564f1d453e452414f1cbc03855b0e5f597b49d2a91bd'
+ INPUT_DATA='/root/rivermind-data/STAGE2C_STANDARD_ROBUSTNESS_20261202'
+--- B2-v2/B2b/online_prior.py
++++ d_sentinel/online_prior.py
+@@ -1,4 +1,4 @@
+-"""Norm98 and scoped dispatch through the frozen CADP extension."""
++"""Concave strength saturation and scoped dispatch through the frozen CADP extension."""
+ import hashlib
+ import importlib.util
+ import inspect
+@@ -8,7 +8,8 @@
+ 
+ from protocol import (
+     BUDGET_MAX, BUDGET_TARGET, CADP_PATH, CADP_SHA256, GAMMA_ABSOLUTE_CAP, INIT_PHASES,
+-    NEW_ARMS, NORM_MIN_PIXELS, ONLINE_PHASES, PASSTHROUGH, RANGE_FACTOR_FLOOR, RANGE_Q50_MULTIPLIER, RANGE_Z0, SOFT_PURE,
++    NEW_ARMS, NORM_MIN_PIXELS, NORM_QUANTILE, ONLINE_PHASES, PASSTHROUGH,
++    RANGE_FACTOR_FLOOR, RANGE_Q50_MULTIPLIER, RANGE_Z0, SOFT_PURE, STRENGTH_SAT_C,
+ )
+ 
+ 
+@@ -27,12 +28,14 @@
+     weight = np.zeros_like(depth)
+     distance_factor = np.clip(1. / (1. + (depth[valid] / z0)**2), RANGE_FACTOR_FLOOR, 1.)
+     weight[valid] = a5[valid] * distance_factor
+-    norm98 = float(np.quantile(weight[valid], .98)) if valid_count >= NORM_MIN_PIXELS else 1.
+-    weight = np.clip(weight / max(norm98, 1e-3), 0., 1.)
++    norm_ref = float(np.quantile(weight[valid], NORM_QUANTILE)) if valid_count >= NORM_MIN_PIXELS else 1.
++    w_norm = np.clip(weight / max(norm_ref, 1e-3), 0., 1.)
++    weight = np.where(valid, w_norm * (1. + STRENGTH_SAT_C) / (w_norm + STRENGTH_SAT_C), 0.)
+     assert np.isfinite(weight).all() and ((weight >= 0) & (weight <= 1)).all()
+     assert (weight[~valid] == 0).all()
+     return weight.astype(np.float32), dict(z_q50=q50, range_z0=z0, native_valid_pixels=valid_count,
+-                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm98=norm98)
++                                           range_factor_floor=RANGE_FACTOR_FLOOR, norm_ref=norm_ref,
++                                           norm_quantile=NORM_QUANTILE, strength_sat_c=STRENGTH_SAT_C)
+ 
+ 
+ def coefficient(native, flip, confidence, tta_valid, arm):
+--- B2-v2/B2b/check_b1_cpu.py
++++ d_sentinel/check_b1_cpu.py
+@@ -21,6 +21,10 @@
+  ns={'torch':torch,'droid_backends':backend}
+  exec(compile(ast.Module(body=[node],type_ignores=[]),'frozen-native-ba','exec'),ns)
+  return ns['ba']
++
++def saturation_reference(x):
++ return (1. + STRENGTH_SAT_C) * (x / (x + STRENGTH_SAT_C))
++
+ 
+ class Contracts(unittest.TestCase):
+  def test_01_phase_matrix(self):
+@@ -39,10 +43,10 @@
+   expected,_=coefficient_map(a,b,c,valid,arm_config('A5'))
+   result,trace=op.coefficient(a,b,c,valid,TOP50)
+   factor=np.clip(1/(1+(a/trace['range_z0'])**2),RANGE_FACTOR_FLOOR,1.)
+-  np.testing.assert_allclose(result,expected*factor,rtol=1e-7,atol=1e-8)
++  np.testing.assert_allclose(result,saturation_reference(expected*factor),rtol=1e-7,atol=1e-8)
+   self.assertEqual(result[0,2],0)
+   self.assertGreater(result[1,1],0)
+- def test_03_same_norm98_for_all_arms(self):
++ def test_03_same_saturation_for_all_arms(self):
+   for z in (1.5,2.,4.):
+    expected=max(RANGE_Z0,RANGE_Q50_MULTIPLIER*z)
+    depth=np.full((10,10),z);depth.flat[:4]=[0.,np.nan,np.inf,-2.]
+@@ -50,10 +54,12 @@
+    normalized,trace=op.adaptive_strength(depth,a5)
+    self.assertEqual(trace['range_z0'],expected)
+    self.assertEqual(trace['z_q50'],z)
+-   raw=a5.flat[4:]/(1+(z/expected)**2)
+-   q98=np.quantile(raw,.98)
+-   self.assertAlmostEqual(trace['norm98'],q98)
+-   np.testing.assert_allclose(normalized.flat[4:],np.minimum(raw/q98,1),rtol=1e-6)
++   raw=a5.flat[4:] * max(RANGE_FACTOR_FLOOR,1./(1+(z/expected)**2))
++   ref=np.quantile(raw,NORM_QUANTILE)
++   self.assertAlmostEqual(trace['norm_ref'],ref)
++   self.assertEqual(trace['norm_quantile'],NORM_QUANTILE)
++   self.assertEqual(trace['strength_sat_c'],STRENGTH_SAT_C)
++   np.testing.assert_allclose(normalized.flat[4:],saturation_reference(np.minimum(raw/ref,1)),rtol=1e-6)
+    self.assertTrue(np.isfinite(normalized).all() and ((normalized>=0)&(normalized<=1)).all())
+    np.testing.assert_array_equal(normalized.flat[:4],0)
+    valid=np.isfinite(depth)&(depth>0)
+@@ -63,9 +69,9 @@
+   depth=np.array([[np.nan,1.,1.,1.,300.]])
+   raw,trace=op.adaptive_strength(depth,np.ones_like(depth))
+   self.assertEqual(trace['range_z0'],3.)
+-  self.assertEqual(trace['norm98'],1.)
++  self.assertEqual(trace['norm_ref'],1.)
+   self.assertEqual(trace['range_factor_floor'],RANGE_FACTOR_FLOOR)
+-  self.assertAlmostEqual(raw[0,-1],RANGE_FACTOR_FLOOR)
++  self.assertAlmostEqual(raw[0,-1],saturation_reference(RANGE_FACTOR_FLOOR))
+   empty,trace=op.adaptive_strength(np.zeros((2,2)),np.ones((2,2)))
+   self.assertIsNone(trace['z_q50']);np.testing.assert_array_equal(empty,0)
+  def test_03c_q50_separates_from_q25(self):
+@@ -73,8 +79,22 @@
+   strength,trace=op.adaptive_strength(depth,np.ones_like(depth))
+   self.assertEqual(trace['z_q50'],4.)
+   self.assertEqual(trace['range_z0'],4.*RANGE_Q50_MULTIPLIER)
+-  self.assertAlmostEqual(strength[0,-1],RANGE_FACTOR_FLOOR)
+-  self.assertEqual(trace['norm98'],1.)
++  self.assertAlmostEqual(strength[0,-1],saturation_reference(RANGE_FACTOR_FLOOR))
++  self.assertEqual(trace['norm_ref'],1.)
++ def test_03d_saturation_preserves_exact_zeros_and_bounds(self):
++  depth=np.full(100,5.)
++  depth[:4]=[0.,-1.,np.inf,np.nan]
++  a5=np.linspace(0.,1.,100)
++  a5[4]=0.
++  strength,trace=op.adaptive_strength(depth,a5)
++  np.testing.assert_array_equal(strength[:5],0.)
++  self.assertEqual(float(strength[-1]),1.)
++  self.assertTrue(np.all(np.diff(strength[4:])>=0))
++  valid=depth[4:]
++  distance=np.clip(1./(1.+(valid/trace['range_z0'])**2),RANGE_FACTOR_FLOOR,1.)
++  linear=np.clip(a5[4:] * distance / trace['norm_ref'],0.,1.)
++  self.assertTrue(np.all(strength[4:] >= linear-1e-7))
++  self.assertTrue(np.any(strength[4:] > linear+.05))
+  def test_04_slots_survive_deletion(self):
+   f={2:np.ones((2,3))*2,7:np.ones((2,3))*7,9:np.ones((2,3))*9}
+   out=op.slot_fields([9.,2.],f,(2,3))

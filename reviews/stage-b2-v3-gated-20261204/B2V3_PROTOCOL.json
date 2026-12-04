@@ -1,0 +1,170 @@
+{
+  "candidate_arms": {
+    "c": {
+      "name": "ArmB2c_Q50x2_F45_Sat12Q85_Consensus",
+      "z_q50_multiplier": 2.0,
+      "range_factor_floor": 0.45,
+      "norm_quantile": 0.85,
+      "strength_sat_c": 0.12
+    },
+    "d": {
+      "name": "ArmB2d_Q50x25_F60_Sat07Q80_Consensus",
+      "z_q50_multiplier": 2.5,
+      "range_factor_floor": 0.6,
+      "norm_quantile": 0.8,
+      "strength_sat_c": 0.07
+    }
+  },
+  "sentinel_cases": [
+    [
+      "downtown5",
+      43
+    ],
+    [
+      "downtown7",
+      43
+    ],
+    [
+      "downtown4",
+      45
+    ],
+    [
+      "train_010_00245-00308",
+      43
+    ],
+    [
+      "train_010_00245-00308",
+      44
+    ],
+    [
+      "train_010_00245-00308",
+      45
+    ],
+    [
+      "bonn_balloon",
+      45
+    ],
+    [
+      "walking_halfsphere",
+      45
+    ]
+  ],
+  "confirm_new_cases": [
+    [
+      "bonn_balloon",
+      43
+    ],
+    [
+      "bonn_balloon",
+      44
+    ],
+    [
+      "downtown4",
+      43
+    ],
+    [
+      "downtown4",
+      44
+    ],
+    [
+      "downtown3",
+      43
+    ],
+    [
+      "downtown3",
+      44
+    ],
+    [
+      "downtown3",
+      45
+    ]
+  ],
+  "sentinel_bounds": [
+    {
+      "sequence": "downtown5",
+      "seed": 43,
+      "metric": "se3_ate_rmse",
+      "maximum": 0.7512,
+      "preferred_upper": 0.72
+    },
+    {
+      "sequence": "downtown5",
+      "seed": 43,
+      "metric": "sim3_ate_rmse",
+      "maximum": 0.272475
+    },
+    {
+      "sequence": "downtown7",
+      "seed": 43,
+      "metric": "se3_ate_rmse",
+      "maximum": 0.72
+    },
+    {
+      "sequence": "downtown7",
+      "seed": 43,
+      "metric": "sim3_ate_rmse",
+      "maximum": 0.168
+    },
+    {
+      "sequence": "downtown4",
+      "seed": 45,
+      "metric": "se3_ate_rmse",
+      "maximum": 0.3175
+    },
+    {
+      "sequence": "downtown4",
+      "seed": 45,
+      "metric": "sim3_ate_rmse",
+      "maximum": 0.312104
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 43,
+      "metric": "final_over_pre_median_ratio",
+      "minimum": 0.85,
+      "maximum": 1.15
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 44,
+      "metric": "final_over_pre_median_ratio",
+      "minimum": 0.85,
+      "maximum": 1.15
+    },
+    {
+      "sequence": "train_010_00245-00308",
+      "seed": 45,
+      "metric": "final_over_pre_median_ratio",
+      "minimum": 0.85,
+      "maximum": 1.15
+    },
+    {
+      "sequence": "bonn_balloon",
+      "seed": 45,
+      "metric": "se3_ate_rmse",
+      "maximum": 0.0282
+    },
+    {
+      "sequence": "walking_halfsphere",
+      "seed": 45,
+      "metric": "se3_ate_rmse",
+      "maximum": 0.01946
+    }
+  ],
+  "sentinel_zero_margin_is_fail": true,
+  "confirmation_full_three_seed_sequences": [
+    "bonn_balloon",
+    "downtown4",
+    "downtown3"
+  ],
+  "confirmation_seed_only_checks": [],
+  "gpu_contract_probes": 1,
+  "parent_B2_commit": "31782523ffce2bed48498c75dd7f0d6128d4e273",
+  "keep_remote_online": true,
+  "parent_B2v2_commit": "337b8d9bfbd00fc9d0550037cc56cda6ead9b61e",
+  "fallback": {
+    "only_after_failed_primary": true,
+    "downtown5_se3_tight_margin_m": 0.02,
+    "rule": "Any Downtown5 hard-check failure, or a positive Downtown5 SE3 margin below 0.02 m with both Downtown7 checks passing"
+  }
+}

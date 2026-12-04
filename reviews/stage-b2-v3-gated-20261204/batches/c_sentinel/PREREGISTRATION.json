@@ -1,0 +1,69 @@
+{
+  "stage": "B2-v3",
+  "phase": "sentinel",
+  "batch": "c_sentinel",
+  "arm": "ArmB2c_Q50x2_F45_Sat12Q85_Consensus",
+  "GT_before_complete_seal": false,
+  "cases": [
+    [
+      "downtown5",
+      43
+    ],
+    [
+      "downtown7",
+      43
+    ],
+    [
+      "downtown4",
+      45
+    ],
+    [
+      "train_010_00245-00308",
+      43
+    ],
+    [
+      "train_010_00245-00308",
+      44
+    ],
+    [
+      "train_010_00245-00308",
+      45
+    ],
+    [
+      "bonn_balloon",
+      45
+    ],
+    [
+      "walking_halfsphere",
+      45
+    ]
+  ],
+  "reused_candidate_cases": [],
+  "new_GPU_runs": 8,
+  "history_count": 16,
+  "pairwise_support": "PAIRWISE_INTERSECTION",
+  "algorithm": {
+    "variant": "c",
+    "external_arm": "ArmB2c_Q50x2_F45_Sat12Q85_Consensus",
+    "runtime_arm": "ArmB1d_SoftPass1_GentleCap",
+    "algorithm_files": {
+      "ba_adapter.py": "1444f8600c1e0bd3b798553a290c1be7dafd91b83be5c72f7bd5ee33b167e662",
+      "b1_depth_adapter.py": "0d64d35617066acb73a39c036eab060ee056266a866ce5c4bccfd7ae7897fe9b",
+      "launch.py": "1a0d81a0f2ef401f4be725f9517401029336ee68a50881caa67645c4b84b371b",
+      "observer.py": "8e927bbb91bc00bfb6ddfac77ba30a42ebbca3b4124957a8f958ab26a51a485b",
+      "final_telemetry.py": "88772dfa4efd66eb1084b65a64835148beb093b17617810ef7398dbd38460e4d",
+      "probe_contract.py": "bbf210c5c9e7f14f15e8574a817585c32450070653d86bb800b735fb7b944612",
+      "frozen_launcher.py": "befcceb41004ae9062fba46cf20816b73a284308efd59d6f3e47606348cc0e48",
+      "gt_guard.py": "c6a2674ac1a9541a08572b3c34e2bbe6df6f55734551ca0a322c891c2813ab0d",
+      "depth_video_native.py": "72012712bc58460d7b6d03dc751fa08f7fc007f1de27272855daf3f192f79cf0",
+      "prior_adapter.py": "219723befd247327218562d240730cb9d939906bef79da8e5a5020209c0f831f",
+      "task011b_controller.py": "8ea96ee20a7e10a33fe05b452eedfdd58079a43b821c1d4d5bc05966af0a0304",
+      "reliability.py": "93a85b444e7b96b76bb23e3b4f8b44ad1238ef9d7022b424e4247aec1bf85349",
+      "protocol.py": "e3c3734739119de9beaaa1f109b6820dcf543118a0feddb385721a66f4530cd2",
+      "online_prior.py": "7c393f48acb14b3a7f7e05743eb489958f83bc2dbbfc1e89acd43c00f05250b9"
+    },
+    "frozen_CADP_sha256": "23da805f13e8aed23576564f1d453e452414f1cbc03855b0e5f597b49d2a91bd",
+    "base_B2_pre_matrix_sha256": "86863860b24796a6a41e9b9888f84c955d2a39bab305e43d2f910a76f509dc57"
+  },
+  "seal_before_next_batch": true
+}

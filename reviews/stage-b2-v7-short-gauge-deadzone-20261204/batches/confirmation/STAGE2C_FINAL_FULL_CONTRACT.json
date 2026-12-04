@@ -1,0 +1,45 @@
+{
+  "source": "Stage 2C PREREGISTRATION.json",
+  "source_sha256": "f05293ad0710fa854ab681d644e41763eed02e0ca84664ddc295f9ddf1db9840",
+  "real": {
+    "pairs": 36,
+    "complete": true,
+    "frame_coverage": 1.0,
+    "hardware_and_dispatch_audit": true,
+    "SE3_mean_parent_ratio_max": 1.0,
+    "SE3_pair_parent_ratio_max": 1.05,
+    "absolute_caps_mean_and_worst": {
+      "bonn_crowd": 0.024,
+      "walking_xyz": 0.024,
+      "downtown1": 0.45,
+      "downtown3": 0.32
+    },
+    "Sim3_mean_parent_ratio_max": 1.05,
+    "Sim3_pair_parent_ratio_max": 1.1
+  },
+  "viper": {
+    "anchor_sequences": [
+      "train_010_00245-00308",
+      "train_034_00956-01019"
+    ],
+    "anchor_runs": 6,
+    "final_pre_disp_ratio_range": [
+      0.85,
+      1.15
+    ],
+    "SE3_mean_and_pair_parent_ratio_max": 1.05,
+    "SE3_nonregression_sequences": [
+      "train_004_01658-01721",
+      "train_031_00042-00105",
+      "train_034_00956-01019"
+    ],
+    "night_separate_fields": [
+      "SE3",
+      "Sim3",
+      "alignment_scale",
+      "raw_path_ratio"
+    ],
+    "night_geometry_unresolved": true
+  },
+  "projection": "Stage B1d final_full, seed 43, nine real sequences and four VIPER windows"
+}

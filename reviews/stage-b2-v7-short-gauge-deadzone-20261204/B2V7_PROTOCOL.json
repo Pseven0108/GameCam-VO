@@ -1,0 +1,151 @@
+{
+  "parent_B2": "31782523ffce2bed48498c75dd7f0d6128d4e273",
+  "parent_B2v4": "1cebcb7ca9c9b71ed5514ab43d17138a563bd7b9",
+  "remote_port": 31189,
+  "remote_gpu_uuid": "GPU-ad57d209-5dc0-f3b7-eb5d-52bbd21fbc35",
+  "port_selection": "Active user-authorized v4/v5 RTX 3090 clone on port 31189",
+  "power_policy": "KEEP_REMOTE_ONLINE",
+  "scorer_sha256": "f5b2c70beb8e72fc1c4e39475549eb35da4eb396cfaa2499a952c673f9d813b0",
+  "arms": {
+    "a": {
+      "name": "ArmB2v7_ShortUnitGauge_Consensus",
+      "short_target": 1.0,
+      "short_max": 1.0,
+      "short_min": 1.0,
+      "unit_field": true
+    }
+  },
+  "micro_cases": [
+    [
+      "bonn_balloon",
+      43
+    ],
+    [
+      "bonn_balloon",
+      44
+    ],
+    [
+      "bonn_balloon",
+      45
+    ]
+  ],
+  "reusable_v4": [
+    [
+      "downtown1",
+      43
+    ],
+    [
+      "downtown2",
+      43
+    ],
+    [
+      "downtown5",
+      43
+    ],
+    [
+      "downtown5",
+      44
+    ],
+    [
+      "downtown5",
+      45
+    ],
+    [
+      "downtown7",
+      43
+    ],
+    [
+      "downtown7",
+      44
+    ],
+    [
+      "downtown7",
+      45
+    ],
+    [
+      "train_010_00245-00308",
+      43
+    ],
+    [
+      "train_010_00245-00308",
+      44
+    ],
+    [
+      "train_010_00245-00308",
+      45
+    ]
+  ],
+  "fixed_confirmation_new": [
+    [
+      "bonn_crowd",
+      43
+    ],
+    [
+      "bonn_crowd",
+      44
+    ],
+    [
+      "bonn_crowd",
+      45
+    ],
+    [
+      "walking_halfsphere",
+      43
+    ],
+    [
+      "walking_halfsphere",
+      44
+    ],
+    [
+      "walking_halfsphere",
+      45
+    ],
+    [
+      "downtown4",
+      43
+    ],
+    [
+      "downtown4",
+      44
+    ],
+    [
+      "downtown4",
+      45
+    ]
+  ],
+  "micro_gate": {
+    "SE3_mean_parent_ratio": 1.0,
+    "SE3_seed_parent_ratio": 1.05,
+    "Sim3_mean_parent_ratio": 1.05,
+    "Sim3_seed_parent_ratio": 1.1,
+    "parent_values": "Frozen per-support baseline at full precision",
+    "strict_SE3_mean": true
+  },
+  "full_checklist_rows": 582,
+  "probe": {
+    "sequence": "train_004_01658-01721",
+    "seed": 43,
+    "id": "contract001",
+    "count": 1,
+    "origin_commit": "5b7d268fb49e0ce7112488fa35d6d2615a5d16cf",
+    "origin_arm": "ArmB2v6a_ShortUnitPass_Consensus",
+    "new_GPU_runs": 0
+  },
+  "v4_reuse_rule": "Both v4 phase seals are rehashed. Spatial fields, the scalar budget, effective gamma and final gauge deadzone must all be 0-ULP identical with zero short weight.",
+  "algorithm_files": [
+    "protocol.py",
+    "ba_adapter.py"
+  ],
+  "parent_B2v5": "8aede771b69ea0345afc847b3dc4362060e545b2",
+  "parent_B2v6": "5b7d268fb49e0ce7112488fa35d6d2615a5d16cf",
+  "gauge_deadzone": {
+    "base": 0.025,
+    "clean_short": 0.0,
+    "consensus_threshold": 0.05
+  },
+  "unchanged_v6_algorithm_files": [
+    "online_prior.py",
+    "b1_depth_adapter.py"
+  ],
+  "execution_basis": "Single v7 arm. Inherit the v6 micro and confirmation phase admission rules and the full 582-row Stage 2C checklist. Reuse the sealed v6a GPU kernel contract."
+}

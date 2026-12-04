@@ -1,0 +1,79 @@
+--- Stage_B2_v6a/protocol.py
++++ micro_a/protocol.py
+@@ -5,7 +5,7 @@
+ HERE=Path(__file__).resolve().parent
+ PARENT='M3D_FocalFix'
+ TOP50='ArmB1d_Top50_DeadzoneGauge'
+-SOFT_GENTLE='ArmB2v6a_ShortUnitPass_Consensus'
++SOFT_GENTLE='ArmB2v7_ShortUnitGauge_Consensus'
+ SOFT_PURE='ArmB1d_SoftPass1_PureNorm98'
+ HIST_C_NATIVE='ArmB1c_Norm98SafeCap_NativeFinal'
+ HIST_C_TOP25='ArmB1c_Confluence_Top25_7p12'
+@@ -19,6 +19,7 @@
+ HISTORICAL_ARMS=(HIST_NORM,HIST_BUDGET,HIST_CONFLUENCE,SAFEP1,HIST_C_NATIVE,HIST_C_TOP25,HIST_C_LITE)
+ SCHEDULES={TOP50:(7,12,.005), SOFT_GENTLE:(7,12,None), SOFT_PURE:(7,12,None)}
+ GAUGE_LOG_DEADZONE=.025
++CLEAN_SHORT_GAUGE_LOG_DEADZONE=0.0
+ ARMS=(PARENT,)+NEW_ARMS
+ SEEDS=(43,)
+ SEQUENCES=('downtown1','downtown3','bonn_crowd','walking_xyz','walking_halfsphere','downtown2','downtown6','downtown7','sitting_static','train_004_01658-01721','train_010_00245-00308','train_031_00042-00105','train_034_00956-01019')
+--- Stage_B2_v6a/ba_adapter.py
++++ micro_a/ba_adapter.py
+@@ -6,7 +6,8 @@
+ from final_telemetry import FinalKernelObserver
+ from online_prior import (blend_budget_params, blended_slot_strength, causal_consistency_trust,
+                           effective_gamma, minimum_budget_multiplier, simplex_weights)
+-from protocol import GAUGE_LOG_DEADZONE, NEW_ARMS, SCHEDULES, SOFT_ARMS, SOFT_GENTLE, USE_SHORT_UNIT_FIELD
++from protocol import (CLEAN_SHORT_GAUGE_LOG_DEADZONE, GAUGE_LOG_DEADZONE,
++                      NEW_ARMS, SCHEDULES, SOFT_ARMS, SOFT_GENTLE, USE_SHORT_UNIT_FIELD)
+ 
+ ARMS = NEW_ARMS
+ 
+@@ -91,7 +92,14 @@
+     return out
+ 
+ 
+-def restore_similarity(video, n, d_p1, gauge_anchors, mask_cs):
++def effective_gauge_deadzone(w_short):
++    assert 0. <= w_short <= 1.
++    if w_short == 0.:
++        return GAUGE_LOG_DEADZONE
++    return (1. - w_short) * GAUGE_LOG_DEADZONE + w_short * CLEAN_SHORT_GAUGE_LOG_DEADZONE
++
++
++def restore_similarity(video, n, d_p1, gauge_anchors, mask_cs, *, log_deadzone=GAUGE_LOG_DEADZONE):
+     """Use CleanStatic consensus when the two valid gauge estimates disagree."""
+     live = video.disps[:n]
+     finite = torch.isfinite(live) & (live > 1e-4)
+@@ -117,7 +125,7 @@
+     if scale is None:
+         scale = 1.
+     else:
+-        deadzone = abs(math.log(scale)) <= GAUGE_LOG_DEADZONE
++        deadzone = abs(math.log(scale)) <= log_deadzone
+         if not deadzone:
+             with video.get_lock():
+                 video.disps[:n] /= scale
+@@ -127,7 +135,7 @@
+             applied = scale
+     return dict(s_restore_raw=raw, s_restore=scale, applied_scale=applied,
+                 gauge_valid_pixels=count, gauge_applied=raw is not None and not deadzone,
+-                deadzone_skipped=deadzone, gauge_log_deadzone=GAUGE_LOG_DEADZONE,
++                deadzone_skipped=deadzone, gauge_log_deadzone=log_deadzone, gauge_log_deadzone_base=GAUGE_LOG_DEADZONE,
+                 gauge_selection_source=source, gauge_t25_valid_pixels=count_t25,
+                 gauge_cs_valid_pixels=count_cs, s_t25=s_t25, s_cs=s_cs,
+                 s_t25_raw=raw_t25, s_cs_raw=raw_cs, gauge_abs_log_disagreement=disagreement,
+@@ -248,9 +256,11 @@
+ 
+             dispatch = 'CADP_DR_FINAL_PASS1' if soft else 'FROZEN_NATIVE'
+             assert [row['dispatch'] for row in profiler.calls] == [dispatch]*pass1_steps + ['FROZEN_NATIVE']*free_steps
+-            gauge = restore_similarity(v, n, d_p1, gauge_mask, mask_cs if consensus else gauge_mask)
++            deadzone_eff = effective_gauge_deadzone(short) if consensus else GAUGE_LOG_DEADZONE
++            gauge = restore_similarity(v, n, d_p1, gauge_mask, mask_cs if consensus else gauge_mask,
++                                       log_deadzone=deadzone_eff)
+             log('BA_CALLS.jsonl', dict(event='GAUGE_RESTORE', phase='FINAL_GLOBAL_BA', final_pass=2,
+-                **gauge, **schedule, pass1_frame_kept=stats['pass1_frame_kept'],
++                **gauge, **schedule, final_w_short=short, pass1_frame_kept=stats['pass1_frame_kept'],
+                 pass1_px_kept=stats['pass1_px_kept'], gauge_anchor_mask='INDEPENDENT_TOP25_CLEAN_STATIC',
+                 gauge_filter_mode=stats['gauge_filter_mode'], gauge_anchor_px=stats['gauge_anchor_px'],
+                 filter_mode=stats['filter_mode']))

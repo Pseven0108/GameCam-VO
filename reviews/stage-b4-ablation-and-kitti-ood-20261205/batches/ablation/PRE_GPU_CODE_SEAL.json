@@ -1,0 +1,111 @@
+{
+  "status": "CPU_AND_RGB_CONTRACTS_PASS",
+  "wave": "ablation",
+  "GT_read": false,
+  "run_count": 39,
+  "fixed_case_identities": [
+    "downtown5__Abl_NoDeadzone__s43_a01",
+    "downtown5__Abl_NoBudgetComp__s43_a01",
+    "downtown5__Abl_NoTop25Consensus__s43_a01",
+    "downtown5__Abl_NoDeadzone__s44_a01",
+    "downtown5__Abl_NoBudgetComp__s44_a01",
+    "downtown5__Abl_NoTop25Consensus__s44_a01",
+    "downtown5__Abl_NoDeadzone__s45_a01",
+    "downtown5__Abl_NoBudgetComp__s45_a01",
+    "downtown5__Abl_NoTop25Consensus__s45_a01",
+    "downtown7__Abl_NoDeadzone__s43_a01",
+    "downtown7__Abl_NoBudgetComp__s43_a01",
+    "downtown7__Abl_NoTop25Consensus__s43_a01",
+    "downtown7__Abl_NoDeadzone__s44_a01",
+    "downtown7__Abl_NoBudgetComp__s44_a01",
+    "downtown7__Abl_NoTop25Consensus__s44_a01",
+    "downtown7__Abl_NoDeadzone__s45_a01",
+    "downtown7__Abl_NoBudgetComp__s45_a01",
+    "downtown7__Abl_NoTop25Consensus__s45_a01",
+    "walking_halfsphere__Abl_NoDeadzone__s43_a01",
+    "walking_halfsphere__Abl_NoBudgetComp__s43_a01",
+    "walking_halfsphere__Abl_NoTop25Consensus__s43_a01",
+    "walking_halfsphere__Abl_NoDeadzone__s44_a01",
+    "walking_halfsphere__Abl_NoBudgetComp__s44_a01",
+    "walking_halfsphere__Abl_NoTop25Consensus__s44_a01",
+    "walking_halfsphere__Abl_NoDeadzone__s45_a01",
+    "walking_halfsphere__Abl_NoBudgetComp__s45_a01",
+    "walking_halfsphere__Abl_NoTop25Consensus__s45_a01",
+    "bonn_balloon__Abl_NoTop25Consensus__s43_a01",
+    "bonn_balloon__Abl_NoTop25Consensus__s44_a01",
+    "bonn_balloon__Abl_NoTop25Consensus__s45_a01",
+    "train_010_00245-00308__Abl_NoDeadzone__s43_a01",
+    "train_010_00245-00308__Abl_NoBudgetComp__s43_a01",
+    "train_010_00245-00308__Abl_NoTop25Consensus__s43_a01",
+    "train_010_00245-00308__Abl_NoDeadzone__s44_a01",
+    "train_010_00245-00308__Abl_NoBudgetComp__s44_a01",
+    "train_010_00245-00308__Abl_NoTop25Consensus__s44_a01",
+    "train_010_00245-00308__Abl_NoDeadzone__s45_a01",
+    "train_010_00245-00308__Abl_NoBudgetComp__s45_a01",
+    "train_010_00245-00308__Abl_NoTop25Consensus__s45_a01"
+  ],
+  "execution_sha256": {
+    "b4_common.py": "652b493a6358d3664bd4a96e8f69b190b2f8be7c16ba54743827d335894f5946",
+    "remote_matrix.py": "faafaf6a3645f9a903f443c8166de5f91514d455e05ff2bcd4b4ea79c0a5155d"
+  },
+  "runtime_deployment_sha256": "5be3dff72fd66510dd7fafed679ca5f1cf635af2302c2d52fed88c9de2278462",
+  "admission_sha256": {
+    "ALGORITHM_ABLATION.diff": "df2002ba5500058c0b744e9387bab3f1c9d8388696ec5f8ba789ad7b041a82ea",
+    "CPU_ABLATION_CHECKS.json": "c019dd9f75f5af34fc7252ea0dccbc694de64834e15171456cf7257f06ce7b5c",
+    "BIT_IDENTICAL_ABLATION_REUSE.json": "94a95c625a1bd0770943d551c86d7335593696325ba7bef8ef8b16693f4a661b",
+    "HISTORICAL_ABLATION_ADMISSION.json": "2d9bc1416760ba4edaf286bff9d737e9e894d835d969cdb7c7479f2199a67387"
+  },
+  "input_receipts": {
+    "downtown5": {
+      "sequence": "downtown5",
+      "frames": 2157,
+      "status": "PASS",
+      "package_sha256": "ac4960ac9802993a67a1445d1e9dbea048747921411a369d9798eb6a81464701",
+      "metadata_sha256": "ec0b3466646975805bbb73bf4d48008757f6a77b9f34923fb056530728e0bfe4",
+      "bytes": 662497280,
+      "no_GT_files": true,
+      "time": 1796440537.2252843
+    },
+    "downtown7": {
+      "sequence": "downtown7",
+      "frames": 1900,
+      "status": "PASS",
+      "package_sha256": "8ee5333da3ecda0af8c90f35fefc5abc5a80e2d9ac304a6db067414e0619fc18",
+      "metadata_sha256": "d967c9dda2fb661516564890f0fbfe7c73370920ba2ae0ae2e3fd9ee5dd5d591",
+      "bytes": 551331840,
+      "no_GT_files": true,
+      "time": 1796440539.3567529
+    },
+    "walking_halfsphere": {
+      "sequence": "walking_halfsphere",
+      "frames": 1065,
+      "status": "PASS",
+      "package_sha256": "aef28387e7715e76da2127f6f382f7001a0e03fa83c9e652f70aae99fb350fce",
+      "metadata_sha256": "73ea7ad82f0d33692ae2a86a5da27047cffdd509810f43e2c006ac658ca20396",
+      "bytes": 353075200,
+      "no_GT_files": true,
+      "time": 1796440540.7099698
+    },
+    "bonn_balloon": {
+      "sequence": "bonn_balloon",
+      "frames": 439,
+      "status": "PASS",
+      "package_sha256": "f48754e884cdd7b3145ed1a0bbb0a65a55591ff79e5dd65db6937c1e874dcf27",
+      "metadata_sha256": "9c1dfd4b839c96f0269e79a4c681f7d0d0c44daa689119cb2736f8bf63411734",
+      "bytes": 127088640,
+      "no_GT_files": true,
+      "time": 1796440541.21617
+    },
+    "train_010_00245-00308": {
+      "sequence": "train_010_00245-00308",
+      "frames": 64,
+      "status": "PASS",
+      "package_sha256": "bee35db1892a505fd852f79001b4be55db27dfc766cca62196ff051ed4d78624",
+      "metadata_sha256": "805c776f25983dea527019d55e34691142e85bb97f18c15b41a9286810776d5a",
+      "bytes": 20049920,
+      "no_GT_files": true,
+      "time": 1796440541.310075
+    }
+  },
+  "time": 1796440629.2729442
+}

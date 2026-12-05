@@ -1,0 +1,88 @@
+--- frozen_v7/protocol.py
++++ Abl_NoDeadzone/protocol.py
+@@ -18,7 +18,7 @@
+ NEW_ARMS=(TOP50,*SOFT_ARMS)
+ HISTORICAL_ARMS=(HIST_NORM,HIST_BUDGET,HIST_CONFLUENCE,SAFEP1,HIST_C_NATIVE,HIST_C_TOP25,HIST_C_LITE)
+ SCHEDULES={TOP50:(7,12,.005), SOFT_GENTLE:(7,12,None), SOFT_PURE:(7,12,None)}
+-GAUGE_LOG_DEADZONE=.025
++GAUGE_LOG_DEADZONE=0.0
+ CLEAN_SHORT_GAUGE_LOG_DEADZONE=0.0
+ ARMS=(PARENT,)+NEW_ARMS
+ SEEDS=(43,)
+--- frozen_v7/online_prior.py
++++ Abl_NoBudgetComp/online_prior.py
+@@ -155,12 +155,7 @@
+ def effective_gamma(base, mean_strength, tau, *, tau_agree=None, tau_range=None,
+                     clean_short_target=CLEAN_SHORT_BUDGET_TARGET, clean_short_max=CLEAN_SHORT_BUDGET_MAX,
+                     clean_short_min=CLEAN_SHORT_MIN_MULTIPLIER):
+-    budget_target, budget_max, gamma_cap = blend_budget_params(
+-        tau, tau_agree=tau_agree, tau_range=tau_range,
+-        clean_short_target=clean_short_target, clean_short_max=clean_short_max)
+-    floor = minimum_budget_multiplier(tau_agree, tau_range, clean_short_min)
+-    raw_multiplier = min(max(budget_target / max(mean_strength, 1e-4), floor), budget_max)
+-    return min(base * raw_multiplier, max(base, gamma_cap))
++    return base
+ 
+ 
+ def budget_args(args, mean_strength, arm, *, tau=0., tau_agree=None, tau_range=None):
+--- frozen_v7/ba_adapter.py
++++ Abl_NoTop25Consensus/ba_adapter.py
+@@ -100,7 +100,7 @@
+ 
+ 
+ def restore_similarity(video, n, d_p1, gauge_anchors, mask_cs, *, log_deadzone=GAUGE_LOG_DEADZONE):
+-    """Use CleanStatic consensus when the two valid gauge estimates disagree."""
++    """Estimate the gauge from the full CleanStatic mask."""
+     live = video.disps[:n]
+     finite = torch.isfinite(live) & (live > 1e-4)
+ 
+@@ -114,12 +114,9 @@
+         raw = torch.median(live[valid] / denominator)
+         return count, float(raw.item()), float(raw.clamp(.05,20.).item())
+ 
+-    count_t25, raw_t25, s_t25 = estimate(gauge_anchors)
+     count_cs, raw_cs, s_cs = estimate(mask_cs)
+-    disagreement = abs(math.log(s_t25 / s_cs)) if s_t25 is not None and s_cs is not None else None
+-    fallback = disagreement is not None and disagreement > .05
+-    count, raw, scale = (count_cs, raw_cs, s_cs) if fallback else (count_t25, raw_t25, s_t25)
+-    source = 'clean_static_consensus_fallback' if fallback else 'top25'
++    count, raw, scale = count_cs, raw_cs, s_cs
++    source = 'clean_static_only'
+     applied = 1.
+     deadzone = False
+     if scale is None:
+@@ -136,10 +133,10 @@
+     return dict(s_restore_raw=raw, s_restore=scale, applied_scale=applied,
+                 gauge_valid_pixels=count, gauge_applied=raw is not None and not deadzone,
+                 deadzone_skipped=deadzone, gauge_log_deadzone=log_deadzone, gauge_log_deadzone_base=GAUGE_LOG_DEADZONE,
+-                gauge_selection_source=source, gauge_t25_valid_pixels=count_t25,
+-                gauge_cs_valid_pixels=count_cs, s_t25=s_t25, s_cs=s_cs,
+-                s_t25_raw=raw_t25, s_cs_raw=raw_cs, gauge_abs_log_disagreement=disagreement,
+-                gauge_consensus_log_limit=.05)
++                gauge_selection_source=source, gauge_t25_valid_pixels=0,
++                gauge_cs_valid_pixels=count_cs, s_t25=None, s_cs=s_cs,
++                s_t25_raw=None, s_cs_raw=raw_cs, gauge_abs_log_disagreement=None,
++                gauge_consensus_log_limit=None)
+ 
+ 
+ def consensus_pass1_gamma(base, mean_strength, *, tau=0., tau_agree=None, tau_range=None):
+@@ -182,7 +179,9 @@
+         stats.update(gate_stats, budget_target_eff=target, budget_max_eff=limit,
+                      min_budget_multiplier_eff=minimum_budget_multiplier(agreement, depth), gamma_cap_eff=cap,
+                      w_conflict=conflict, w_short=short, w_long=long)
+-        gauge_anchors, gauge_stats = filter_reliable_anchors(mask_cs, gauge_strength, m_orig)
++        gauge_anchors = mask_cs
++        gauge_stats = dict(filter_mode='clean_static_only', pass1_px_kept=int(mask_cs.sum()),
++                           pass1_px_top25=None, pass1_px_top50=None)
+         if soft:
+             mask = mask_cs
+             z = m_orig[mask].reciprocal()
+@@ -261,7 +260,7 @@
+                                        log_deadzone=deadzone_eff)
+             log('BA_CALLS.jsonl', dict(event='GAUGE_RESTORE', phase='FINAL_GLOBAL_BA', final_pass=2,
+                 **gauge, **schedule, final_w_short=short, pass1_frame_kept=stats['pass1_frame_kept'],
+-                pass1_px_kept=stats['pass1_px_kept'], gauge_anchor_mask='INDEPENDENT_TOP25_CLEAN_STATIC',
++                pass1_px_kept=stats['pass1_px_kept'], gauge_anchor_mask='FULL_CLEAN_STATIC',
+                 gauge_filter_mode=stats['gauge_filter_mode'], gauge_anchor_px=stats['gauge_anchor_px'],
+                 filter_mode=stats['filter_mode']))
+             final = v.disps[:n]

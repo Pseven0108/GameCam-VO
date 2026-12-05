@@ -1,0 +1,1457 @@
+{
+  "status": "RGB_READY_GT_DEFERRED",
+  "sequences": {
+    "kitti_04": {
+      "sequence": "kitti_04",
+      "original_hw": [
+        370,
+        1226
+      ],
+      "output_hw": [
+        192,
+        640
+      ],
+      "frames": 271,
+      "official_RGB_archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip",
+      "archive_version_etag": "\"737518363a6617bcc2e2d2210becdac4-8225\"",
+      "archive_bytes": 68989244961,
+      "original_RGB_payload_bytes": 213093979,
+      "range_response_bytes": 213120266,
+      "rgb_decode_complete": true,
+      "timestamps_sha256": "d78cfcd055c9281ae3e6bfeebab1874aeb3730f09f129bd94c53ecfe40f9b0fb",
+      "no_GT_files": true,
+      "GT_read": false,
+      "gt_pose_sha256": null,
+      "GT_extrinsic_formula": "solve(K,P2[:,3]) and right-multiply inverse transform",
+      "official_config_chain": {
+        "configs/Dynamic/YouTube/youtube.yaml": "191e3f727e5c3296f1ca6689539b61e14d49d7702312eaba32545016a3bc7d88",
+        "configs/droid_w.yaml": "4018bf870e2536de98c1f48635636e7eaa47a147ccde561d24c0d4a8eaebe01d"
+      },
+      "P2": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          46.88783
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.1178601
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ]
+      ],
+      "P0": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          0.0
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "cam2_K": [
+        [
+          707.0912,
+          0.0,
+          601.8873
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cam0_to_cam2_translation_m": [
+        0.06103058397167452,
+        -0.0014397217004244998,
+        0.006203223
+      ],
+      "T_cam2_cam0": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.06103058397167452
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0014397217004244998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "calibration_sha256": "5e7b3136edf2799be47e472ca9c5362fcacbee5d21c6ab8038506b8691b8b9ec",
+      "calibration_archive_sha256": "fa45d2bbff828776e6df689b161415fb7cd719345454b6d3567c2ff81fa4d075",
+      "reconstruction_max_abs_error": 2.7755575615628914e-17,
+      "config": {
+        "verbose": true,
+        "gui": false,
+        "stride": 1,
+        "max_frames": -1,
+        "setup_seed": 43,
+        "fast_mode": true,
+        "device": "cuda:0",
+        "save_gt_poses": false,
+        "droidvis": false,
+        "debug": false,
+        "traj_filler": {
+          "use_dino_features": false
+        },
+        "mapping": {
+          "enable": false,
+          "online_plotting": false,
+          "full_resolution": false,
+          "final_refine_iters": 20000,
+          "eval_before_final_ba": true,
+          "deform_gaussians": true,
+          "pcd_downsample": 32,
+          "pcd_downsample_init": 16,
+          "adaptive_pointsize": true,
+          "point_size": 0.05,
+          "Training": {
+            "ssim_loss": true,
+            "alpha": 0.5,
+            "init_itr_num": 500,
+            "init_gaussian_update": 100,
+            "init_gaussian_reset": 500,
+            "init_gaussian_th": 0.005,
+            "init_gaussian_extent": 30,
+            "mapping_itr_num": 50,
+            "gaussian_update_every": 1500,
+            "gaussian_update_offset": 500,
+            "gaussian_th": 0.7,
+            "gaussian_extent": 1.0,
+            "gaussian_reset": 20001,
+            "size_threshold": 20,
+            "window_size": 10,
+            "edge_threshold": 4,
+            "rgb_boundary_threshold": 0.01,
+            "spherical_harmonics": false,
+            "lr": {
+              "cam_rot_delta": 0.003,
+              "cam_trans_delta": 0.001
+            }
+          },
+          "opt_params": {
+            "position_lr_init": 0.00016,
+            "position_lr_final": 1.6e-06,
+            "position_lr_delay_mult": 0.01,
+            "position_lr_max_steps": 30000,
+            "feature_lr": 0.0025,
+            "opacity_lr": 0.05,
+            "scaling_lr": 0.001,
+            "rotation_lr": 0.001,
+            "percent_dense": 0.01,
+            "lambda_dssim": 0.2,
+            "densify_grad_threshold": 0.0002
+          },
+          "model_params": {
+            "sh_degree": 0
+          },
+          "pipeline_params": {
+            "convert_SHs_python": false,
+            "compute_cov3D_python": false
+          },
+          "uncertainty_params": {
+            "activate": true,
+            "vis_uncertainty_online": false,
+            "mapping_loss_type": "normalized_l1",
+            "train_frac_fix": 0.3,
+            "ssim_window_size": 7,
+            "ssim_median_filter_size": 5,
+            "reg_stride": 2,
+            "opacity_th_for_uncer_loss": 0.9,
+            "uncer_depth_mult": 0.2
+          }
+        },
+        "tracking": {
+          "pretrained": "./pretrained/droid.pth",
+          "buffer": 500,
+          "beta": 0.75,
+          "warmup": 12,
+          "max_age": 50,
+          "mono_thres": 0.1,
+          "motion_filter": {
+            "thresh": 3.0
+          },
+          "multiview_filter": {
+            "thresh": 0.01,
+            "visible_num": 2
+          },
+          "frontend": {
+            "enable_loop": false,
+            "enable_online_ba": false,
+            "keyframe_thresh": 3.0,
+            "thresh": 16.0,
+            "window": 25,
+            "radius": 2,
+            "nms": 1,
+            "max_factors": 75,
+            "enable_opt_dyn_mask": true
+          },
+          "backend": {
+            "final_ba": true,
+            "ba_freq": 20,
+            "thresh": 25.0,
+            "radius": 1,
+            "nms": 5,
+            "loop_window": 25,
+            "loop_thresh": 25.0,
+            "loop_radius": 1,
+            "loop_nms": 10,
+            "metric_depth_reg": true,
+            "normalize": false
+          },
+          "uncertainty_params": {
+            "feature_dim": 384,
+            "activate": true,
+            "visualize": true,
+            "gamma_data": 0.1,
+            "gamma_prior": 0.05,
+            "gamma_depth": 0.01,
+            "lr": 0.1,
+            "weight_decay": 0.002,
+            "gba_lr": 0.1,
+            "gba_weight_decay": 0.002,
+            "enable_affine_transform": true,
+            "enable_bidirectional_uncer": false
+          },
+          "force_keyframe_every_n_frames": -1,
+          "nb_ref_frame_metric_depth_filtering": 6
+        },
+        "cam": {
+          "H": 370,
+          "W": 1226,
+          "fx": 707.0912,
+          "fy": 707.0912,
+          "cx": 601.8873,
+          "cy": 183.1104,
+          "png_depth_scale": 1.0,
+          "H_edge": 0,
+          "W_edge": 0,
+          "H_out": 192,
+          "W_out": 640
+        },
+        "mono_prior": {
+          "depth": "metric3d_vit_large",
+          "save_depth": false,
+          "feature_extractor": "dinov2_reg_small_fine",
+          "save_feature": false
+        },
+        "data": {
+          "output": "./Outputs/YouTube",
+          "input_folder": "ROOT_FOLDER_PLACEHOLDER/kitti_04",
+          "root_folder": "./datasets/YouTube"
+        },
+        "dataset": "youtube",
+        "scene": "kitti_04"
+      },
+      "K_out": [
+        369.11773681640625,
+        366.9230041503906,
+        314.1989440917969,
+        95.01945495605469
+      ]
+    },
+    "kitti_03": {
+      "sequence": "kitti_03",
+      "original_hw": [
+        375,
+        1242
+      ],
+      "output_hw": [
+        192,
+        640
+      ],
+      "frames": 801,
+      "official_RGB_archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip",
+      "archive_version_etag": "\"737518363a6617bcc2e2d2210becdac4-8225\"",
+      "archive_bytes": 68989244961,
+      "original_RGB_payload_bytes": 701663854,
+      "range_response_bytes": 701741551,
+      "rgb_decode_complete": true,
+      "timestamps_sha256": "dfabf563ac698165e445d2b6f7ca18da0a85b2cf317e30a7fecb2d8d754c4fec",
+      "no_GT_files": true,
+      "GT_read": false,
+      "gt_pose_sha256": null,
+      "GT_extrinsic_formula": "solve(K,P2[:,3]) and right-multiply inverse transform",
+      "official_config_chain": {
+        "configs/Dynamic/YouTube/youtube.yaml": "191e3f727e5c3296f1ca6689539b61e14d49d7702312eaba32545016a3bc7d88",
+        "configs/droid_w.yaml": "4018bf870e2536de98c1f48635636e7eaa47a147ccde561d24c0d4a8eaebe01d"
+      },
+      "P2": [
+        [
+          721.5377,
+          0.0,
+          609.5593,
+          44.85728
+        ],
+        [
+          0.0,
+          721.5377,
+          172.854,
+          0.2163791
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.002745884
+        ]
+      ],
+      "P0": [
+        [
+          721.5377,
+          0.0,
+          609.5593,
+          0.0
+        ],
+        [
+          0.0,
+          721.5377,
+          172.854,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "cam2_K": [
+        [
+          721.5377,
+          0.0,
+          609.5593
+        ],
+        [
+          0.0,
+          721.5377,
+          172.854
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cam0_to_cam2_translation_m": [
+        0.0598492648008258,
+        -0.0003579271504953935,
+        0.002745884
+      ],
+      "T_cam2_cam0": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0598492648008258
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0003579271504953935
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.002745884
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "calibration_sha256": "d76b5668c898c4c6eba9b1024eeba43694cf9026362a2d85b893e3039f8934d0",
+      "calibration_archive_sha256": "fa45d2bbff828776e6df689b161415fb7cd719345454b6d3567c2ff81fa4d075",
+      "reconstruction_max_abs_error": 2.7755575615628914e-17,
+      "config": {
+        "verbose": true,
+        "gui": false,
+        "stride": 1,
+        "max_frames": -1,
+        "setup_seed": 43,
+        "fast_mode": true,
+        "device": "cuda:0",
+        "save_gt_poses": false,
+        "droidvis": false,
+        "debug": false,
+        "traj_filler": {
+          "use_dino_features": false
+        },
+        "mapping": {
+          "enable": false,
+          "online_plotting": false,
+          "full_resolution": false,
+          "final_refine_iters": 20000,
+          "eval_before_final_ba": true,
+          "deform_gaussians": true,
+          "pcd_downsample": 32,
+          "pcd_downsample_init": 16,
+          "adaptive_pointsize": true,
+          "point_size": 0.05,
+          "Training": {
+            "ssim_loss": true,
+            "alpha": 0.5,
+            "init_itr_num": 500,
+            "init_gaussian_update": 100,
+            "init_gaussian_reset": 500,
+            "init_gaussian_th": 0.005,
+            "init_gaussian_extent": 30,
+            "mapping_itr_num": 50,
+            "gaussian_update_every": 1500,
+            "gaussian_update_offset": 500,
+            "gaussian_th": 0.7,
+            "gaussian_extent": 1.0,
+            "gaussian_reset": 20001,
+            "size_threshold": 20,
+            "window_size": 10,
+            "edge_threshold": 4,
+            "rgb_boundary_threshold": 0.01,
+            "spherical_harmonics": false,
+            "lr": {
+              "cam_rot_delta": 0.003,
+              "cam_trans_delta": 0.001
+            }
+          },
+          "opt_params": {
+            "position_lr_init": 0.00016,
+            "position_lr_final": 1.6e-06,
+            "position_lr_delay_mult": 0.01,
+            "position_lr_max_steps": 30000,
+            "feature_lr": 0.0025,
+            "opacity_lr": 0.05,
+            "scaling_lr": 0.001,
+            "rotation_lr": 0.001,
+            "percent_dense": 0.01,
+            "lambda_dssim": 0.2,
+            "densify_grad_threshold": 0.0002
+          },
+          "model_params": {
+            "sh_degree": 0
+          },
+          "pipeline_params": {
+            "convert_SHs_python": false,
+            "compute_cov3D_python": false
+          },
+          "uncertainty_params": {
+            "activate": true,
+            "vis_uncertainty_online": false,
+            "mapping_loss_type": "normalized_l1",
+            "train_frac_fix": 0.3,
+            "ssim_window_size": 7,
+            "ssim_median_filter_size": 5,
+            "reg_stride": 2,
+            "opacity_th_for_uncer_loss": 0.9,
+            "uncer_depth_mult": 0.2
+          }
+        },
+        "tracking": {
+          "pretrained": "./pretrained/droid.pth",
+          "buffer": 500,
+          "beta": 0.75,
+          "warmup": 12,
+          "max_age": 50,
+          "mono_thres": 0.1,
+          "motion_filter": {
+            "thresh": 3.0
+          },
+          "multiview_filter": {
+            "thresh": 0.01,
+            "visible_num": 2
+          },
+          "frontend": {
+            "enable_loop": false,
+            "enable_online_ba": false,
+            "keyframe_thresh": 3.0,
+            "thresh": 16.0,
+            "window": 25,
+            "radius": 2,
+            "nms": 1,
+            "max_factors": 75,
+            "enable_opt_dyn_mask": true
+          },
+          "backend": {
+            "final_ba": true,
+            "ba_freq": 20,
+            "thresh": 25.0,
+            "radius": 1,
+            "nms": 5,
+            "loop_window": 25,
+            "loop_thresh": 25.0,
+            "loop_radius": 1,
+            "loop_nms": 10,
+            "metric_depth_reg": true,
+            "normalize": false
+          },
+          "uncertainty_params": {
+            "feature_dim": 384,
+            "activate": true,
+            "visualize": true,
+            "gamma_data": 0.1,
+            "gamma_prior": 0.05,
+            "gamma_depth": 0.01,
+            "lr": 0.1,
+            "weight_decay": 0.002,
+            "gba_lr": 0.1,
+            "gba_weight_decay": 0.002,
+            "enable_affine_transform": true,
+            "enable_bidirectional_uncer": false
+          },
+          "force_keyframe_every_n_frames": -1,
+          "nb_ref_frame_metric_depth_filtering": 6
+        },
+        "cam": {
+          "H": 375,
+          "W": 1242,
+          "fx": 721.5377,
+          "fy": 721.5377,
+          "cx": 609.5593,
+          "cy": 172.854,
+          "png_depth_scale": 1.0,
+          "H_edge": 0,
+          "W_edge": 0,
+          "H_out": 192,
+          "W_out": 640
+        },
+        "mono_prior": {
+          "depth": "metric3d_vit_large",
+          "save_depth": false,
+          "feature_extractor": "dinov2_reg_small_fine",
+          "save_feature": false
+        },
+        "data": {
+          "output": "./Outputs/YouTube",
+          "input_folder": "ROOT_FOLDER_PLACEHOLDER/kitti_03",
+          "root_folder": "./datasets/YouTube"
+        },
+        "dataset": "youtube",
+        "scene": "kitti_03"
+      },
+      "K_out": [
+        371.8068542480469,
+        369.4273376464844,
+        314.1046447753906,
+        88.50125122070312
+      ]
+    },
+    "kitti_06": {
+      "sequence": "kitti_06",
+      "original_hw": [
+        370,
+        1226
+      ],
+      "output_hw": [
+        192,
+        640
+      ],
+      "frames": 1101,
+      "official_RGB_archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip",
+      "archive_version_etag": "\"737518363a6617bcc2e2d2210becdac4-8225\"",
+      "archive_bytes": 68989244961,
+      "original_RGB_payload_bytes": 886494974,
+      "range_response_bytes": 886601771,
+      "rgb_decode_complete": true,
+      "timestamps_sha256": "61c8f09665fb7e89e59515990425f41ec42049bbb2fc94493e69133ca14100cd",
+      "no_GT_files": true,
+      "GT_read": false,
+      "gt_pose_sha256": null,
+      "GT_extrinsic_formula": "solve(K,P2[:,3]) and right-multiply inverse transform",
+      "official_config_chain": {
+        "configs/Dynamic/YouTube/youtube.yaml": "191e3f727e5c3296f1ca6689539b61e14d49d7702312eaba32545016a3bc7d88",
+        "configs/droid_w.yaml": "4018bf870e2536de98c1f48635636e7eaa47a147ccde561d24c0d4a8eaebe01d"
+      },
+      "P2": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          46.88783
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.1178601
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ]
+      ],
+      "P0": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          0.0
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "cam2_K": [
+        [
+          707.0912,
+          0.0,
+          601.8873
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cam0_to_cam2_translation_m": [
+        0.06103058397167452,
+        -0.0014397217004244998,
+        0.006203223
+      ],
+      "T_cam2_cam0": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.06103058397167452
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0014397217004244998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "calibration_sha256": "5e7b3136edf2799be47e472ca9c5362fcacbee5d21c6ab8038506b8691b8b9ec",
+      "calibration_archive_sha256": "fa45d2bbff828776e6df689b161415fb7cd719345454b6d3567c2ff81fa4d075",
+      "reconstruction_max_abs_error": 2.7755575615628914e-17,
+      "config": {
+        "verbose": true,
+        "gui": false,
+        "stride": 1,
+        "max_frames": -1,
+        "setup_seed": 43,
+        "fast_mode": true,
+        "device": "cuda:0",
+        "save_gt_poses": false,
+        "droidvis": false,
+        "debug": false,
+        "traj_filler": {
+          "use_dino_features": false
+        },
+        "mapping": {
+          "enable": false,
+          "online_plotting": false,
+          "full_resolution": false,
+          "final_refine_iters": 20000,
+          "eval_before_final_ba": true,
+          "deform_gaussians": true,
+          "pcd_downsample": 32,
+          "pcd_downsample_init": 16,
+          "adaptive_pointsize": true,
+          "point_size": 0.05,
+          "Training": {
+            "ssim_loss": true,
+            "alpha": 0.5,
+            "init_itr_num": 500,
+            "init_gaussian_update": 100,
+            "init_gaussian_reset": 500,
+            "init_gaussian_th": 0.005,
+            "init_gaussian_extent": 30,
+            "mapping_itr_num": 50,
+            "gaussian_update_every": 1500,
+            "gaussian_update_offset": 500,
+            "gaussian_th": 0.7,
+            "gaussian_extent": 1.0,
+            "gaussian_reset": 20001,
+            "size_threshold": 20,
+            "window_size": 10,
+            "edge_threshold": 4,
+            "rgb_boundary_threshold": 0.01,
+            "spherical_harmonics": false,
+            "lr": {
+              "cam_rot_delta": 0.003,
+              "cam_trans_delta": 0.001
+            }
+          },
+          "opt_params": {
+            "position_lr_init": 0.00016,
+            "position_lr_final": 1.6e-06,
+            "position_lr_delay_mult": 0.01,
+            "position_lr_max_steps": 30000,
+            "feature_lr": 0.0025,
+            "opacity_lr": 0.05,
+            "scaling_lr": 0.001,
+            "rotation_lr": 0.001,
+            "percent_dense": 0.01,
+            "lambda_dssim": 0.2,
+            "densify_grad_threshold": 0.0002
+          },
+          "model_params": {
+            "sh_degree": 0
+          },
+          "pipeline_params": {
+            "convert_SHs_python": false,
+            "compute_cov3D_python": false
+          },
+          "uncertainty_params": {
+            "activate": true,
+            "vis_uncertainty_online": false,
+            "mapping_loss_type": "normalized_l1",
+            "train_frac_fix": 0.3,
+            "ssim_window_size": 7,
+            "ssim_median_filter_size": 5,
+            "reg_stride": 2,
+            "opacity_th_for_uncer_loss": 0.9,
+            "uncer_depth_mult": 0.2
+          }
+        },
+        "tracking": {
+          "pretrained": "./pretrained/droid.pth",
+          "buffer": 500,
+          "beta": 0.75,
+          "warmup": 12,
+          "max_age": 50,
+          "mono_thres": 0.1,
+          "motion_filter": {
+            "thresh": 3.0
+          },
+          "multiview_filter": {
+            "thresh": 0.01,
+            "visible_num": 2
+          },
+          "frontend": {
+            "enable_loop": false,
+            "enable_online_ba": false,
+            "keyframe_thresh": 3.0,
+            "thresh": 16.0,
+            "window": 25,
+            "radius": 2,
+            "nms": 1,
+            "max_factors": 75,
+            "enable_opt_dyn_mask": true
+          },
+          "backend": {
+            "final_ba": true,
+            "ba_freq": 20,
+            "thresh": 25.0,
+            "radius": 1,
+            "nms": 5,
+            "loop_window": 25,
+            "loop_thresh": 25.0,
+            "loop_radius": 1,
+            "loop_nms": 10,
+            "metric_depth_reg": true,
+            "normalize": false
+          },
+          "uncertainty_params": {
+            "feature_dim": 384,
+            "activate": true,
+            "visualize": true,
+            "gamma_data": 0.1,
+            "gamma_prior": 0.05,
+            "gamma_depth": 0.01,
+            "lr": 0.1,
+            "weight_decay": 0.002,
+            "gba_lr": 0.1,
+            "gba_weight_decay": 0.002,
+            "enable_affine_transform": true,
+            "enable_bidirectional_uncer": false
+          },
+          "force_keyframe_every_n_frames": -1,
+          "nb_ref_frame_metric_depth_filtering": 6
+        },
+        "cam": {
+          "H": 370,
+          "W": 1226,
+          "fx": 707.0912,
+          "fy": 707.0912,
+          "cx": 601.8873,
+          "cy": 183.1104,
+          "png_depth_scale": 1.0,
+          "H_edge": 0,
+          "W_edge": 0,
+          "H_out": 192,
+          "W_out": 640
+        },
+        "mono_prior": {
+          "depth": "metric3d_vit_large",
+          "save_depth": false,
+          "feature_extractor": "dinov2_reg_small_fine",
+          "save_feature": false
+        },
+        "data": {
+          "output": "./Outputs/YouTube",
+          "input_folder": "ROOT_FOLDER_PLACEHOLDER/kitti_06",
+          "root_folder": "./datasets/YouTube"
+        },
+        "dataset": "youtube",
+        "scene": "kitti_06"
+      },
+      "K_out": [
+        369.11773681640625,
+        366.9230041503906,
+        314.1989440917969,
+        95.01945495605469
+      ]
+    },
+    "kitti_07": {
+      "sequence": "kitti_07",
+      "original_hw": [
+        370,
+        1226
+      ],
+      "output_hw": [
+        192,
+        640
+      ],
+      "frames": 1101,
+      "official_RGB_archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip",
+      "archive_version_etag": "\"737518363a6617bcc2e2d2210becdac4-8225\"",
+      "archive_bytes": 68989244961,
+      "original_RGB_payload_bytes": 865100802,
+      "range_response_bytes": 865207599,
+      "rgb_decode_complete": true,
+      "timestamps_sha256": "13aa9c27223088b6cf646197767a842f0527e3770f5f8a436a8357bd7fff70a1",
+      "no_GT_files": true,
+      "GT_read": false,
+      "gt_pose_sha256": null,
+      "GT_extrinsic_formula": "solve(K,P2[:,3]) and right-multiply inverse transform",
+      "official_config_chain": {
+        "configs/Dynamic/YouTube/youtube.yaml": "191e3f727e5c3296f1ca6689539b61e14d49d7702312eaba32545016a3bc7d88",
+        "configs/droid_w.yaml": "4018bf870e2536de98c1f48635636e7eaa47a147ccde561d24c0d4a8eaebe01d"
+      },
+      "P2": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          46.88783
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.1178601
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ]
+      ],
+      "P0": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          0.0
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "cam2_K": [
+        [
+          707.0912,
+          0.0,
+          601.8873
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cam0_to_cam2_translation_m": [
+        0.06103058397167452,
+        -0.0014397217004244998,
+        0.006203223
+      ],
+      "T_cam2_cam0": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.06103058397167452
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0014397217004244998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "calibration_sha256": "5e7b3136edf2799be47e472ca9c5362fcacbee5d21c6ab8038506b8691b8b9ec",
+      "calibration_archive_sha256": "fa45d2bbff828776e6df689b161415fb7cd719345454b6d3567c2ff81fa4d075",
+      "reconstruction_max_abs_error": 2.7755575615628914e-17,
+      "config": {
+        "verbose": true,
+        "gui": false,
+        "stride": 1,
+        "max_frames": -1,
+        "setup_seed": 43,
+        "fast_mode": true,
+        "device": "cuda:0",
+        "save_gt_poses": false,
+        "droidvis": false,
+        "debug": false,
+        "traj_filler": {
+          "use_dino_features": false
+        },
+        "mapping": {
+          "enable": false,
+          "online_plotting": false,
+          "full_resolution": false,
+          "final_refine_iters": 20000,
+          "eval_before_final_ba": true,
+          "deform_gaussians": true,
+          "pcd_downsample": 32,
+          "pcd_downsample_init": 16,
+          "adaptive_pointsize": true,
+          "point_size": 0.05,
+          "Training": {
+            "ssim_loss": true,
+            "alpha": 0.5,
+            "init_itr_num": 500,
+            "init_gaussian_update": 100,
+            "init_gaussian_reset": 500,
+            "init_gaussian_th": 0.005,
+            "init_gaussian_extent": 30,
+            "mapping_itr_num": 50,
+            "gaussian_update_every": 1500,
+            "gaussian_update_offset": 500,
+            "gaussian_th": 0.7,
+            "gaussian_extent": 1.0,
+            "gaussian_reset": 20001,
+            "size_threshold": 20,
+            "window_size": 10,
+            "edge_threshold": 4,
+            "rgb_boundary_threshold": 0.01,
+            "spherical_harmonics": false,
+            "lr": {
+              "cam_rot_delta": 0.003,
+              "cam_trans_delta": 0.001
+            }
+          },
+          "opt_params": {
+            "position_lr_init": 0.00016,
+            "position_lr_final": 1.6e-06,
+            "position_lr_delay_mult": 0.01,
+            "position_lr_max_steps": 30000,
+            "feature_lr": 0.0025,
+            "opacity_lr": 0.05,
+            "scaling_lr": 0.001,
+            "rotation_lr": 0.001,
+            "percent_dense": 0.01,
+            "lambda_dssim": 0.2,
+            "densify_grad_threshold": 0.0002
+          },
+          "model_params": {
+            "sh_degree": 0
+          },
+          "pipeline_params": {
+            "convert_SHs_python": false,
+            "compute_cov3D_python": false
+          },
+          "uncertainty_params": {
+            "activate": true,
+            "vis_uncertainty_online": false,
+            "mapping_loss_type": "normalized_l1",
+            "train_frac_fix": 0.3,
+            "ssim_window_size": 7,
+            "ssim_median_filter_size": 5,
+            "reg_stride": 2,
+            "opacity_th_for_uncer_loss": 0.9,
+            "uncer_depth_mult": 0.2
+          }
+        },
+        "tracking": {
+          "pretrained": "./pretrained/droid.pth",
+          "buffer": 500,
+          "beta": 0.75,
+          "warmup": 12,
+          "max_age": 50,
+          "mono_thres": 0.1,
+          "motion_filter": {
+            "thresh": 3.0
+          },
+          "multiview_filter": {
+            "thresh": 0.01,
+            "visible_num": 2
+          },
+          "frontend": {
+            "enable_loop": false,
+            "enable_online_ba": false,
+            "keyframe_thresh": 3.0,
+            "thresh": 16.0,
+            "window": 25,
+            "radius": 2,
+            "nms": 1,
+            "max_factors": 75,
+            "enable_opt_dyn_mask": true
+          },
+          "backend": {
+            "final_ba": true,
+            "ba_freq": 20,
+            "thresh": 25.0,
+            "radius": 1,
+            "nms": 5,
+            "loop_window": 25,
+            "loop_thresh": 25.0,
+            "loop_radius": 1,
+            "loop_nms": 10,
+            "metric_depth_reg": true,
+            "normalize": false
+          },
+          "uncertainty_params": {
+            "feature_dim": 384,
+            "activate": true,
+            "visualize": true,
+            "gamma_data": 0.1,
+            "gamma_prior": 0.05,
+            "gamma_depth": 0.01,
+            "lr": 0.1,
+            "weight_decay": 0.002,
+            "gba_lr": 0.1,
+            "gba_weight_decay": 0.002,
+            "enable_affine_transform": true,
+            "enable_bidirectional_uncer": false
+          },
+          "force_keyframe_every_n_frames": -1,
+          "nb_ref_frame_metric_depth_filtering": 6
+        },
+        "cam": {
+          "H": 370,
+          "W": 1226,
+          "fx": 707.0912,
+          "fy": 707.0912,
+          "cx": 601.8873,
+          "cy": 183.1104,
+          "png_depth_scale": 1.0,
+          "H_edge": 0,
+          "W_edge": 0,
+          "H_out": 192,
+          "W_out": 640
+        },
+        "mono_prior": {
+          "depth": "metric3d_vit_large",
+          "save_depth": false,
+          "feature_extractor": "dinov2_reg_small_fine",
+          "save_feature": false
+        },
+        "data": {
+          "output": "./Outputs/YouTube",
+          "input_folder": "ROOT_FOLDER_PLACEHOLDER/kitti_07",
+          "root_folder": "./datasets/YouTube"
+        },
+        "dataset": "youtube",
+        "scene": "kitti_07"
+      },
+      "K_out": [
+        369.11773681640625,
+        366.9230041503906,
+        314.1989440917969,
+        95.01945495605469
+      ]
+    },
+    "kitti_10": {
+      "sequence": "kitti_10",
+      "original_hw": [
+        370,
+        1226
+      ],
+      "output_hw": [
+        192,
+        640
+      ],
+      "frames": 1201,
+      "official_RGB_archive": "https://s3.eu-central-1.amazonaws.com/avg-kitti/data_odometry_color.zip",
+      "archive_version_etag": "\"737518363a6617bcc2e2d2210becdac4-8225\"",
+      "archive_bytes": 68989244961,
+      "original_RGB_payload_bytes": 978162486,
+      "range_response_bytes": 978278983,
+      "rgb_decode_complete": true,
+      "timestamps_sha256": "a600029792cbd061121b132e83960892a092f5d061e66857675ca826dcfe7e9f",
+      "no_GT_files": true,
+      "GT_read": false,
+      "gt_pose_sha256": null,
+      "GT_extrinsic_formula": "solve(K,P2[:,3]) and right-multiply inverse transform",
+      "official_config_chain": {
+        "configs/Dynamic/YouTube/youtube.yaml": "191e3f727e5c3296f1ca6689539b61e14d49d7702312eaba32545016a3bc7d88",
+        "configs/droid_w.yaml": "4018bf870e2536de98c1f48635636e7eaa47a147ccde561d24c0d4a8eaebe01d"
+      },
+      "P2": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          46.88783
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.1178601
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ]
+      ],
+      "P0": [
+        [
+          707.0912,
+          0.0,
+          601.8873,
+          0.0
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "cam2_K": [
+        [
+          707.0912,
+          0.0,
+          601.8873
+        ],
+        [
+          0.0,
+          707.0912,
+          183.1104
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "cam0_to_cam2_translation_m": [
+        0.06103058397167452,
+        -0.0014397217004244998,
+        0.006203223
+      ],
+      "T_cam2_cam0": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.06103058397167452
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          -0.0014397217004244998
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006203223
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "calibration_sha256": "5e7b3136edf2799be47e472ca9c5362fcacbee5d21c6ab8038506b8691b8b9ec",
+      "calibration_archive_sha256": "fa45d2bbff828776e6df689b161415fb7cd719345454b6d3567c2ff81fa4d075",
+      "reconstruction_max_abs_error": 2.7755575615628914e-17,
+      "config": {
+        "verbose": true,
+        "gui": false,
+        "stride": 1,
+        "max_frames": -1,
+        "setup_seed": 43,
+        "fast_mode": true,
+        "device": "cuda:0",
+        "save_gt_poses": false,
+        "droidvis": false,
+        "debug": false,
+        "traj_filler": {
+          "use_dino_features": false
+        },
+        "mapping": {
+          "enable": false,
+          "online_plotting": false,
+          "full_resolution": false,
+          "final_refine_iters": 20000,
+          "eval_before_final_ba": true,
+          "deform_gaussians": true,
+          "pcd_downsample": 32,
+          "pcd_downsample_init": 16,
+          "adaptive_pointsize": true,
+          "point_size": 0.05,
+          "Training": {
+            "ssim_loss": true,
+            "alpha": 0.5,
+            "init_itr_num": 500,
+            "init_gaussian_update": 100,
+            "init_gaussian_reset": 500,
+            "init_gaussian_th": 0.005,
+            "init_gaussian_extent": 30,
+            "mapping_itr_num": 50,
+            "gaussian_update_every": 1500,
+            "gaussian_update_offset": 500,
+            "gaussian_th": 0.7,
+            "gaussian_extent": 1.0,
+            "gaussian_reset": 20001,
+            "size_threshold": 20,
+            "window_size": 10,
+            "edge_threshold": 4,
+            "rgb_boundary_threshold": 0.01,
+            "spherical_harmonics": false,
+            "lr": {
+              "cam_rot_delta": 0.003,
+              "cam_trans_delta": 0.001
+            }
+          },
+          "opt_params": {
+            "position_lr_init": 0.00016,
+            "position_lr_final": 1.6e-06,
+            "position_lr_delay_mult": 0.01,
+            "position_lr_max_steps": 30000,
+            "feature_lr": 0.0025,
+            "opacity_lr": 0.05,
+            "scaling_lr": 0.001,
+            "rotation_lr": 0.001,
+            "percent_dense": 0.01,
+            "lambda_dssim": 0.2,
+            "densify_grad_threshold": 0.0002
+          },
+          "model_params": {
+            "sh_degree": 0
+          },
+          "pipeline_params": {
+            "convert_SHs_python": false,
+            "compute_cov3D_python": false
+          },
+          "uncertainty_params": {
+            "activate": true,
+            "vis_uncertainty_online": false,
+            "mapping_loss_type": "normalized_l1",
+            "train_frac_fix": 0.3,
+            "ssim_window_size": 7,
+            "ssim_median_filter_size": 5,
+            "reg_stride": 2,
+            "opacity_th_for_uncer_loss": 0.9,
+            "uncer_depth_mult": 0.2
+          }
+        },
+        "tracking": {
+          "pretrained": "./pretrained/droid.pth",
+          "buffer": 500,
+          "beta": 0.75,
+          "warmup": 12,
+          "max_age": 50,
+          "mono_thres": 0.1,
+          "motion_filter": {
+            "thresh": 3.0
+          },
+          "multiview_filter": {
+            "thresh": 0.01,
+            "visible_num": 2
+          },
+          "frontend": {
+            "enable_loop": false,
+            "enable_online_ba": false,
+            "keyframe_thresh": 3.0,
+            "thresh": 16.0,
+            "window": 25,
+            "radius": 2,
+            "nms": 1,
+            "max_factors": 75,
+            "enable_opt_dyn_mask": true
+          },
+          "backend": {
+            "final_ba": true,
+            "ba_freq": 20,
+            "thresh": 25.0,
+            "radius": 1,
+            "nms": 5,
+            "loop_window": 25,
+            "loop_thresh": 25.0,
+            "loop_radius": 1,
+            "loop_nms": 10,
+            "metric_depth_reg": true,
+            "normalize": false
+          },
+          "uncertainty_params": {
+            "feature_dim": 384,
+            "activate": true,
+            "visualize": true,
+            "gamma_data": 0.1,
+            "gamma_prior": 0.05,
+            "gamma_depth": 0.01,
+            "lr": 0.1,
+            "weight_decay": 0.002,
+            "gba_lr": 0.1,
+            "gba_weight_decay": 0.002,
+            "enable_affine_transform": true,
+            "enable_bidirectional_uncer": false
+          },
+          "force_keyframe_every_n_frames": -1,
+          "nb_ref_frame_metric_depth_filtering": 6
+        },
+        "cam": {
+          "H": 370,
+          "W": 1226,
+          "fx": 707.0912,
+          "fy": 707.0912,
+          "cx": 601.8873,
+          "cy": 183.1104,
+          "png_depth_scale": 1.0,
+          "H_edge": 0,
+          "W_edge": 0,
+          "H_out": 192,
+          "W_out": 640
+        },
+        "mono_prior": {
+          "depth": "metric3d_vit_large",
+          "save_depth": false,
+          "feature_extractor": "dinov2_reg_small_fine",
+          "save_feature": false
+        },
+        "data": {
+          "output": "./Outputs/YouTube",
+          "input_folder": "ROOT_FOLDER_PLACEHOLDER/kitti_10",
+          "root_folder": "./datasets/YouTube"
+        },
+        "dataset": "youtube",
+        "scene": "kitti_10"
+      },
+      "K_out": [
+        369.11773681640625,
+        366.9230041503906,
+        314.1989440917969,
+        95.01945495605469
+      ]
+    }
+  },
+  "seed": [
+    43,
+    44,
+    45
+  ],
+  "frame_alignment": "official frame index",
+  "exact_user_authorized_extrinsic": "T_w_cam0 @ inv(T_cam2_cam0)",
+  "method_core": "Sealed Stage B2-v7 and Stage B3",
+  "scorer": "frozen Stage 2C metric functions",
+  "formal_order": [
+    "kitti_04",
+    "kitti_03",
+    "kitti_06",
+    "kitti_07",
+    "kitti_10"
+  ],
+  "no_GT_files": true
+}
